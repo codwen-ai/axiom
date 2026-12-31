@@ -73,6 +73,13 @@ not execute or evaluate them), and any client-side trust in MCP `roots/list`.
 - **Fail-closed checks.** A predicate that cannot evaluate yields
   `verdict: error`, which blocks apply. The `axiom gate --stdin` hook is
   fail-closed too: a malformed payload or internal error is a deny (`--fail-open` opts out).
+- **What `--fail-open` never relaxes.** The flag relaxes only the gate's
+  judgement of a payload it can read: a malformed payload is allowed and
+  logged, but profile errors (`ERR_INVALID_PROFILE`, `ERR_PROFILE_VERSION`)
+  still deny, and the absence of any runnable gate stays a fail-closed deny.
+  This repository's own dogfooding hook (`.github/hooks/axiom-gate.json`)
+  runs with `--fail-open` (D-18); a root that must deny on a malformed
+  payload simply leaves the flag out.
 - **Authenticity when required.** A root can pin Ed25519 public keys in
   `.axiom/trust/keys.json`; `manifest.requireSigned` then rejects unsigned,
   tampered or untrusted bundles, and `antiRollback` rejects any counter that
