@@ -54,12 +54,16 @@ allowBuilds:
 # first patched release inside their current major. None ship in the published packages: they come
 # from dev tooling (changesets, conformance) and the docs site. Drop an entry once the
 # parent depends on the patched range itself.
+# 2027-01-01: glob has no patched release inside its current major (the fix landed in 15.x and
+# cacache@21 still declares ^14), so that one override crosses a major deliberately.
 overrides:
   shell-quote: ^1.11.0 # GHSA-pqg4-j6r4-53mv (critical) via @changesets/cli > launch-editor
   "@modelcontextprotocol/sdk": ^1.31.0 # GHSA-6qxp-vccf-f47h via @modelcontextprotocol/conformance
   http-cache-semantics: ^4.3.0 # GHSA-ch52-4w7c-c8xp via astro
   source-map-js: ^1.2.2 # GHSA-68fv-2mgg-jv7q via astro > unifont > css-tree
   smol-toml: ^1.9.0 # GHSA-r4xh-jqrq-34v2 via astro
-  postcss-selector-parser: ^7.1.6 # GHSA-rj75-hqrm-r3gf via expressive-code > postcss-nested
+  postcss-selector-parser: ^7.2.1 # GHSA-rj75-hqrm-r3gf + GHSA-67xj-gfww-g738 via expressive-code > postcss-nested
+  glob: ^15.0.20 # GHSA-ph72-6qx5-m2gq + GHSA-w4g8-mp59-hhc3 via sigstore > make-fetch-happen > cacache
+  es-toolkit: ^1.54.0 # GHSA-mc5p-3gj7-h877 (high) via mermaid
   dompurify: ^3.4.16 # GHSA-p98j-92pf-mc4p, GHSA-6688-9rhm-gjv2 via mermaid
   katex: ^0.18.2 # GHSA-238p-pmpm-9mq7 via mermaid
