@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import * as path from "node:path";
 import {
@@ -37,8 +37,8 @@ export async function writeJournal(root: string, journal: Journal): Promise<stri
   const dir = journalDir(root);
   await fs.mkdir(dir, { recursive: true });
   const target = journalPath(root, journal.manifestDigest);
-  const tmp = `${target}.tmp-${process.pid}`;
-  const fh = await fs.open(nsPath(tmp), "w");
+  const tmp = `${target}.tmp-${process.pid}-${randomBytes(8).toString("hex")}`;
+  const fh = await fs.open(nsPath(tmp), "wx");
   try {
     await fh.writeFile(JSON.stringify(journal), "utf8");
     await fh.sync();
