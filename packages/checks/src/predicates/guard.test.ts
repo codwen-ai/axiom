@@ -2,7 +2,7 @@ import { cp, mkdir, mkdtemp, readdir, readFile, realpath, rm, writeFile } from "
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { CheckRef } from "@codai/axiom-schema";
+import type { CheckRef } from "@codwen/axiom-schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { GUARD_POOL_SIZE, runChecks } from "../run.js";
 import { makeBundle, profileWith } from "../test-helpers.test-helpers.js";

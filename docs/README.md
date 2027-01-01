@@ -4,7 +4,7 @@
 
 AXIOM takes a **Plan** from an agent, compiles it to a canonical content-addressed **Manifest**,
 runs **checks** over the whole change set, and **applies** it with a hash-gated two-phase commit
-that leaves a journal and, optionally, a signed attestation. One npm package — `@codai/axiom-mcp` —
+that leaves a journal and, optionally, a signed attestation. One npm package — `@codwen/axiom-mcp` —
 is an MCP server, a CLI, a PreToolUse hook and a GitHub Action. These pages are the reference for
 3.x; the root [README](../README.md) is the one-page tour, [PLAN.md](../PLAN.md) the canonical
 tracker of decisions and stories.
@@ -45,7 +45,7 @@ flowchart LR
 | [Signing](guides/signing.md) | DSSE envelopes, trust store, anti-rollback counter, root binding, CI key ceremony |
 | [Verify tree](guides/verify-tree.md) | `axiom plan verify --tree`, `--pre`, in-toto attestation and how to verify it later |
 | [Snapshot](guides/snapshot.md) | `axiom_repo_snapshot`: deterministic inventory of a root, diffing two snapshots |
-| [Emitters](guides/emitters.md) | `template` sources: determinism contract, the opt-in `@codai/axiom-emitters-web` catalogue, authoring an emitter |
+| [Emitters](guides/emitters.md) | `template` sources: determinism contract, the opt-in `@codwen/axiom-emitters-web` catalogue, authoring an emitter |
 | [Migrate](guides/migrate.md) | `axiom setup migrate v1`: lifting a 1.x manifest into a Plan |
 | [Command rules](guides/command-rules.md) | `commands` in the gate policy, the `house` pack, `axiom setup import-guard`, shadow-mode cutover |
 | [Sessions](guides/sessions.md) | Cross-session overwrite detection, blind whole-file overwrite, stale-script guard |
@@ -79,7 +79,7 @@ are published at `https://dragoscv.github.io/axiom/schemas/v3/<Kind>.schema.json
 | [Apply attestation v1](spec/attestation/apply/v1.md) | `predicateType` of the in-toto Statement written by `apply` |
 | [Agent decision v0.1](spec/attestation/agent-decision/v0.1.md) | Predicate of the per-call gate decision records |
 | [Build type plan@v2](spec/build/plan@v2.md) | SLSA `buildType` for Plan → Manifest compilation |
-| [Builder mcp@v2](spec/builder/mcp@v2.md) | SLSA builder id of the `@codai/axiom-mcp` compiler |
+| [Builder mcp@v2](spec/builder/mcp@v2.md) | SLSA builder id of the `@codwen/axiom-mcp` compiler |
 
 ## Integrations
 

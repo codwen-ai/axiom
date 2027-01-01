@@ -1,4 +1,4 @@
-import { API_VERSION, type Plan } from "@codai/axiom-schema";
+import { API_VERSION, type Plan } from "@codwen/axiom-schema";
 import * as fc from "fast-check";
 
 const HEX = "0123456789abcdef";

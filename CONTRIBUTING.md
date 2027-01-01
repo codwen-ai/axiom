@@ -24,11 +24,11 @@ checklist below — fill it in, it is what review looks at first.
 | `pnpm lint` / `pnpm lint:fix` | Biome 2.5 — the only linter/formatter |
 | `pnpm guards` | `node scripts/run-guards.mjs` — all repo guards, parallel, 60 s each |
 | `pnpm test:mutation` | Mutation smoke: 15 mutants on the gate's security decisions, every one must be killed (`scripts/mutation-smoke.mjs`; add a mutant when you add a security check) |
-| `pnpm --filter @codai/axiom-schema build:jsonschema` | regenerate `packages/schema/schemas/*.json` |
-| `pnpm --filter @codai/axiom-testkit update-golden` | re-pin golden digests (format change only) |
-| `pnpm --filter @codai/axiom-mcp build:sea` | bundle the CLI into one inlined CJS file (`packages/mcp/dist/sea/axiom.cjs`) for the standalone binary |
+| `pnpm --filter @codwen/axiom-schema build:jsonschema` | regenerate `packages/schema/schemas/*.json` |
+| `pnpm --filter @codwen/axiom-testkit update-golden` | re-pin golden digests (format change only) |
+| `pnpm --filter @codwen/axiom-mcp build:sea` | bundle the CLI into one inlined CJS file (`packages/mcp/dist/sea/axiom.cjs`) for the standalone binary |
 | `node packages/mcp/scripts/build-sea.mjs [--out <dir>]` | `node --build-sea` → `axiom-<os>-<arch>[.exe]` for the **current** platform (Node 26; run `build:sea` first) |
-| `pnpm --filter @codai/axiom-site dev` | docs site (Astro Starlight, `apps/site`) — content is synced from `docs/`, so edit `docs/*.md`, not the site copy |
+| `pnpm --filter @codwen/axiom-site dev` | docs site (Astro Starlight, `apps/site`) — content is synced from `docs/`, so edit `docs/*.md`, not the site copy |
 
 ## Guards (`scripts/check-*.mjs`)
 
@@ -52,7 +52,7 @@ name; commits without a sign-off cannot be merged.
 ## Changesets
 
 Any change under `packages/*/src` (except `testkit`) needs `pnpm changeset` → `.changeset/*.md`.
-All `@codai/axiom-*` are a fixed version group. Releases: tag `v*` → `release.yml` publishes with
+All `@codwen/axiom-*` are a fixed version group. Releases: tag `v*` → `release.yml` publishes with
 npm trusted publishing (OIDC, provenance). See skill `release-axiom`.
 
 ## Definition of done

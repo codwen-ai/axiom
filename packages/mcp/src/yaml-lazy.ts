@@ -3,4 +3,4 @@
  * here, one self-contained file, so the eager `cli-main.js` neither carries it nor statically
  * imports a shared runtime-helper chunk.
  */
-export { parsePlanYaml } from "@codai/axiom-plan";
+export { parsePlanYaml } from "@codwen/axiom-plan";

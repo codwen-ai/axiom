@@ -2,7 +2,7 @@
 /**
  * Build the standalone `axiom` executable for the CURRENT platform (D-27).
  *
- *   pnpm --filter @codai/axiom-mcp build:sea        # 1. dist/sea/axiom.cjs (tsdown, inlined CJS)
+ *   pnpm --filter @codwen/axiom-mcp build:sea        # 1. dist/sea/axiom.cjs (tsdown, inlined CJS)
  *   node scripts/build-sea.mjs [--out <dir>]        # 2. node --build-sea → <dir>/axiom-<os>-<arch>[.exe]
  *
  * Requires Node ≥ 25.5 (`--build-sea`); release.yml pins Node 26 on every runner. The builder
@@ -33,7 +33,7 @@ if (major < 25 || (major === 25 && minor < 5)) {
 const main = join(pkgDir, "dist/sea/axiom.cjs");
 if (!existsSync(main)) {
   console.error(
-    `build-sea: ${main} missing — run \`pnpm --filter @codai/axiom-mcp build:sea\` first`,
+    `build-sea: ${main} missing — run \`pnpm --filter @codwen/axiom-mcp build:sea\` first`,
   );
   process.exit(2);
 }

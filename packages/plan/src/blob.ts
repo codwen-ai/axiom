@@ -1,4 +1,4 @@
-import type { Blob } from "@codai/axiom-schema";
+import type { Blob } from "@codwen/axiom-schema";
 
 const utf8Decoder: TextDecoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 const utf8Encoder: TextEncoder = new TextEncoder();

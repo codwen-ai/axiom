@@ -4,14 +4,14 @@ import { WEB_EMITTER_VERSION } from "./version.js";
 
 export { generatedBanner, WEB_EMITTER_VERSION } from "./version.js";
 
-/** The `web` emitter: pass it to `createEmitterRegistry([webEmitter])` from `@codai/axiom-plan`. */
+/** The `web` emitter: pass it to `createEmitterRegistry([webEmitter])` from `@codwen/axiom-plan`. */
 export const webEmitter: TemplateEmitter = {
   id: "web",
   version: WEB_EMITTER_VERSION,
   templates: TEMPLATES,
 };
 
-/** What `axiom … --emitter @codai/axiom-emitters-web` registers (the CLI reads `emitters`). */
+/** What `axiom … --emitter @codwen/axiom-emitters-web` registers (the CLI reads `emitters`). */
 export const emitters: readonly TemplateEmitter[] = [webEmitter];
 
 /** `[name, description]` pairs, sorted by name — for `axiom emitters` and docs. */

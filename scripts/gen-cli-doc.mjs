@@ -7,7 +7,7 @@
  * section is generated; the hand-written prose of a command lives in its
  * `<!-- notes:<command> -->` ... `<!-- /notes -->` block and survives regeneration.
  *
- * Usage: pnpm --filter @codai/axiom-mcp run build && node scripts/gen-cli-doc.mjs
+ * Usage: pnpm --filter @codwen/axiom-mcp run build && node scripts/gen-cli-doc.mjs
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

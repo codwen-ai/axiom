@@ -2,7 +2,7 @@
  * Static vocabulary of `.axm` v2 (docs/reference/axm-syntax.md) as the LSP needs it: keyword docs,
  * value sets and the built-in predicate ids with one-line descriptions.
  *
- * The predicate list mirrors `BUILTIN_PREDICATES` in `@codai/axiom-checks`; a test asserts
+ * The predicate list mirrors `BUILTIN_PREDICATES` in `@codwen/axiom-checks`; a test asserts
  * parity against `builtinRegistry().list()` so the two cannot drift silently (the LSP must not
  * depend on `checks` at runtime — it would drag zod + fact providers into the editor process).
  */
@@ -79,7 +79,7 @@ export const KEYWORDS: Readonly<Record<string, KeywordDoc>> = {
   },
   template: {
     depth: 2,
-    doc: '`template emitter "template" {…}` — rendered at compile time by an emitter loaded with `--emitter <pkg>` (e.g. `template web "hono.route" {"name":"health","path":"/health","methods":["GET"]}` from @codai/axiom-emitters-web); the JSON object is the template `params`.',
+    doc: '`template emitter "template" {…}` — rendered at compile time by an emitter loaded with `--emitter <pkg>` (e.g. `template web "hono.route" {"name":"health","path":"/health","methods":["GET"]}` from @codwen/axiom-emitters-web); the JSON object is the template `params`.',
     snippet: 'template ${1:emitter} "${2:template}" {$0}',
   },
   patch: {
@@ -104,7 +104,7 @@ export const OP_VALUES: readonly string[] = ["create", "overwrite", "delete"];
 export const MODE_VALUES: readonly string[] = ["0644", "0755"];
 export const PROFILE_VALUES: readonly string[] = ["default", "strict", "permissive"];
 
-/** Built-in predicate ids → one-line docs. Kept in parity with `@codai/axiom-checks`. */
+/** Built-in predicate ids → one-line docs. Kept in parity with `@codwen/axiom-checks`. */
 export const PREDICATES: Readonly<Record<string, string>> = {
   "path.allow": "Every artifact path must match at least one of `globs`.",
   "path.deny": "No artifact path may match any of `globs`.",

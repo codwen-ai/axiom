@@ -5,7 +5,7 @@ import {
   AxiomError,
   type ManifestArtifact,
   relPathIssues,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { errnoCode, IS_WIN32, isContained, lstatOrNull, nsPath } from "./fsx.js";
 import { realpathNative } from "./realpath.js";
 

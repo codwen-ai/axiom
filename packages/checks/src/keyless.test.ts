@@ -1,5 +1,8 @@
-import { AXIOM_MANIFEST_BOUND_PAYLOAD_TYPE, AXIOM_MANIFEST_PAYLOAD_TYPE } from "@codai/axiom-canon";
-import { AxiomError } from "@codai/axiom-schema";
+import {
+  AXIOM_MANIFEST_BOUND_PAYLOAD_TYPE,
+  AXIOM_MANIFEST_PAYLOAD_TYPE,
+} from "@codwen/axiom-canon";
+import { AxiomError } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   __resetSigstoreForTests,

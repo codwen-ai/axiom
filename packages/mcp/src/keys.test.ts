@@ -4,10 +4,10 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { canonicalDigestRef, generateKeyPair, keyidFor, signEnvelope } from "@codai/axiom-canon";
-import { trustStateMac } from "@codai/axiom-checks";
-import { compilePlan } from "@codai/axiom-plan";
-import type { ApplyResult, ManifestBundle, TrustState } from "@codai/axiom-schema";
+import { canonicalDigestRef, generateKeyPair, keyidFor, signEnvelope } from "@codwen/axiom-canon";
+import { trustStateMac } from "@codwen/axiom-checks";
+import { compilePlan } from "@codwen/axiom-plan";
+import type { ApplyResult, ManifestBundle, TrustState } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   advanceTrustState,

@@ -11,7 +11,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
-import { isAxiomError } from "@codai/axiom-schema";
+import { isAxiomError } from "@codwen/axiom-schema";
 import { type DecisionRecord, readDecisions, redactText } from "./decisions.js";
 import { createRootsPolicy, resolveRoot } from "./roots.js";
 import { harnessOf, type StatsBucket, summarizeDecisions } from "./stats.js";

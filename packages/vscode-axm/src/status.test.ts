@@ -120,6 +120,9 @@ describe("CLI helpers", () => {
       exists: (f: string) => files.has(f),
     };
     expect(resolveInvocation("axiom", env)).toEqual({ file: "node", prefix: [cli] });
+    const cliNew = join(bin, "node_modules", "@codwen", "axiom-mcp", "dist", "cli.js");
+    files.add(cliNew);
+    expect(resolveInvocation("axiom", env)).toEqual({ file: "node", prefix: [cliNew] });
     files.add(join(bin, "axiom.exe"));
     expect(resolveInvocation("axiom", env)).toEqual({ file: join(bin, "axiom.exe"), prefix: [] });
   });

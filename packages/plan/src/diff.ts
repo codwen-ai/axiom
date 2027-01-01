@@ -1,4 +1,4 @@
-import { compareUtf8, type ManifestBody } from "@codai/axiom-schema";
+import { compareUtf8, type ManifestBody } from "@codwen/axiom-schema";
 
 export interface ManifestChange {
   path: string;

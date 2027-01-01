@@ -5,7 +5,7 @@
  */
 import childProcess from "node:child_process";
 import fs from "node:fs/promises";
-import { AxiomError, type DigestRef } from "@codai/axiom-schema";
+import { AxiomError, type DigestRef } from "@codwen/axiom-schema";
 import { IS_WIN32 } from "./fsx.js";
 import { realpathNative } from "./realpath.js";
 

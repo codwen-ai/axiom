@@ -1,4 +1,4 @@
-import type { Finding, Severity } from "@codai/axiom-schema";
+import type { Finding, Severity } from "@codwen/axiom-schema";
 import picomatch from "picomatch";
 import { CASE_INSENSITIVE_FS } from "../facts/contained.js";
 import type { PredicateId } from "../types.js";

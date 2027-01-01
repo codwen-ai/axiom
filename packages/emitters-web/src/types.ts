@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
 /**
- * Structural twins of `TemplateEmitter` / `TemplateDef` in `@codai/axiom-plan`.
+ * Structural twins of `TemplateEmitter` / `TemplateDef` in `@codwen/axiom-plan`.
  * Declared here so this package depends on nothing but zod; `compilePlan` accepts
  * them because it only needs `params.safeParse` and `render`.
  */

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  One-time first publish of the @codai/axiom-* v2 packages from a logged-in terminal.
+  One-time first publish of the @codwen/axiom-* v2 packages from a logged-in terminal.
 
 .DESCRIPTION
   npm trusted publishing (OIDC) is configured PER PACKAGE on npmjs.com, so it cannot
@@ -24,7 +24,7 @@ param([switch]$Publish, [switch]$Missing)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 
-# Dependency order: every package after its @codai/axiom-* dependencies.
+# Dependency order: every package after its @codwen/axiom-* dependencies.
 $order = @('schema', 'canon', 'plan', 'checks', 'apply', 'axm', 'axm-lsp', 'emitters-web', 'mcp')
 
 $mode = if ($Missing) { 'REPAIR (-Missing)' } else { 'BOOTSTRAP' }

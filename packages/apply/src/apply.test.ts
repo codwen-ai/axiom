@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import * as path from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import type { CheckReport, ManifestBundle } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import type { CheckReport, ManifestBundle } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { appliedPath, apply, rollback } from "./apply.js";
@@ -537,7 +537,7 @@ describe("error-code hygiene (S-407)", () => {
         ],
       },
     };
-    const { canonicalDigestRef } = await import("@codai/axiom-canon");
+    const { canonicalDigestRef } = await import("@codwen/axiom-canon");
     const boundBundle = { ...bound, manifestDigest: canonicalDigestRef(bound.manifest) };
 
     // Tree drifted after compile (someone edited cfg.json) → refused, nothing written.
@@ -652,7 +652,7 @@ describe("error-code hygiene (S-407)", () => {
     const root = await mkRoot();
     const bundle = makeBundle([{ path: "s.txt", content: "12345" }]);
     // Tamper `bytes` only; recompute the manifest digest so canonical checks pass.
-    const { canonicalDigestRef } = await import("@codai/axiom-canon");
+    const { canonicalDigestRef } = await import("@codwen/axiom-canon");
     const manifest = structuredClone(bundle.manifest);
     const a = manifest.artifacts[0];
     if (a === undefined) throw new Error("fixture");
@@ -672,13 +672,13 @@ describe("error-code hygiene (S-407)", () => {
     const a = manifest.artifacts[0];
     if (a === undefined || a.digest === undefined) throw new Error("fixture");
     a.digest.sha256 = a.digest.sha256.toUpperCase();
-    const { canonicalDigestRef } = await import("@codai/axiom-canon");
+    const { canonicalDigestRef } = await import("@codwen/axiom-canon");
     const tampered = { ...bundle, manifest, manifestDigest: canonicalDigestRef(manifest) };
     const r = await fsApply(tampered as typeof bundle, root);
     expect(r.status).toBe("failed");
     expect(r.error?.code).toBe("ERR_INVALID_MANIFEST");
     // The Zod issue that caused it names the closed-enum code.
-    const { ManifestBundleSchema } = await import("@codai/axiom-schema");
+    const { ManifestBundleSchema } = await import("@codwen/axiom-schema");
     const parsed = ManifestBundleSchema.safeParse(tampered);
     expect(parsed.success).toBe(false);
     if (!parsed.success) {

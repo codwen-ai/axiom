@@ -1,8 +1,8 @@
 import { access, constants, lstat, stat } from "node:fs/promises";
 import * as path from "node:path";
-import { appliedPath, apply, rollback } from "@codai/axiom-apply";
-import { type GuardOptions, loadProfile, runChecks } from "@codai/axiom-checks";
-import { compilePlan, diffManifests, type EmitterRegistry, verifyBundle } from "@codai/axiom-plan";
+import { appliedPath, apply, rollback } from "@codwen/axiom-apply";
+import { type GuardOptions, loadProfile, runChecks } from "@codwen/axiom-checks";
+import { compilePlan, diffManifests, type EmitterRegistry, verifyBundle } from "@codwen/axiom-plan";
 import {
   API_VERSION,
   ApplyResultSchema,
@@ -21,7 +21,7 @@ import {
   PlanSchema,
   RelPathSchema,
   RepoSnapshotSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { z } from "zod";
 import type { ElicitConfirmRequest, ElicitConfirmResult } from "./adapter.js";
 import { NO_EMITTERS, withEmitterHint } from "./emitters.js";
@@ -292,7 +292,7 @@ export const ManifestDiffOutput = z.object({
   ),
 });
 
-/** `lockStatus()` of `@codai/axiom-apply` — also the body of the `axiom://lock` resource. */
+/** `lockStatus()` of `@codwen/axiom-apply` — also the body of the `axiom://lock` resource. */
 export const LockStatusOutput = z.object({
   held: z.boolean(),
   holder: z
@@ -741,7 +741,7 @@ export const TOOL_DEFS: readonly AnyToolDef[] = [
     name: "axiom_plan_compile",
     title: "Compile a Plan into a ManifestBundle",
     description:
-      "Compile a Plan into a content-addressed ManifestBundle (sorted artifacts, sha256 digests, in-toto planDigest). `store: cas` writes blobs under <root>/.axiom/cas instead of inlining them. When a root is given the bundle is stored under <root>/.axiom/manifests/<hex>.json so later tools can reference it by digest. `template` sources need an emitter package loaded with `axiom mcp --emitter <pkg>` (e.g. @codai/axiom-emitters-web); its version is recorded in toolchain.emitters.",
+      "Compile a Plan into a content-addressed ManifestBundle (sorted artifacts, sha256 digests, in-toto planDigest). `store: cas` writes blobs under <root>/.axiom/cas instead of inlining them. When a root is given the bundle is stored under <root>/.axiom/manifests/<hex>.json so later tools can reference it by digest. `template` sources need an emitter package loaded with `axiom mcp --emitter <pkg>` (e.g. @codwen/axiom-emitters-web); its version is recorded in toolchain.emitters.",
     inputSchema: {
       plan: LooseObject.describe("Plan document"),
       store: z.enum(["inline", "cas"]).optional().describe("Blob transport; default inline"),

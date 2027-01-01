@@ -15,7 +15,7 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, open, readFile, rename, rm, writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
+import { sha256Hex } from "@codwen/axiom-canon";
 import { z } from "zod";
 import type { RuleVerdict } from "./gate-verdict.js";
 

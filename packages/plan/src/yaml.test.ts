@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { type AxiomError, isAxiomError } from "@codai/axiom-schema";
+import { type AxiomError, isAxiomError } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { compilePlan } from "./compile.js";
 import { isYamlPath, parsePlanYaml } from "./yaml.js";

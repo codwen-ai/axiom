@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { builtinRegistry } from "@codai/axiom-checks";
+import { builtinRegistry } from "@codwen/axiom-checks";
 import { describe, expect, it } from "vitest";
 import { CompletionItemKind, DiagnosticSeverity, SymbolKind } from "vscode-languageserver";
 import { parseAxm } from "../index.js";
@@ -98,7 +98,7 @@ describe("diagnostics", () => {
 });
 
 describe("completion", () => {
-  it("lists all 18 built-in predicate ids after `using ` (parity with @codai/axiom-checks)", () => {
+  it("lists all 18 built-in predicate ids after `using ` (parity with @codwen/axiom-checks)", () => {
     const text = 'axiom "2"\nplan p {\n  intent "x"\n  check c using \n}\n';
     const got = labels(text, "using ").sort();
     const registry = builtinRegistry().list().sort();

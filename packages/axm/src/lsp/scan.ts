@@ -2,7 +2,7 @@
  * A tolerant, position-only scanner over `.axm` text used for the editor features that must
  * work on *broken* documents (completion context, hover word, symbols, semantic tokens).
  * It knows just enough of the lexical structure (strings, comments, heredocs, JSON blocks) to
- * never mis-nest braces; the real grammar is `@codai/axiom-axm` (`parseAxm`), which this
+ * never mis-nest braces; the real grammar is `@codwen/axiom-axm` (`parseAxm`), which this
  * package reuses verbatim for diagnostics and formatting.
  */
 

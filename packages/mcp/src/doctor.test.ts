@@ -2,7 +2,7 @@ import { mkdir, symlink, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { newJournal, writeJournal } from "@codai/axiom-apply";
+import { newJournal, writeJournal } from "@codwen/axiom-apply";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   ASK_MIN_VERSION,

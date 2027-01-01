@@ -13,7 +13,7 @@ body:
     id: version
     attributes:
       label: AXIOM version
-      description: Output of `axiom --version` (or the `@codai/axiom-mcp` version from your lockfile).
+      description: Output of `axiom --version` (or the `@codwen/axiom-mcp` version from your lockfile).
       placeholder: "2.2.1"
     validations:
       required: true

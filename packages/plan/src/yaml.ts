@@ -1,4 +1,4 @@
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 
 /**
  * YAML front-end for Plans (S-707). The result is a plain object meant for

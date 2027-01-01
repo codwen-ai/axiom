@@ -1,4 +1,4 @@
-# @codai/axiom-conformance (private)
+# @codwen/axiom-conformance (private)
 
 MCP conformance harness for the `axiom mcp --http` Streamable HTTP server
 (v2-architecture §7). Not published.
@@ -21,8 +21,8 @@ MCP conformance harness for the `axiom mcp --http` Streamable HTTP server
 
 ```
 pnpm build                                          # dist/cli.js is required
-pnpm --filter @codai/axiom-conformance conformance  # standalone run, report in ./results
-pnpm --filter @codai/axiom-conformance test         # same run under vitest + helper unit tests
+pnpm --filter @codwen/axiom-conformance conformance  # standalone run, report in ./results
+pnpm --filter @codwen/axiom-conformance test         # same run under vitest + helper unit tests
 ```
 
 ## Baseline

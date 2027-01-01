@@ -5,7 +5,7 @@ import { compileGolden, type GoldenExpected, listGoldenCases } from "./golden.js
 /**
  * Cross-OS determinism guard: every `golden/*.plan.json` must compile to the
  * digest committed in `golden/*.expected.json`. Regenerate with
- * `pnpm --filter @codai/axiom-testkit update-golden` only when the manifest
+ * `pnpm --filter @codwen/axiom-testkit update-golden` only when the manifest
  * format changes on purpose.
  */
 describe("golden manifests", async () => {

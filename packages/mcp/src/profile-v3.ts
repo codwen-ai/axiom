@@ -6,8 +6,8 @@
  *   - `./base.json` / `../x.json` — relative to the declaring file; must stay inside the repo root
  *     or the user's `~/.axiom` (realpath'd, so a symlink cannot smuggle a file in);
  *   - `axiom:default` / `axiom:strict` / `axiom:permissive` — built-in packs: the matching
- *     built-in check profile (by `extends`, resolved by `@codai/axiom-checks`) + a gate pack;
- *   - `@codai/axiom-pack-<name>` (or any npm name when `allowNpmPacks`) — resolved with
+ *     built-in check profile (by `extends`, resolved by `@codwen/axiom-checks`) + a gate pack;
+ *   - `@codwen/axiom-pack-<name>` (or any npm name when `allowNpmPacks`) — resolved with
  *     `createRequire` from the repo root; the package must already be in node_modules (nothing is
  *     ever installed) and ship `axiom-pack.json` (via `exports["./axiom-pack.json"]` or
  *     `package.json#axiomPack`).
@@ -29,14 +29,16 @@ import {
   AXIOM_CONFIG_VERSION,
   AxiomConfigFileSchema,
   AxiomError,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 
 /** Repo-relative path of the v3 policy file. */
 export const AXIOM_CONFIG_FILE: typeof AXIOM_CONFIG_PATH = AXIOM_CONFIG_PATH;
 /** Maximum nesting of `extends` (the root file is depth 0). */
 export const MAX_EXTENDS_DEPTH = 8;
-/** npm packs resolvable without `allowNpmPacks`. */
-export const TRUSTED_PACK_SCOPE = "@codai/";
+/** npm packs resolvable without `allowNpmPacks` — the project's own scope. */
+export const TRUSTED_PACK_SCOPE = "@codwen/";
+/** Pre-rename scope; still trusted so existing `extends` refs keep resolving. */
+export const LEGACY_PACK_SCOPE = "@codai/";
 /** Policy arrays merged by union instead of replacement. */
 export const UNION_KEYS: ReadonlySet<string> = new Set(["deny", "ask", "hard", "allow"]);
 
@@ -91,7 +93,7 @@ export const BUILTIN_PACKS: Readonly<
 export interface LoadAxiomConfigOptions {
   /** Directory whose `.axiom` may hold shared `extends` files (default `os.homedir()`). */
   home?: string;
-  /** Allow npm packs outside the `@codai` scope (also enabled by `allowNpmPacks: true` in the root file). */
+  /** Allow npm packs outside the `@codwen` scope (also enabled by `allowNpmPacks: true` in the root file). */
   allowNpmPacks?: boolean;
 }
 
@@ -258,9 +260,10 @@ async function packageDir(name: string, req: NodeJS.Require): Promise<string | u
 }
 
 async function resolveNpmPack(name: string, ctx: Ctx): Promise<{ file: string; label: string }> {
-  if (!name.startsWith(TRUSTED_PACK_SCOPE) && !ctx.allowNpm) {
+  const trusted = name.startsWith(TRUSTED_PACK_SCOPE) || name.startsWith(LEGACY_PACK_SCOPE);
+  if (!trusted && !ctx.allowNpm) {
     throw invalid(
-      `extends: npm pack ${name} is outside ${TRUSTED_PACK_SCOPE}; set allowNpmPacks to use it`,
+      `extends: npm pack ${name} is outside ${TRUSTED_PACK_SCOPE} (the legacy ${LEGACY_PACK_SCOPE} scope is trusted too); set allowNpmPacks to use it`,
       { ref: name },
     );
   }

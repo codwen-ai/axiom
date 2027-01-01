@@ -1,5 +1,5 @@
 import { rm } from "node:fs/promises";
-import type { DigestRef } from "@codai/axiom-schema";
+import type { DigestRef } from "@codwen/axiom-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { recoverIfNeeded } from "./apply.js";
 import { newJournal, readJournal, writeJournal } from "./journal.js";

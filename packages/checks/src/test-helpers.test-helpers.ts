@@ -1,4 +1,4 @@
-import { canonicalDigestRef, sha256Hex } from "@codai/axiom-canon";
+import { canonicalDigestRef, sha256Hex } from "@codwen/axiom-canon";
 import {
   type ArtifactOp,
   compareUtf8,
@@ -6,7 +6,7 @@ import {
   type ManifestBundle,
   ManifestBundleSchema,
   type Profile,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 
 export interface FileSpec {
   path: string;

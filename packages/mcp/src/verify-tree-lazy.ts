@@ -4,9 +4,9 @@
  */
 import { writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { verifyTree } from "@codai/axiom-apply";
-import { buildApplyAttestation, canonicalize } from "@codai/axiom-canon";
-import type { ManifestBundle } from "@codai/axiom-schema";
+import { verifyTree } from "@codwen/axiom-apply";
+import { buildApplyAttestation, canonicalize } from "@codwen/axiom-canon";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 
 export interface VerifyTreeCliResult {
   ok: boolean;

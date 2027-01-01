@@ -16,7 +16,7 @@ import {
   type DigestRef,
   type ManifestBundle,
   ManifestBundleSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { resolveContained } from "./contain.js";
 import { fileDigestOrAbsent } from "./fsx.js";
 import { realpathNative } from "./realpath.js";

@@ -2,7 +2,7 @@
  * Decision journal (Phase 8, D-36): one JSON line per write/shell-class tool call the gate
  * judged, appended to `<root>/.axiom/decisions.jsonl` when the gate profile sets
  * `record: true`. Each record maps 1:1 onto an in-toto agent-decision Statement
- * (`buildAgentDecisionStatement` in `@codai/axiom-canon`), so `axiom attest decisions` can sign
+ * (`buildAgentDecisionStatement` in `@codwen/axiom-canon`), so `axiom attest decisions` can sign
  * them later without re-reading the payloads (only the JCS hash of the arguments is kept).
  *
  * 3.0 (D-45, S-1316): every line is redacted before it is written — `command`, `reason` and
@@ -16,8 +16,8 @@ import { randomBytes } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { userInfo } from "node:os";
 import * as path from "node:path";
-import { canonicalize, sha256Hex } from "@codai/axiom-canon";
-import { SECRET_PATTERNS } from "@codai/axiom-checks";
+import { canonicalize, sha256Hex } from "@codwen/axiom-canon";
+import { SECRET_PATTERNS } from "@codwen/axiom-checks";
 
 export const DECISIONS_FILE = ".axiom/decisions.jsonl";
 

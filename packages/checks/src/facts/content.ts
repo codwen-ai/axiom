@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseDigestRef, sha256Hex } from "@codai/axiom-canon";
-import type { ManifestBundle } from "@codai/axiom-schema";
+import { parseDigestRef, sha256Hex } from "@codwen/axiom-canon";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 import type { ContentReader } from "../types.js";
 
 function decodeBlob(blob: { encoding: "utf8" | "base64"; data: string }): Uint8Array {

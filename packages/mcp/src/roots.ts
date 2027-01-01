@@ -2,7 +2,7 @@ import { realpath as realpathCb } from "node:fs";
 import { stat } from "node:fs/promises";
 import * as path from "node:path";
 import { promisify } from "node:util";
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 
 const realpathNative: (p: string) => Promise<string> = promisify(realpathCb.native);
 const IS_WIN32 = process.platform === "win32";

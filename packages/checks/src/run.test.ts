@@ -1,4 +1,4 @@
-import { sha256Hex } from "@codai/axiom-canon";
+import { sha256Hex } from "@codwen/axiom-canon";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { builtinRegistry, PredicateRegistry } from "./registry.js";

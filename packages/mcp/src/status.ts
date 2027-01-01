@@ -12,7 +12,7 @@ import {
   type LockStatus,
   lockStatus,
   verifyChain,
-} from "@codai/axiom-apply";
+} from "@codwen/axiom-apply";
 
 export interface RootStatus {
   root: string;

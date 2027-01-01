@@ -24,7 +24,7 @@ Nothing you stored with 2.x stops working: every 3.x release keeps reading the 2
   (pinned by the `plan-basic-v2` golden fixture), so stored manifests, signatures and
   `confirmDigest` values stay valid — only newly authored documents move.
 - Clients that compare `apiVersion` against a literal must accept both strings.
-  `@codai/axiom-schema` exports `API_VERSION` (canonical), `API_VERSION_V2`,
+  `@codwen/axiom-schema` exports `API_VERSION` (canonical), `API_VERSION_V2`,
   `API_VERSIONS` and `isLegacyApiVersion()`.
 - CEL/Cedar policies that test `manifest.apiVersion.startsWith('axiom.dev/')` must also
   accept `axiom.codai.ro/`.
@@ -37,7 +37,7 @@ Nothing you stored with 2.x stops working: every 3.x release keeps reading the 2
 {
   "$schema": "https://dragoscv.github.io/axiom/schemas/v3/AxiomConfig.schema.json",
   "version": 3,
-  "extends": ["axiom:strict", "./team.json", "@codai/axiom-pack-house"],
+  "extends": ["axiom:strict", "./team.json", "@codwen/axiom-pack-house"],
   "gate": { "deny": ["infra/prod/**"], "mode": "warn" },
   "checks": { "extends": "strict", "checks": [] }
 }
@@ -51,7 +51,7 @@ Nothing you stored with 2.x stops working: every 3.x release keeps reading the 2
     root or `~/.axiom`;
   - `axiom:default`, `axiom:strict`, `axiom:permissive` — the builtin check profile of that
     name plus a matching gate pack;
-  - `@codai/axiom-pack-<name>` — an npm package that must **already be installed** in the
+  - `@codwen/axiom-pack-<name>` — an npm package that must **already be installed** in the
     repository's `node_modules` (AXIOM never installs anything) and ships `axiom-pack.json`
     (through `exports` or `package.json#axiomPack`). Packages outside the `@codai` scope
     resolve only with `"allowNpmPacks": true`.
@@ -87,7 +87,7 @@ concepts onto v2 and says plainly what has no equivalent yet.
 
 ## What v1 was, and why it was replaced
 
-v1 (`@codai/axiom-mcp` ≤ 1.0.24) parsed a `.axm` "agent" file into an IR, ran
+v1 (`@codwen/axiom-mcp` ≤ 1.0.24) parsed a `.axm` "agent" file into an IR, ran
 fixed emitters (a Next.js 14 web app, a `node:http` API, Dockerfile and batch
 placeholders), wrote a manifest, and exposed the whole thing over a plain
 `node:http` JSON server on port 3411 that was not MCP. Verified on 2026-09-18:
@@ -109,7 +109,7 @@ choice. There is nothing in a v1 manifest whose integrity v2 could vouch for.
 |----|----|
 | `.axm` agent file | `Plan` JSON (`apiVersion: "axiom.dev/v2"`, `kind: "Plan"`). The `.axm` v2 grammar compiles 1:1 to `Plan` (`axiom compile <plan.axm>`, `axiom_axm_parse`; [docs/reference/axm-syntax.md](docs/reference/axm-syntax.md)). |
 | IR (`agents[]`, `version`) | No IR. The `Plan` is the input; the `ManifestBundle` is the canonical output. |
-| Emitters (`webapp`, `apiservice`, `docker`, `batch`) | Removed. **Your agent writes the content** and puts it in `artifacts[].source` (`inline`, or `cas` for large trees). Optional template emitters exist as a separate plugin, `@codai/axiom-emitters-web` (`source: {type:"template"}`; [docs/guides/emitters.md](docs/guides/emitters.md)) — not in core. |
+| Emitters (`webapp`, `apiservice`, `docker`, `batch`) | Removed. **Your agent writes the content** and puts it in `artifacts[].source` (`inline`, or `cas` for large trees). Optional template emitters exist as a separate plugin, `@codwen/axiom-emitters-web` (`source: {type:"template"}`; [docs/guides/emitters.md](docs/guides/emitters.md)) — not in core. |
 | `manifest.json` with `contentUtf8` / `contentBase64` | `ManifestBundle`: a JCS-canonical `manifest` body holding only digests, plus `blobs` (inline side-channel) or a CAS under `<root>/.axiom/cas/`. |
 | `irHash`, `buildId`, `createdAt: deterministic-…` | `manifestDigest = sha256(JCS(manifest))`, `planDigest`, per-artifact `digest.sha256`. No timestamps inside anything hashed. |
 | Profiles with `constraints` (`max_dependencies`, `frontend_bundle_kb`, …) | `Profile` with `checks[]` of typed predicates (`deps.max`, `content.maxBytes`, `path.deny`, …). See [docs/guides/checks.md](docs/guides/checks.md). |
@@ -122,7 +122,7 @@ choice. There is nothing in a v1 manifest whose integrity v2 could vouch for.
 | `axiom_diff` (JSON-Patch between IRs) | `axiom_manifest_diff` (added / removed / changed artifacts between two manifests). |
 | `AXIOM_REPO_ROOT` env var, `.git` walk-up | Removed. Roots are an explicit `--root` allowlist; no `cwd` or env fallback. |
 | `postinstall` writing `~/.mcp/servers/axiom.json` | Removed. No install-time side effects. |
-| `vscode-bridge` | Removed. `@codai/axiom-axm-lsp` (hand-written `vscode-languageserver`, D-14) + the `axiom-axm` VS Code extension replace it. |
+| `vscode-bridge` | Removed. `@codwen/axiom-axm-lsp` (hand-written `vscode-languageserver`, D-14) + the `axiom-axm` VS Code extension replace it. |
 
 ## Tooling — `axiom migrate v1`
 
@@ -174,6 +174,6 @@ write into the repository root.
 
 ## Deprecation of 1.x
 
-After 2.0.0 ships, every `@codai/axiom-*` package at `< 2.0.0` is marked
+After 2.0.0 ships, every `@codwen/axiom-*` package at `< 2.0.0` is marked
 deprecated on npm with a pointer to this file. No further 1.x releases are
 planned; see [docs/reference/versioning.md](docs/reference/versioning.md).

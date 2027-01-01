@@ -1,6 +1,6 @@
 # Builder mcp@v2
 
-*Builder id `https://dragoscv.github.io/axiom/spec/builder/mcp@v2`: the AXIOM toolchain (`@codai/axiom-mcp` and the engines it bundles) acting as builder or verifier in AXIOM statements.*
+*Builder id `https://dragoscv.github.io/axiom/spec/builder/mcp@v2`: the AXIOM toolchain (`@codwen/axiom-mcp` and the engines it bundles) acting as builder or verifier in AXIOM statements.*
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@
 
 A statement carrying this id was produced by the AXIOM code in `packages/canon` (statement
 builders), `packages/plan` (compilation) and `packages/apply` (`verifyTree`), shipped as
-`@codai/axiom-mcp`, the `axiom` standalone binary or the `dragoscv/axiom/action` GitHub Action.
+`@codwen/axiom-mcp`, the `axiom` standalone binary or the `dragoscv/axiom/action` GitHub Action.
 It runs with:
 
 - **no clock in anything hashed** — timestamps appear only in optional `runDetails.metadata`;

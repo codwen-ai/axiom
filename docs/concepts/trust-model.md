@@ -145,7 +145,7 @@ JCS (RFC 8785) form, so the journal can be shared without the content. `axiom jo
 `principal`, `policy_evaluations`, `tool_calls[].args_hash`, `decided_at`; the RFC leaves the
 argument canonicalization open, AXIOM pins JCS and records `args_state` as the thread proposes).
 The subject is the content-addressed invocation (`{name: tool, digest: {sha256: <args hash>}}`).
-The URI lives in one constant (`AGENT_DECISION_V0_1` in `@codai/axiom-canon`) because #554 intends
+The URI lives in one constant (`AGENT_DECISION_V0_1` in `@codwen/axiom-canon`) because #554 intends
 an `in-toto.io` alias once the working group agrees.
 
 ### OWASP Agent Control Standard

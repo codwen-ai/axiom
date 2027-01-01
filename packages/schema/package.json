@@ -1,5 +1,5 @@
 {
-  "name": "@codai/axiom-schema",
+  "name": "@codwen/axiom-schema",
   "version": "3.0.0",
   "description": "Zod v4 schemas, closed error codes and JSON Schema for AXIOM v2 Plan, Manifest, CheckReport, ApplyResult, Profile and Journal",
   "license": "MIT",

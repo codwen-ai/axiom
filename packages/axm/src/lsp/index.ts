@@ -1,7 +1,7 @@
 /**
- * `@codai/axiom-axm/lsp` — language server for `.axm` (docs/reference/axm-syntax.md "Editor support").
- * Merged from the former `@codai/axiom-axm-lsp` package in 3.0 (D-45); that package now only
- * re-exports this entry. Kept OUT of the main `@codai/axiom-axm` entry so parser consumers (the
+ * `@codwen/axiom-axm/lsp` — language server for `.axm` (docs/reference/axm-syntax.md "Editor support").
+ * Merged from the former `@codwen/axiom-axm-lsp` package in 3.0 (D-45); that package now only
+ * re-exports this entry. Kept OUT of the main `@codwen/axiom-axm` entry so parser consumers (the
  * mcp bundle) never load `vscode-languageserver`.
  *
  * The feature functions are pure (text in, LSP structures out) so hosts other than the bundled

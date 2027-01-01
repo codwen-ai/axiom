@@ -389,10 +389,10 @@ importers:
 
   packages/apply:
     dependencies:
-      '@codai/axiom-canon':
+      '@codwen/axiom-canon':
         specifier: workspace:*
         version: link:../canon
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       diff:
@@ -424,7 +424,7 @@ importers:
 
   packages/axm:
     dependencies:
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       chevrotain:
@@ -437,10 +437,10 @@ importers:
         specifier: 'catalog:'
         version: 1.0.15
     devDependencies:
-      '@codai/axiom-checks':
+      '@codwen/axiom-checks':
         specifier: workspace:*
         version: link:../checks
-      '@codai/axiom-plan':
+      '@codwen/axiom-plan':
         specifier: workspace:*
         version: link:../plan
       fast-check:
@@ -458,7 +458,7 @@ importers:
 
   packages/axm-lsp:
     dependencies:
-      '@codai/axiom-axm':
+      '@codwen/axiom-axm':
         specifier: workspace:*
         version: link:../axm
     devDependencies:
@@ -489,10 +489,10 @@ importers:
 
   packages/checks:
     dependencies:
-      '@codai/axiom-canon':
+      '@codwen/axiom-canon':
         specifier: workspace:*
         version: link:../canon
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       '@marcbachmann/cel-js':
@@ -533,7 +533,7 @@ importers:
 
   packages/conformance:
     devDependencies:
-      '@codai/axiom-mcp':
+      '@codwen/axiom-mcp':
         specifier: workspace:*
         version: link:../mcp
       '@modelcontextprotocol/conformance':
@@ -555,10 +555,10 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@codai/axiom-plan':
+      '@codwen/axiom-plan':
         specifier: workspace:*
         version: link:../plan
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       tsdown:
@@ -576,22 +576,22 @@ importers:
 
   packages/mcp:
     dependencies:
-      '@codai/axiom-apply':
+      '@codwen/axiom-apply':
         specifier: workspace:*
         version: link:../apply
-      '@codai/axiom-axm':
+      '@codwen/axiom-axm':
         specifier: workspace:*
         version: link:../axm
-      '@codai/axiom-canon':
+      '@codwen/axiom-canon':
         specifier: workspace:*
         version: link:../canon
-      '@codai/axiom-checks':
+      '@codwen/axiom-checks':
         specifier: workspace:*
         version: link:../checks
-      '@codai/axiom-plan':
+      '@codwen/axiom-plan':
         specifier: workspace:*
         version: link:../plan
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       '@modelcontextprotocol/server':
@@ -601,7 +601,7 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@codai/axiom-emitters-web':
+      '@codwen/axiom-emitters-web':
         specifier: workspace:*
         version: link:../emitters-web
       '@modelcontextprotocol/client':
@@ -626,28 +626,28 @@ importers:
       '@cedar-policy/cedar-wasm':
         specifier: 'catalog:'
         version: 4.13.0
-      '@codai/axiom-hook-darwin-arm64':
+      '@codwen/axiom-hook-darwin-arm64':
         specifier: workspace:*
         version: link:../axiom-hook-darwin-arm64
-      '@codai/axiom-hook-darwin-x64':
+      '@codwen/axiom-hook-darwin-x64':
         specifier: workspace:*
         version: link:../axiom-hook-darwin-x64
-      '@codai/axiom-hook-linux-arm64':
+      '@codwen/axiom-hook-linux-arm64':
         specifier: workspace:*
         version: link:../axiom-hook-linux-arm64
-      '@codai/axiom-hook-linux-x64':
+      '@codwen/axiom-hook-linux-x64':
         specifier: workspace:*
         version: link:../axiom-hook-linux-x64
-      '@codai/axiom-hook-win32-x64':
+      '@codwen/axiom-hook-win32-x64':
         specifier: workspace:*
         version: link:../axiom-hook-win32-x64
 
   packages/plan:
     dependencies:
-      '@codai/axiom-canon':
+      '@codwen/axiom-canon':
         specifier: workspace:*
         version: link:../canon
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       yaml:
@@ -688,13 +688,13 @@ importers:
 
   packages/testkit:
     dependencies:
-      '@codai/axiom-canon':
+      '@codwen/axiom-canon':
         specifier: workspace:*
         version: link:../canon
-      '@codai/axiom-plan':
+      '@codwen/axiom-plan':
         specifier: workspace:*
         version: link:../plan
-      '@codai/axiom-schema':
+      '@codwen/axiom-schema':
         specifier: workspace:*
         version: link:../schema
       fast-check:
@@ -716,7 +716,7 @@ importers:
 
   packages/vscode-axm:
     dependencies:
-      '@codai/axiom-axm':
+      '@codwen/axiom-axm':
         specifier: workspace:*
         version: link:../axm
       vscode-languageclient:

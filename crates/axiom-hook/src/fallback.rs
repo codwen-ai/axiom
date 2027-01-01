@@ -19,7 +19,15 @@ pub fn timeout() -> Duration {
         .filter(|ms| (100..=600_000).contains(ms))
         .map_or(DEFAULT_TIMEOUT, Duration::from_millis)
 }
-const CLI_REL: [&str; 5] = ["node_modules", "@codai", "axiom-mcp", "dist", "cli.js"];
+/// npm-layout scopes for the installed mcp CLI, preferred first: the post-rename `@codwen`
+/// scope, then the pre-rename `@codai` one (both are the project's own).
+const CLI_SCOPES: [&str; 2] = ["@codwen", "@codai"];
+
+fn cli_rel(scope: &str) -> PathBuf {
+    ["node_modules", scope, "axiom-mcp", "dist", "cli.js"]
+        .iter()
+        .collect()
+}
 
 /// How to start the full gate: `program` + leading args, then `gate <args…>`.
 #[derive(Debug, Clone, PartialEq)]
@@ -105,13 +113,13 @@ pub fn discover(override_path: Option<OsString>, path_var: Option<OsString>) -> 
         // npm/pnpm global install: `<dir>\axiom.cmd` shim. Run its cli.js with node directly.
         let shim_dir =
             std::env::split_paths(path_var.as_ref()?).find(|d| d.join("axiom.cmd").is_file())?;
-        let rel: PathBuf = CLI_REL.iter().collect();
-        let script = [
-            shim_dir.join(&rel),
-            shim_dir.join("global").join("5").join(&rel),
-        ]
-        .into_iter()
-        .find(|p| p.is_file())?;
+        let script = CLI_SCOPES
+            .into_iter()
+            .flat_map(|scope| {
+                let rel = cli_rel(scope);
+                [shim_dir.join(&rel), shim_dir.join("global").join("5").join(&rel)]
+            })
+            .find(|p| p.is_file())?;
         return node_launcher(path_var.as_ref(), Some(&shim_dir), script);
     }
     None
@@ -227,8 +235,9 @@ mod tests {
         let npm = tmp("npm");
         touch(&npm.join("axiom.cmd"));
         touch(&npm.join("node.exe"));
-        let cli: PathBuf = CLI_REL.iter().collect();
+        let cli = cli_rel("@codwen");
         touch(&npm.join(&cli));
+        touch(&npm.join(cli_rel("@codai"))); // legacy scope present too: @codwen must win
         let l = discover(None, Some(std::env::join_paths([&npm]).unwrap())).expect("npm shim");
         assert_eq!(l.program, npm.join("node.exe"));
         assert_eq!(l.lead, vec![npm.join(&cli).into_os_string()]);
@@ -243,6 +252,17 @@ mod tests {
         assert_eq!(
             l.lead,
             vec![pnpm.join("global").join("5").join(&cli).into_os_string()]
+        );
+
+        // Legacy-only install: the pre-rename scope keeps resolving.
+        let legacy = tmp("legacy");
+        touch(&legacy.join("axiom.cmd"));
+        touch(&legacy.join(cli_rel("@codai")));
+        let l =
+            discover(None, Some(std::env::join_paths([&legacy, &npm]).unwrap())).expect("legacy shim");
+        assert_eq!(
+            l.lead,
+            vec![legacy.join(cli_rel("@codai")).into_os_string()]
         );
     }
 }

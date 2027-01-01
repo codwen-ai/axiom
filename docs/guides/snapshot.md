@@ -42,7 +42,7 @@ snapshot records facts, not guesses, and is bound to an allowlisted root.
 }
 ```
 
-Schema: `RepoSnapshotSchema` in `@codai/axiom-schema` (`packages/schema/schemas/RepoSnapshot.schema.json`,
+Schema: `RepoSnapshotSchema` in `@codwen/axiom-schema` (`packages/schema/schemas/RepoSnapshot.schema.json`,
 `axiom schema RepoSnapshot`, resource `axiom://schema/RepoSnapshot`).
 
 - `path` is a `RelPath` (relative POSIX, NFC, no reserved names). Entries whose name cannot be
@@ -87,7 +87,7 @@ too, so `exclude: ["vendor/**"]` prunes the walk). Syntax is deliberately tiny a
 
 ## Diff
 
-`diffSnapshots(a, b)` (exported from `@codai/axiom-mcp`'s `snapshot.ts`) and `axiom snapshot diff
+`diffSnapshots(a, b)` (exported from `@codwen/axiom-mcp`'s `snapshot.ts`) and `axiom snapshot diff
 a.json b.json` return `{ added[], removed[], changed: [{ path, from, to }] }` — pure, sorted, keyed
 by path. `changed` compares `sha256` when both sides have one, else `bytes` + `kind`; a `mode` or
 `kind` change also counts. There is deliberately no MCP diff tool: an agent that holds two snapshots

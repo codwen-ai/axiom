@@ -1,5 +1,5 @@
-import { sha256Hex } from "@codai/axiom-canon";
-import type { ManifestBundle, PlanInput } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import type { ManifestBundle, PlanInput } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { compilePlan } from "./compile.js";
 import { verifyBundle } from "./verify.js";

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { ManifestBody } from "@codai/axiom-schema";
+import type { ManifestBody } from "@codwen/axiom-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { builtinRegistry } from "../registry.js";
 import { runChecks } from "../run.js";

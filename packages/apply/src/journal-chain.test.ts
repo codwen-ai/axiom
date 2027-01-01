@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import * as path from "node:path";
-import { AxiomError, type DigestRef, type Journal } from "@codai/axiom-schema";
+import { AxiomError, type DigestRef, type Journal } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import {

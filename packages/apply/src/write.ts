@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import * as path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { type ArtifactMode, AxiomError } from "@codai/axiom-schema";
+import { type ArtifactMode, AxiomError } from "@codwen/axiom-schema";
 import { errnoCode, fsyncDir, IS_WIN32, nsPath, sha256Of } from "./fsx.js";
 
 export const RENAME_RETRIES = 5;

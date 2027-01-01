@@ -20,7 +20,7 @@ Each term links to the page that defines it in full.
 | **bundle** | A manifest plus the bytes it needs to apply: `{ manifest, manifestDigest, blobs }` (`ManifestBundle`). Blobs are inline (≤ 256 KiB each, ≤ 4 MiB total) or live in the CAS. |
 | **CAS** | The per-root content-addressed store under `.axiom/cas/sha256/`. Bytes are re-hashed on every read. [CAS](cas.md). |
 | **profile** | Two things share the name. A **check profile** is a named list of predicates plus limits (`default`, `strict`, `permissive`, or your own in `.axiom/profiles/<name>.json`) that `check`/`apply` evaluate over a whole manifest. The **gate policy** is the flat object the gate reads, from the `gate` section of `.axiom/axiom.json` (or the legacy `.axiom/gate-profile.json`). [Profiles](../reference/profiles.md). |
-| **pack** | A reusable policy layer pulled in with `extends`: built-in `axiom:default|strict|permissive`, a relative file, or an npm package `@codai/axiom-pack-*`. Also the `house` command-rule pack (`commands.pack: "house"`). |
+| **pack** | A reusable policy layer pulled in with `extends`: built-in `axiom:default|strict|permissive`, a relative file, or an npm package `@codwen/axiom-pack-*`. Also the `house` command-rule pack (`commands.pack: "house"`). |
 
 ## Decisions
 

@@ -1,4 +1,4 @@
-# @codai/axiom-canon
+# @codwen/axiom-canon
 
 Zero-dependency canonicalization and attestation primitives for AXIOM v2.
 

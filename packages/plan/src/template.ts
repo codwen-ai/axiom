@@ -1,12 +1,12 @@
 /**
  * Template sources (v2.1, D-13). An *emitter* is a versioned bag of small, pure,
  * deterministic file templates. The compiler never ships one — the caller injects an
- * `EmitterRegistry` (`compilePlan(plan, { emitters })`); `@codai/axiom-emitters-web`
+ * `EmitterRegistry` (`compilePlan(plan, { emitters })`); `@codwen/axiom-emitters-web`
  * is the reference implementation. The emitter version is recorded in
  * `manifest.toolchain.emitters[<id>]`, so bumping it changes the manifest digest.
  */
 
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 
 /** Structural subset of `z.ZodType.safeParse` — keeps `plan` free of a zod dependency. */
 export interface ParamsSchema<T = unknown> {

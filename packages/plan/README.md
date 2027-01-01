@@ -1,4 +1,4 @@
-# @codai/axiom-plan
+# @codwen/axiom-plan
 
 Plan → ManifestBundle compiler for AXIOM v2 (design §2).
 

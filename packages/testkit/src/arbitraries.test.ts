@@ -1,5 +1,5 @@
-import { compilePlan, verifyBundle } from "@codai/axiom-plan";
-import { PlanSchema, RelPathSchema } from "@codai/axiom-schema";
+import { compilePlan, verifyBundle } from "@codwen/axiom-plan";
+import { PlanSchema, RelPathSchema } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { planArb, relPathArb } from "./arbitraries.js";

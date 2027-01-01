@@ -14,7 +14,7 @@ How a code reaches a caller:
 |---|---|
 | MCP tool | `isError: true` result whose text is `{ code, message, path?, details? }` — a handler never throws; `apply`/`check` failures that are *results* (`ApplyResult.error`, `Finding.facts.code`) come back as normal results with the code inside |
 | CLI | result objects (`ApplyResult`, `CheckReport`) on stdout with exit `1`; every other failure is one flat JSON line on stderr, `{"code","message","details?"}`, with exit `2` ([cli.md § Errors](cli.md#errors)) |
-| Library (`@codai/axiom-*`) | `AxiomError` thrown, except `apply()` which always returns an `ApplyResult` with `error.code` |
+| Library (`@codwen/axiom-*`) | `AxiomError` thrown, except `apply()` which always returns an `ApplyResult` with `error.code` |
 | Gate | the deny document on stdout carries `axiom.code`; stderr gets `AXIOM GATE DENY <code>: <reason>` |
 
 "Raised by" names the package(s) whose source constructs the code (tests excluded); `mcp`

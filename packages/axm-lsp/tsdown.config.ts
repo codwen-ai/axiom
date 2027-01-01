@@ -18,7 +18,7 @@ export default defineConfig([
   },
   {
     ...shared,
-    // Deprecated shim (D-45): the bin only forwards to `@codai/axiom-axm/lsp/main`.
+    // Deprecated shim (D-45): the bin only forwards to `@codwen/axiom-axm/lsp/main`.
     entry: { main: "src/main.ts" },
     dts: false,
     clean: false,

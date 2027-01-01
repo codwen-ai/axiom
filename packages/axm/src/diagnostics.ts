@@ -1,4 +1,4 @@
-import type { ErrorCode } from "@codai/axiom-schema";
+import type { ErrorCode } from "@codwen/axiom-schema";
 import type { IToken } from "chevrotain";
 
 export interface Position {

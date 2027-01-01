@@ -25,13 +25,13 @@ timeline
 | D-04 | DSSE signing is not in 2.0; arrives later with the key held in CI; the unsigned in-toto Statement is still the record | 2026-09-18 | 2.1.0 |
 | D-05 | Git PR mode is not in 2.0; when it lands it is `spawn` with an args array, commit message via `-F -`, no shell | 2026-09-18 | 2.1.0 |
 | D-06 | Toolchain: TypeScript 7 (tsgo), tsdown, Biome, Vitest 5, Changesets 3, fast-check, scoped Stryker, pnpm catalog — all latest stable | 2026-09-18 | 2.0.0 |
-| D-07 | Keep the `@codai/axiom-*` npm scope for continuity; deprecate every 1.x version | 2026-09-18 | 2.0.0 |
+| D-07 | Keep the `@codai/axiom-*` npm scope for continuity; deprecate every 1.x version (superseded 2027-01: the scope moves to `@codwen/axiom-*`) | 2026-09-18 | 2.0.0 |
 | D-08 | Root-level report litter is archived under `docs/archive/v1/` with `git mv`, never deleted ("curata, dar arhiveaza nu sterge") | 2026-09-18 | 2.0.0 |
 | D-09 | Repo hygiene as brivio-style `scripts/check-*.mjs` + `run-guards.mjs`, `.github/instructions/` and skills | 2026-09-18 | 2.0.0 |
 | D-10 | MCP transport is stdio only in 2.0; Streamable HTTP follows | 2026-09-18 | 2.0.0 (HTTP 2.1.0) |
 | D-11 | Budgets enforced in CI: eager bin < 950 KB, cold start p50 < 250 ms, gate p95 < 120 ms in-process | 2026-09-18 | 2.0.0 |
 | D-12 | Minimum Node is ≥ 22.14 (Vitest 5 / tsdown floor) | 2026-09-18 | 2.0.0 |
-| D-13 | Template emitters are an optional plugin (`@codai/axiom-emitters-web`, Next 16 / Hono 4), injected as an interface; `plan` never depends on them | 2026-09-18 | 2.1.0 |
+| D-13 | Template emitters are an optional plugin (`@codwen/axiom-emitters-web`, Next 16 / Hono 4), injected as an interface; `plan` never depends on them | 2026-09-18 | 2.1.0 |
 | D-14 | The `.axm` LSP is a hand-written `vscode-languageserver` reusing `parseAxm`, **not** Langium — one grammar in the repo, drift impossible by construction | 2026-09-18 | 2.1.0 |
 | D-15 | `expr.cel` uses `@marcbachmann/cel-js` 8 behind a closed function allowlist, literal-only `matches()`, AST/size/time caps — it passes the offline/determinism bar | 2026-09-18 | 2.1.0 |
 | D-16 | Signing = detached DSSE v1.0.2 over `JCS(ManifestBody)` with Ed25519, envelopes outside the canonical body, per-root trust store, integer `counter` for anti-rollback, state advanced only on `status: applied` | 2026-09-18 | 2.1.0 |

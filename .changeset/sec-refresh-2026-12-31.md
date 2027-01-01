@@ -1,6 +1,6 @@
 ---
-"@codai/axiom-apply": patch
-"@codai/axiom-mcp": patch
+"@codwen/axiom-apply": patch
+"@codwen/axiom-mcp": patch
 ---
 
 Security refresh after the 2026-12-31 audit:

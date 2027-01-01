@@ -1,10 +1,10 @@
-# @codai/axiom-checks
+# @codwen/axiom-checks
 
 Predicate-based checks engine for AXIOM v2 (design §3). Deterministic, offline,
 data-driven by JSON `CheckRef`s — no expression language in 2.0.
 
 ```ts
-import { loadProfile, runChecks } from "@codai/axiom-checks";
+import { loadProfile, runChecks } from "@codwen/axiom-checks";
 const profile = await loadProfile("strict", {
   searchDirs: [".axiom/profiles"],
 });

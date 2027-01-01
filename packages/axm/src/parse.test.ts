@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compilePlan } from "@codai/axiom-plan";
-import type { Plan } from "@codai/axiom-schema";
+import { compilePlan } from "@codwen/axiom-plan";
+import type { Plan } from "@codwen/axiom-schema";
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { type Diagnostic, formatAxm, hereDocTerminator, parseAxm } from "./index.js";

@@ -2,9 +2,9 @@
 
 *Every way to get `axiom` onto a machine or into a workflow, which one to pick, and how to verify what you downloaded.*
 
-AXIOM ships as **one npm package**, `@codai/axiom-mcp`, whose `axiom` bin is the MCP server, the
+AXIOM ships as **one npm package**, `@codwen/axiom-mcp`, whose `axiom` bin is the MCP server, the
 CLI, the `gate --stdin` hook and the engine the GitHub Action installs. The other eight
-`@codai/axiom-*` packages are libraries you only need when embedding the engines in your own code
+`@codwen/axiom-*` packages are libraries you only need when embedding the engines in your own code
 ([codai](../integration/codai.md) does). Node ≥ 22.14 is required for every channel except the
 standalone binaries.
 
@@ -138,7 +138,7 @@ attested bytes (`gh attestation verify "$(brew --prefix)/bin/axiom" --owner drag
 ## VS Code extension — `.axm` language support
 
 Download `axiom-axm-<version>.vsix` from the [GitHub release](https://github.com/dragoscv/axiom/releases)
-that matches your `@codai/axiom-mcp` version, then:
+that matches your `@codwen/axiom-mcp` version, then:
 
 ```sh
 code --install-extension axiom-axm-<version>.vsix
@@ -159,7 +159,7 @@ for Cursor, VSCodium, Windsurf and Gitpod. Features and the `mcp.json` that pair
     root: .
 ```
 
-The composite action installs `@codai/axiom-mcp@<version>` (input `version`, default `2`) with
+The composite action installs `@codwen/axiom-mcp@<version>` (input `version`, default `2`) with
 `npm i -g` on the runner and runs `axiom verify --tree`. `@v2` is a moving tag force-updated on
 every `v2.*` release (D-31); pin a full tag or SHA if you prefer. Inputs, outputs and the
 attestation flow: [integration/github-action.md](../integration/github-action.md).

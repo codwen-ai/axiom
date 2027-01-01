@@ -1,5 +1,5 @@
-import { createEmitterRegistry } from "@codai/axiom-plan";
-import type { PlanInput } from "@codai/axiom-schema";
+import { createEmitterRegistry } from "@codwen/axiom-plan";
+import type { PlanInput } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { GOLDEN_PARAMS } from "./fixtures.js";
 import { webEmitter } from "./index.js";
@@ -38,11 +38,11 @@ const plan: PlanInput = {
 };
 
 // Pinned: proves the emitter output + digest are stable across machines and OSes.
-const EXPECTED_DIGEST = "sha256:a88a1ecf5f08823e43dc8380b7f87b0a5e600d69ca77644a4a163b0818515a1f";
+const EXPECTED_DIGEST = "sha256:b9ae7525865a1b0626bf6ca6854778cf8ba0c9f38a7c607b2d9fa40e0101f963";
 
 describe("compilePlan with the web emitter", () => {
   it("compiles three template sources deterministically", async () => {
-    const { compilePlan } = await import("@codai/axiom-plan");
+    const { compilePlan } = await import("@codwen/axiom-plan");
     const a = await compilePlan(plan, { emitters: registry });
     const b = await compilePlan(plan, { emitters: registry });
     expect(a.bundle.manifestDigest).toBe(b.bundle.manifestDigest);
@@ -57,7 +57,7 @@ describe("compilePlan with the web emitter", () => {
   });
 
   it("a different emitter version changes the manifest digest, not the plan digest", async () => {
-    const { compilePlan } = await import("@codai/axiom-plan");
+    const { compilePlan } = await import("@codwen/axiom-plan");
     const base = await compilePlan(plan, { emitters: registry });
     const bumped = await compilePlan(plan, {
       emitters: createEmitterRegistry([{ ...webEmitter, version: "2.0.1" }]),
@@ -68,7 +68,7 @@ describe("compilePlan with the web emitter", () => {
   });
 
   it("an unknown template inside a known emitter fails closed", async () => {
-    const { compilePlan } = await import("@codai/axiom-plan");
+    const { compilePlan } = await import("@codwen/axiom-plan");
     await expect(
       compilePlan(
         {
@@ -86,7 +86,7 @@ describe("compilePlan with the web emitter", () => {
   });
 
   it("bad params fail with ERR_TEMPLATE_PARAMS carrying issues", async () => {
-    const { compilePlan } = await import("@codai/axiom-plan");
+    const { compilePlan } = await import("@codwen/axiom-plan");
     await expect(
       compilePlan(
         {

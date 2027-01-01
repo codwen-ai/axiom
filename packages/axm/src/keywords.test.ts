@@ -1,4 +1,4 @@
-import { PlanSchema } from "@codai/axiom-schema";
+import { PlanSchema } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { formatAxm, KEYWORD_IMAGES, parseAxm } from "./index.js";
 

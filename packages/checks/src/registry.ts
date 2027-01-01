@@ -1,4 +1,4 @@
-import { AxiomError, type Finding } from "@codai/axiom-schema";
+import { AxiomError, type Finding } from "@codwen/axiom-schema";
 import { BUILTIN_PREDICATES } from "./predicates/index.js";
 import type { AnyPredicate, PredicateId } from "./types.js";
 

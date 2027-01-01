@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { KEYWORD_IMAGES } from "@codai/axiom-axm";
+import { KEYWORD_IMAGES } from "@codwen/axiom-axm";
 import { describe, expect, it } from "vitest";
 
 const grammar = JSON.parse(

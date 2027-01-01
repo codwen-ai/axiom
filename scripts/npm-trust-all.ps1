@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Enable npm trusted publishing (GitHub Actions OIDC) for every publishable @codai/axiom-*
+  Enable npm trusted publishing (GitHub Actions OIDC) for every publishable @codwen/axiom-*
   package in one go, and print the resulting trust list per package.
 
 .DESCRIPTION
@@ -11,7 +11,7 @@
   duplicated (npm answers 409 → treated as OK).
 
   Package list = every non-private packages/*/package.json, so it includes the five native
-  hook packages added in 3.0 (S-1318): @codai/axiom-hook-win32-x64, -linux-x64, -linux-arm64,
+  hook packages added in 3.0 (S-1318): @codwen/axiom-hook-win32-x64, -linux-x64, -linux-arm64,
   -darwin-x64, -darwin-arm64. A package must EXIST on npm before a trusted publisher can be
   attached to it (release run 35322058007 404'd for exactly that), so each new name needs one
   manual publish from a logged-in terminal first (a bin-less `0.0.0-bootstrap.0` under
@@ -35,7 +35,7 @@ $ErrorActionPreference = 'Stop'
 # `npm trust github ... --loglevel warn` mis-parses `warn` as a positional (EUSAGE); use the env var.
 $env:npm_config_loglevel = 'warn'
 $root = Split-Path -Parent $PSScriptRoot
-$ignored = @('@codai/axiom-testkit', '@codai/axiom-conformance')
+$ignored = @('@codwen/axiom-testkit', '@codwen/axiom-conformance')
 
 $who = npm whoami 2>$null
 if (-not $who) { Write-Error 'not logged in to npm — run `npm login` (web) first'; exit 2 }

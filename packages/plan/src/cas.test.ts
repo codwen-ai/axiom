@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import { isAxiomError } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { isAxiomError } from "@codwen/axiom-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { casGet, casGetUnverified, casHas, casPath, casPut } from "./cas.js";
 

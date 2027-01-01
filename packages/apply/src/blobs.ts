@@ -6,7 +6,7 @@ import {
   type ManifestArtifact,
   type ManifestBundle,
   toDigestRef,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { errnoCode, nsPath, sha256Of } from "./fsx.js";
 
 export const CAS_BLOB_BYTES_MAX: number = 32 * 1024 * 1024;

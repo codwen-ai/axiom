@@ -1,8 +1,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type CompileOptions, type CompileResult, compilePlan } from "@codai/axiom-plan";
-import type { ManifestBundle, PlanInput } from "@codai/axiom-schema";
+import { type CompileOptions, type CompileResult, compilePlan } from "@codwen/axiom-plan";
+import type { ManifestBundle, PlanInput } from "@codwen/axiom-schema";
 
 export interface MakeBundleOptions extends CompileOptions {
   name?: string;

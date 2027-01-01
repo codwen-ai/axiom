@@ -2,7 +2,7 @@
 
 *What `apply` promises, what it does not, what `.axiom/` holds afterwards, how several agents share one root, and how PR mode commits to a branch from an isolated worktree.*
 
-`@codai/axiom-apply` takes a verified `ManifestBundle` and a root and either
+`@codwen/axiom-apply` takes a verified `ManifestBundle` and a root and either
 writes the change set atomically (from the user tree's point of view) or leaves
 the tree exactly as it found it. `apply()` never throws; every failure is an
 `ApplyResult` with `status: failed | rolled-back` and an `error.code` from the

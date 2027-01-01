@@ -1,7 +1,7 @@
 {
-  "name": "@codai/axiom-axm",
+  "name": "@codwen/axiom-axm",
   "version": "3.0.0",
-  "description": "AXIOM `.axm` front-end: Chevrotain lexer + CST parser that compiles the .axm DSL 1:1 into a Plan, with position-bearing diagnostics and a deterministic inverse printer — plus the `.axm` language server (`@codai/axiom-axm/lsp`, bin `axm-lsp`)",
+  "description": "AXIOM `.axm` front-end: Chevrotain lexer + CST parser that compiles the .axm DSL 1:1 into a Plan, with position-bearing diagnostics and a deterministic inverse printer — plus the `.axm` language server (`@codwen/axiom-axm/lsp`, bin `axm-lsp`)",
   "license": "MIT",
   "author": "Dragos Catalin Vladulescu",
   "repository": {
@@ -58,14 +58,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@codai/axiom-schema": "workspace:*",
+    "@codwen/axiom-schema": "workspace:*",
     "chevrotain": "catalog:",
     "vscode-languageserver": "catalog:",
     "vscode-languageserver-textdocument": "catalog:"
   },
   "devDependencies": {
-    "@codai/axiom-checks": "workspace:*",
-    "@codai/axiom-plan": "workspace:*",
+    "@codwen/axiom-checks": "workspace:*",
+    "@codwen/axiom-plan": "workspace:*",
     "fast-check": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

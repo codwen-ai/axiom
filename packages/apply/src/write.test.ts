@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import * as path from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
+import { sha256Hex } from "@codwen/axiom-canon";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { unifiedDiff } from "./diff.js";
 import { mkRoot } from "./test-helpers.js";
