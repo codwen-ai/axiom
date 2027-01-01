@@ -540,47 +540,49 @@ function indexTreeOid(entries: readonly IndexEntry[], algo: string): Buffer {
 
 function entryDiffers(root: string, e: IndexEntry, algo: string, indexMtimeNs: bigint): boolean {
   const abs = path.join(root, ...e.path.split("/"));
-  // Open first, verify after: a regular file is read through the descriptor whose inode was
-  // compared with the lstat, so nothing can be swapped in between. A symlink (or a dangling
-  // one) fails or follows the open; it is judged from the lstat + readlink alone.
-  let fd: number | undefined;
+  // The lstat alone decides every entry whose size and mtime match the index and that is not racy - in a
+  // checkout, nearly all of them - as git status does. Opening every file first cost ~83 us per entry
+  // against ~17 us for the lstat (25 488 entries of a large checkout: 2.1 s against 0.45 s, measured
+  // 2027-01-01), which put a clean tree past the 2 s budget (fail closed) on every mutating deploy.
+  let st: BigIntStats;
   try {
-    fd = openSync(abs, "r");
+    st = lstatSync(abs, { bigint: true });
   } catch {
-    fd = undefined;
+    return true; // deleted
   }
-  try {
-    let st: BigIntStats;
+  const isLink = (e.mode & MODE_TYPE) === MODE_LINK;
+  // core.symlinks=false checks a link out as a plain file holding the target: accept both.
+  if (!(st.isFile() || (isLink && st.isSymbolicLink()))) return true;
+  const sizeOk = Number(st.size & 0xffffffffn) === e.size;
+  const mS = Number(st.mtimeNs / NS_PER_S);
+  const mNs = Number(st.mtimeNs % NS_PER_S);
+  // A git built without nanosecond stat data stores 0: compare seconds only then.
+  const timeOk = mS === e.mtimeS && (e.mtimeNs === 0 || mNs === e.mtimeNs);
+  const racy = st.mtimeNs >= indexMtimeNs;
+  if (sizeOk && timeOk && !racy) return false;
+  // The content decides. A symlink is judged from readlink; a regular file is read through a descriptor
+  // whose inode is compared with the lstat above, so nothing can be swapped in between.
+  let bytes: Buffer;
+  if (st.isSymbolicLink()) {
+    bytes = Buffer.from(readlinkSync(abs).replace(/\\/g, "/"));
+  } else {
+    let fd: number;
     try {
-      st = lstatSync(abs, { bigint: true });
+      fd = openSync(abs, "r");
     } catch {
-      return true; // deleted
+      return true;
     }
-    const isLink = (e.mode & MODE_TYPE) === MODE_LINK;
-    // core.symlinks=false checks a link out as a plain file holding the target: accept both.
-    if (!(st.isFile() || (isLink && st.isSymbolicLink()))) return true;
-    if (st.isFile()) {
-      if (fd === undefined) return true;
+    try {
       const held = fstatSync(fd, { bigint: true });
       if (held.ino !== st.ino || held.dev !== st.dev) return true;
+      bytes = readFileSync(fd);
+    } finally {
+      closeSync(fd);
     }
-    const sizeOk = Number(st.size & 0xffffffffn) === e.size;
-    const mS = Number(st.mtimeNs / NS_PER_S);
-    const mNs = Number(st.mtimeNs % NS_PER_S);
-    // A git built without nanosecond stat data stores 0: compare seconds only then.
-    const timeOk = mS === e.mtimeS && (e.mtimeNs === 0 || mNs === e.mtimeNs);
-    const racy = st.mtimeNs >= indexMtimeNs;
-    if (sizeOk && timeOk && !racy) return false;
-    let bytes: Buffer;
-    if (st.isSymbolicLink()) bytes = Buffer.from(readlinkSync(abs).replace(/\\/g, "/"));
-    else if (fd !== undefined) bytes = readFileSync(fd);
-    else return true;
-    if (blobOid(algo, bytes).equals(e.oid)) return false;
-    // core.autocrlf / eol=crlf checkouts: the blob holds LF, the worktree CRLF.
-    return !(bytes.includes(0x0d) && blobOid(algo, crlfToLf(bytes)).equals(e.oid));
-  } finally {
-    if (fd !== undefined) closeSync(fd);
   }
+  if (blobOid(algo, bytes).equals(e.oid)) return false;
+  // core.autocrlf / eol=crlf checkouts: the blob holds LF, the worktree CRLF.
+  return !(bytes.includes(0x0d) && blobOid(algo, crlfToLf(bytes)).equals(e.oid));
 }
 
 // ------------------------------------------------------------------ untracked --
@@ -642,6 +644,10 @@ function isIgnored(patterns: readonly IgnorePattern[], rel: string, isDir: boole
 
 // ---------------------------------------------------------------------- public --
 
+/** Longest synchronous slice of a dirty-tree scan before the event loop gets a turn (see gitDirtyPaths). */
+const YIELD_EVERY_MS = 10;
+const yieldToEventLoop = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+
 /**
  * Paths that make the checkout at `root` dirty: staged changes (reported as `STAGED_PATH`),
  * worktree files that differ from the index, and — with `untracked` — untracked files/dirs.
@@ -691,10 +697,18 @@ export async function gitDirtyPaths(
   }
   if (full()) return { dirty, complete: false };
 
-  // 2. Worktree vs index.
+  // 2. Worktree vs index. The checks are synchronous, so the loop hands the event loop back every
+  // YIELD_EVERY_MS: in the gate daemon one scan used to hold every other agent's call for up to the whole
+  // budget (1.1-1.9 s measured on a 25 488-entry checkout, past the clients' 1.5 s timeout).
   let lastPath: string | undefined;
+  let nextYield = Date.now() + YIELD_EVERY_MS;
   for (const e of index.entries) {
-    if (Date.now() > deadline) return { dirty, complete: false };
+    const now = Date.now();
+    if (now > deadline) return { dirty, complete: false };
+    if (now >= nextYield) {
+      await yieldToEventLoop();
+      nextYield = Date.now() + YIELD_EVERY_MS;
+    }
     if (e.ignored || (e.mode & MODE_TYPE) === MODE_GITLINK || e.path === lastPath) continue;
     lastPath = e.path;
     if (e.stage !== 0 || e.intentToAdd || entryDiffers(root, e, algo, indexMtimeNs)) {
@@ -726,7 +740,12 @@ export async function gitDirtyPaths(
         continue;
       }
       for (const ent of ents) {
-        if (Date.now() > deadline) return { dirty, complete: false };
+        const now = Date.now();
+        if (now > deadline) return { dirty, complete: false };
+        if (now >= nextYield) {
+          await yieldToEventLoop();
+          nextYield = Date.now() + YIELD_EVERY_MS;
+        }
         if (ALWAYS_SKIP.has(ent.name)) continue;
         const r = rel === "" ? ent.name : `${rel}/${ent.name}`;
         const isDir = ent.isDirectory();

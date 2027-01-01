@@ -111,6 +111,34 @@ describe("gitDirtyPaths", () => {
     expect(await gitDirtyPaths(repo)).toEqual({ dirty: [], complete: true });
   });
 
+  it("hands the event loop back during a long scan (the gate daemon serves every agent)", async () => {
+    // Racy entries (mtime after the index) take the slow path: open, read, hash. Without the yields
+    // the whole scan is one synchronous block, and every other request waits behind it. ~10 MB of
+    // content keeps the scan well past the threshold even on a fast runner.
+    const names = Array.from({ length: 2500 }, (_, i) => `many/f${i}.txt`);
+    const body = "x".repeat(4096);
+    for (const n of names) await write(n, `${n}\n${body}`);
+    await git(repo, "add", "--", "many");
+    await git(repo, "commit", "--no-verify", "-q", "-m", "many");
+    const later = new Date(Date.now() + 60_000);
+    await Promise.all(names.map((n) => utimes(join(repo, ...n.split("/")), later, later)));
+    let maxGap = 0;
+    let last = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now();
+      maxGap = Math.max(maxGap, now - last);
+      last = now;
+    }, 1);
+    const t0 = performance.now();
+    const res = await gitDirtyPaths(repo, { budgetMs: 60_000 });
+    const scanMs = performance.now() - t0;
+    // An overdue tick records the gap only when it runs: let the event loop turn once before stopping.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    clearInterval(timer);
+    expect(res).toEqual({ dirty: [], complete: true });
+    expect(maxGap).toBeLessThan(Math.max(40, scanMs / 3));
+  }, 60_000);
+
   it("finds a same-size modification with a bumped mtime", async () => {
     await write("a.txt", "zzzz\n");
     const later = new Date(Date.now() + 60_000);
