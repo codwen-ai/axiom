@@ -1114,6 +1114,10 @@ export function isHardCode(hard: readonly string[], code: string): boolean {
   );
 }
 
+/** Appended to the deny text of a hard code. */
+export const HARD_NOTE =
+  " — hard rule: denied in every mode; no override, ticket or user approval unlocks it";
+
 const SYSTEM_DIRS_WIN = [
   "c:/windows",
   "c:/program files",
@@ -1515,11 +1519,19 @@ function denyResult(
   d: GateDeny,
   stderr: string[],
   t0: number,
-  extra: { toolClass?: ToolClass; root?: string; denyExit?: 0 | 2; format?: GateFormat } = {},
+  extra: {
+    toolClass?: ToolClass;
+    root?: string;
+    denyExit?: 0 | 2;
+    format?: GateFormat;
+    hard?: boolean;
+  } = {},
 ): GateResult {
   const where = d.relPath === undefined ? "" : ` (${d.relPath})`;
   const fix = d.fix === undefined ? "" : ` — fix: ${d.fix}`;
-  const reason = `AXIOM GATE ${d.ask ? "ASK" : "DENY"} ${d.code}: ${d.message}${where}${fix}`;
+  // Without this an agent asks the user for an approval that cannot unlock anything.
+  const hard = extra.hard === true && !d.ask ? HARD_NOTE : "";
+  const reason = `AXIOM GATE ${d.ask ? "ASK" : "DENY"} ${d.code}: ${d.message}${where}${fix}${hard}`;
   stderr.push(reason);
   const out = renderDeny(extra.format ?? "auto", d, reason, {
     ...(extra.toolClass === undefined ? {} : { toolClass: extra.toolClass }),
@@ -1804,12 +1816,15 @@ export async function runGate(
       ...(rootUsed === undefined ? {} : { root: rootUsed }),
     };
   };
+  /** The loaded profile's hard codes; empty until the profile is read. */
+  let hardCodes: readonly string[] = [];
   const deny = (d: GateDeny): GateResult =>
     denyResult(d, stderr, t0, {
       ...(toolClass === undefined ? {} : { toolClass }),
       ...(rootUsed === undefined ? {} : { root: rootUsed }),
       ...(opts.denyExit === undefined ? {} : { denyExit: opts.denyExit }),
       format,
+      hard: isHardCode(hardCodes, d.code),
     });
   /** Fail-closed (D-18): a non-answer is a deny unless the operator opted out. */
   const internal = (why: string): GateResult => {
@@ -2007,6 +2022,7 @@ export async function runGate(
     const main = await loadFor(rootReal);
     const profile = main.profile;
     rec = { root: rootReal, profile, source: main.source };
+    hardCodes = profile.hard;
     log("debug", `class=${extracted.cls} targets=${targets.length}`);
     if (extracted.undetermined) {
       // Write-class tool, target unknown (D-18: unknown → deny with reason) — judged after the
