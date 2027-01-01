@@ -111,6 +111,7 @@ export const HOUSE_PACK: readonly CommandRule[] = [
     id: "house.forcePush",
     pattern: String.raw`git\s+push\s[^\n]*?(?:--force-with-lease|--force|-f)(?:\s|=|$)`,
     reason: "Force-push rewrites remote history, --force-with-lease included; ask the user first.",
+    fix: "push a new commit instead of rewriting; to delete a remote branch use `git push <remote> --delete <branch>` with no force or lease flag and no word starting with `+`",
   },
   {
     id: "house.pushDelete",
