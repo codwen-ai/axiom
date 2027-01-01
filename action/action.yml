@@ -93,7 +93,9 @@ runs:
     - name: Install @codai/axiom-mcp
       if: ${{ inputs.local-cli == '' }}
       shell: bash
-      run: npm install -g "@codai/axiom-mcp@${{ inputs.version }}" --no-audit --no-fund
+      env:
+        AXIOM_VERSION: ${{ inputs.version }}
+      run: npm install -g "@codai/axiom-mcp@$AXIOM_VERSION" --no-audit --no-fund
 
     - name: axiom verify --tree
       id: verify
@@ -121,7 +123,7 @@ runs:
         digest=$(printf '%s' "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).manifestDigest??"")}catch{console.log("")}})')
         mism=$(printf '%s' "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log((JSON.parse(s).mismatches??[]).length)}catch{console.log(0)}})')
         pred=$(printf '%s' "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).attestation?.predicateFile??"")}catch{console.log("")}})')
-        name=$(node -e 'const j=require(process.argv[1]);console.log(j.manifest?.name??"axiom-manifest")' "$AXIOM_BUNDLE" 2>/dev/null || echo axiom-manifest)
+        name=$(node -e 'const j=require(process.argv[1]);console.log(String(j.manifest?.name??"axiom-manifest").replace(/[\r\n]+/g," "))' "$AXIOM_BUNDLE" 2>/dev/null || echo axiom-manifest)
         {
           echo "ok=$ok"
           echo "manifest_digest=$digest"

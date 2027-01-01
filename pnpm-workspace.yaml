@@ -6,24 +6,31 @@ packages:
 catalog:
   typescript: 7.0.2
   zod: 4.6.7
-  vitest: 5.0.4
-  "@vitest/coverage-v8": 5.0.4
+  vitest: 5.1.2
+  "@vitest/coverage-v8": 5.1.2
+  # Held at 0.23.1: a fresh build under 0.23.13 emits chunks that omit a named export an
+  # importer needs ("does not provide an export named 'ManifestBodySchema'"), so the built
+  # CLI fails to load; it only looked green when a cached dist from 0.23.1 was still in place.
+  # Re-attempt the bump once tsdown fixes the chunk-linking regression.
   tsdown: 0.23.1
   "@biomejs/biome": 2.5.15
   "@changesets/cli": 3.0.3
-  "@modelcontextprotocol/server": 2.3.1
-  "@modelcontextprotocol/client": 2.3.1
+  "@modelcontextprotocol/server": 2.6.0
+  "@modelcontextprotocol/client": 2.6.0
+  # Held at the 0.1.16 line: baseline.yml + the conformance test are written for this suite
+  # ("suite active", 0.1.16). 0.2.0 adds new SEP scenario families the server does not
+  # implement yet — adopting it is a feature project, tracked separately.
   "@modelcontextprotocol/conformance": 0.1.16
   fast-check: 4.10.2
   picomatch: 4.0.7
   "@types/picomatch": 4.0.3
   diff: 9.0.0
   "@types/node": 26.6.5
-  tsx: 4.23.15
-  chevrotain: 13.2.0
+  tsx: 4.23.18
+  chevrotain: 13.7.0
   "@marcbachmann/cel-js": 8.0.0
   "@cedar-policy/cedar-wasm": 4.13.0
-  sigstore: 5.0.0
+  sigstore: 5.0.3
   yaml: 2.9.1
   vscode-languageserver: 10.1.2
   vscode-languageserver-textdocument: 1.0.15
@@ -31,12 +38,12 @@ catalog:
   # Must equal packages/vscode-axm engines.vscode (^1.138.0): vsce refuses to package when
   # @types/vscode is newer than the engines floor (release run 38486626658). Bump both together.
   "@types/vscode": 1.138.0
-  "@vscode/vsce": 4.0.0
-  astro: 7.3.8
-  "@astrojs/starlight": 0.42.6
+  "@vscode/vsce": 4.1.1
+  astro: 7.5.5
+  "@astrojs/starlight": 0.43.4
   astro-mermaid: 2.1.0
   mermaid: 12.1.0
-  happy-dom: 21.0.1
+  happy-dom: 21.0.4
   starlight-links-validator: 0.27.0
   starlight-github-alerts: 0.5.0
   sharp: 0.35.5
@@ -50,10 +57,13 @@ allowBuilds:
   "@biomejs/biome": true
   "@vscode/vsce-sign": true
 
-# Transitive dependencies with published advisories (pnpm audit / OSV, 2026-10-14), lifted to the
-# first patched release inside their current major. None ship in the published packages: they come
-# from dev tooling (changesets, conformance) and the docs site. Drop an entry once the
-# parent depends on the patched range itself.
+# Transitive dependencies with published advisories (pnpm audit / OSV; refreshed 2026-12-31 from
+# the open Dependabot alerts), lifted to the first patched release of their current major. Most
+# come from dev tooling (changesets, conformance, vsce) and the docs site; the sigstore chain
+# (minimatch/glob/semver) is an optionalDependency of the published @codai/axiom-checks. A
+# `name@range` key scopes a row to one major, so a package resolved at two majors (undici 7/8) is
+# not dragged across a breaking boundary. Drop an entry once the parent depends on the patched
+# range itself.
 # 2027-01-01: glob has no patched release inside its current major (the fix landed in 15.x and
 # cacache@21 still declares ^14), so that one override crosses a major deliberately.
 overrides:
@@ -63,7 +73,28 @@ overrides:
   source-map-js: ^1.2.2 # GHSA-68fv-2mgg-jv7q via astro > unifont > css-tree
   smol-toml: ^1.9.0 # GHSA-r4xh-jqrq-34v2 via astro
   postcss-selector-parser: ^7.2.1 # GHSA-rj75-hqrm-r3gf + GHSA-67xj-gfww-g738 via expressive-code > postcss-nested
-  glob: ^15.0.20 # GHSA-ph72-6qx5-m2gq + GHSA-w4g8-mp59-hhc3 via sigstore > make-fetch-happen > cacache
   es-toolkit: ^1.54.0 # GHSA-mc5p-3gj7-h877 (high) via mermaid
-  dompurify: ^3.4.16 # GHSA-p98j-92pf-mc4p, GHSA-6688-9rhm-gjv2 via mermaid
+  glob: ^15.0.20 # GHSA-ph72-6qx5-m2gq + GHSA-w4g8-mp59-hhc3 via sigstore > make-fetch-happen > cacache
+  dompurify: ^3.5.0 # GHSA-p98j-92pf-mc4p, GHSA-6688-9rhm-gjv2 via mermaid (fix < 3.5.0)
   katex: ^0.18.2 # GHSA-238p-pmpm-9mq7 via mermaid
+  # --- Security refresh 2026-12-31 (Dependabot: 2 critical / 17 high / 32 moderate / 4 low) ---
+  cross-spawn: ^7.1.2 # GHSA-ghv9-86vm-4v8m (critical, Windows .cmd injection) via @modelcontextprotocol/{client,sdk}
+  "undici@^7.0.0": "^7.30.5" # 8 high + 8 moderate via @modelcontextprotocol/conformance
+  "undici@^8.0.0": "^8.14.1" # same advisory family via astro > unifont
+  hono: ^4.13.28 # 1 low + 5 moderate via @modelcontextprotocol/sdk
+  "@hono/node-server": ^2.2.0 # 3 moderate via @modelcontextprotocol/sdk
+  "zod@>=4.0.0 <4.6.6": "^4.6.7" # memory exhaustion below 4.6.6 (astro / MCP SDK copies)
+  happy-dom: ^21.0.4 # <=21.0.3 advisory; the second copy came from vitest (catalog pins 21.0.4)
+  launch-editor: ^2.14.2 # <=2.14.1 via @changesets/cli
+  body-parser: ^2.4.0 # <2.4.0 via express (conformance / MCP SDK)
+  qs: ^6.17.2 # <=6.16.0 via express (conformance / MCP SDK)
+  ip-address: ^10.7.8 # <=10.7.3 via express-rate-limit / socks-proxy-agent
+  fast-uri: ^3.1.9 # <3.1.9 via ajv (MCP SDK)
+  "css-what@^7.0.0": "^8.1.0" # <8.1.0, no 7.x fix, via astro > svgo > css-select (docs site)
+  "domutils@>=3 <4.1.0": "^4.1.2" # <4.1.0, no 3.x fix, same chain (docs site)
+  "parse5@>=7 <8.1.1": "^8.1.1" # <8.1.1, no 7.x fix, via starlight-links-validator (docs site)
+  "minimatch@>=10 <11.0.8": "^11.0.31" # <=11.0.7, no 10.x fix, via vsce and sigstore > @tufjs/models
+  "glob@^13.0.0": "^13.0.7" # <=14.0.5 via sigstore > make-fetch-happen > cacache
+  "semver@^7.0.0": "^7.8.6" # <7.8.6 via changesets, vsce and sigstore chains
+  "ws@^8.0.0": "^8.23.4" # <8.23.0 via vitest > happy-dom
+  "@azure/msal-node@>=5 <7.1.0": "^7.2.5" # <7.1.0 via @azure/identity (vsce; astro > unstorage)
