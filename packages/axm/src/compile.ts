@@ -11,7 +11,7 @@ import {
   type PlanArtifactSource,
   type PlanInput,
   PlanSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import type { CstElement, CstNode, IToken } from "chevrotain";
 import { type Diagnostic, ORIGIN, type Range, spanRange, tokenRange } from "./diagnostics.js";
 import { CapKw, type HereDocPayload } from "./lexer.js";

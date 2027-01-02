@@ -1,5 +1,5 @@
 {
-  "name": "@codai/axiom-plan",
+  "name": "@codwen/axiom-plan",
   "version": "3.0.0",
   "description": "Plan → ManifestBundle compiler for AXIOM v2: content-addressed artifacts, JCS manifest digest, inline/CAS blob transport, in-toto attestation, bundle verification and manifest diff",
   "license": "MIT",
@@ -43,8 +43,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@codai/axiom-canon": "workspace:*",
-    "@codai/axiom-schema": "workspace:*",
+    "@codwen/axiom-canon": "workspace:*",
+    "@codwen/axiom-schema": "workspace:*",
     "yaml": "catalog:"
   },
   "devDependencies": {

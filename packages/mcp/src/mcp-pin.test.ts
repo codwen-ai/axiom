@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { canonicalize, sha256Hex } from "@codai/axiom-canon";
+import { canonicalize, sha256Hex } from "@codwen/axiom-canon";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { collectPins, diffPins, MCP_PINS_FILE, pinMain, serverShape } from "./mcp-pin.js";
 import { tmpRepo } from "./test-helpers.js";

@@ -3,7 +3,7 @@
  * check-schema-json-fresh — the committed `packages/schema/schemas/*.json`
  * must equal what `packages/schema/scripts/emit-json-schema.ts` produces from
  * the current Zod schemas. Drift means someone changed a schema and did not
- * run `pnpm --filter @codai/axiom-schema build:jsonschema`.
+ * run `pnpm --filter @codwen/axiom-schema build:jsonschema`.
  *
  * The emitter writes next to itself, so instead of running it in place (which
  * would mutate the tree) this guard mirrors its target list into a temp
@@ -95,7 +95,7 @@ if (run.status !== 0) {
     }
     if (readText(join(outDir, f)) !== readText(join(COMMITTED, f))) {
       problems.push(
-        `schemas/${f} is stale — run pnpm --filter @codai/axiom-schema build:jsonschema`,
+        `schemas/${f} is stale — run pnpm --filter @codwen/axiom-schema build:jsonschema`,
       );
     }
   }

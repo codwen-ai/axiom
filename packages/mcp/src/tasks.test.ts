@@ -1,6 +1,6 @@
-import { canonicalize } from "@codai/axiom-canon";
-import { compilePlan } from "@codai/axiom-plan";
-import { AxiomError, type PlanInput } from "@codai/axiom-schema";
+import { canonicalize } from "@codwen/axiom-canon";
+import { compilePlan } from "@codwen/axiom-plan";
+import { AxiomError, type PlanInput } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { PlanSessionStore, TaskStore } from "./tasks.js";

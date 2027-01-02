@@ -3,8 +3,8 @@ import { createReadStream } from "node:fs";
 import { type FileHandle, mkdir, open, rename, rm, stat } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseDigestRef, sha256Hex } from "@codai/axiom-canon";
-import { AxiomError } from "@codai/axiom-schema";
+import { parseDigestRef, sha256Hex } from "@codwen/axiom-canon";
+import { AxiomError } from "@codwen/axiom-schema";
 import { casGetUnverified, casHas, casPath } from "./cas.js";
 
 /** Hard cap for a fetched `ref` (design §2.5 says 64 MiB; the CAS reader caps at 32 MiB). */

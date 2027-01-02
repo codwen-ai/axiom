@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  One-time bootstrap of the @codai/axiom-hook-<platform> npm packages (S-1318).
+  One-time bootstrap of the @codwen/axiom-hook-<platform> npm packages (S-1318).
 
 .DESCRIPTION
   npm trusted publishing (OIDC) can only be configured on a package that already exists.
@@ -41,11 +41,11 @@ foreach ($d in $dirs) {
       cpu         = $pkg.cpu
     }
     [IO.File]::WriteAllText((Join-Path $tmp 'package.json'), ($placeholder | ConvertTo-Json -Depth 5))
-    [IO.File]::WriteAllText((Join-Path $tmp 'README.md'), "Placeholder. Install @codai/axiom-mcp instead.`n")
+    [IO.File]::WriteAllText((Join-Path $tmp 'README.md'), "Placeholder. Install @codwen/axiom-mcp instead.`n")
     if (-not $Publish) { Write-Host "would publish $name@$version (tag bootstrap)"; continue }
     Push-Location $tmp
     try { npm publish --access public --tag bootstrap } finally { Pop-Location }
-    npm deprecate "$name@$version" 'bootstrap placeholder; use the version that matches @codai/axiom-mcp'
+    npm deprecate "$name@$version" 'bootstrap placeholder; use the version that matches @codwen/axiom-mcp'
   } finally {
     Remove-Item -Recurse -Force $tmp
   }

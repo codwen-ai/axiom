@@ -19,10 +19,10 @@ flowchart LR
     CP[Copilot agent] -->|tools/call| MCPC[MCP client]
     CP -->|PreToolUse| HK[axiom gate --stdin]
   end
-  EXT -->|node-ipc| LSP["@codai/axiom-axm/lsp<br/>parseAxm · formatAxm"]
+  EXT -->|node-ipc| LSP["@codwen/axiom-axm/lsp<br/>parseAxm · formatAxm"]
   EXT -->|execFile| CLI[axiom setup doctor · explain]
   MCPC -->|stdio| SRV[axiom mcp --root workspace]
-  LSP --- AXM["@codai/axiom-axm"]
+  LSP --- AXM["@codwen/axiom-axm"]
   SRV --- AXM
 ```
 
@@ -50,8 +50,8 @@ Setting `axiom.path` (default `axiom`) names the CLI; on Windows `axiom.exe` and
 shell.
 
 **`.axm` language support.** Language id `axm`, file extension `.axm`. A
-`vscode-languageclient` spawns the language server from `@codai/axiom-axm/lsp` over node-ipc —
-the bundled copy, or the workspace's own `@codai/axiom-axm` when the workspace is trusted and has
+`vscode-languageclient` spawns the language server from `@codwen/axiom-axm/lsp` over node-ipc —
+the bundled copy, or the workspace's own `@codwen/axiom-axm` when the workspace is trusted and has
 it installed. A TextMate grammar colours the
 file before the server answers — heredoc bodies and `check … {json}` / `meta {json}` as embedded
 JSON — then semantic tokens refine it. `[axm]` defaults: semantic highlighting on, 2-space indent.
@@ -77,7 +77,7 @@ code --install-extension dragoscv.axiom-axm
 VSCodium and Windsurf install the same extension from
 [Open VSX](https://open-vsx.org/extension/dragoscv/axiom-axm). The `.vsix` is also attached to
 every [GitHub release](https://github.com/dragoscv/axiom/releases) (its version is stamped from
-`@codai/axiom-mcp` at package time):
+`@codwen/axiom-mcp` at package time):
 
 ```sh
 code --install-extension axiom-axm-<version>.vsix
@@ -86,16 +86,16 @@ code --install-extension axiom-axm-<version>.vsix
 or *Extensions view → ⋯ → Install from VSIX…*. The gate commands need the `axiom` CLI on PATH
 (`npm i -g @codai/axiom-mcp`) or `axiom.path` set; `.axm` support works without it.
 
-Other editors: the language server is a plain LSP 3.18 binary shipped in `@codai/axiom-axm` as the
+Other editors: the language server is a plain LSP 3.18 binary shipped in `@codwen/axiom-axm` as the
 `axm-lsp` bin — `npx -p @codai/axiom-axm axm-lsp --stdio` for neovim, helix, zed, emacs
 ([axm-syntax.md § Editor support](../reference/axm-syntax.md#editor-support)). The former
-`@codai/axiom-axm-lsp` package is deprecated and only re-exports it through 3.x.
+`@codwen/axiom-axm-lsp` package is deprecated and only re-exports it through 3.x.
 
 ### Develop it
 
 ```sh
-pnpm build                              # builds @codai/axiom-axm (parser + language server)
-pnpm --filter axiom-axm run build       # the extension (not matched by the @codai/axiom-* filter)
+pnpm build                              # builds @codwen/axiom-axm (parser + language server)
+pnpm --filter axiom-axm run build       # the extension (not matched by the @codwen/axiom-* filter)
 code --extensionDevelopmentPath=packages/vscode-axm   # or F5 "Run Extension"
 pnpm --filter axiom-axm run package     # → .copilot-tmp/axiom-axm-<version>.vsix
 ```

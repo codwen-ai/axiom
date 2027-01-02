@@ -73,6 +73,13 @@ not execute or evaluate them), and any client-side trust in MCP `roots/list`.
 - **Fail-closed checks.** A predicate that cannot evaluate yields
   `verdict: error`, which blocks apply. The `axiom gate --stdin` hook is
   fail-closed too: a malformed payload or internal error is a deny (`--fail-open` opts out).
+- **What `--fail-open` never relaxes.** The flag relaxes only the gate's
+  judgement of a payload it can read: a malformed payload is allowed and
+  logged, but profile errors (`ERR_INVALID_PROFILE`, `ERR_PROFILE_VERSION`)
+  still deny, and the absence of any runnable gate stays a fail-closed deny.
+  This repository's own dogfooding hook (`.github/hooks/axiom-gate.json`)
+  runs with `--fail-open` (D-18); a root that must deny on a malformed
+  payload simply leaves the flag out.
 - **Authenticity when required.** A root can pin Ed25519 public keys in
   `.axiom/trust/keys.json`; `manifest.requireSigned` then rejects unsigned,
   tampered or untrusted bundles, and `antiRollback` rejects any counter that
@@ -109,11 +116,11 @@ from a tag, with provenance you can check yourself:
 
 | Artefact | How to verify |
 |---|---|
-| npm packages (`@codai/axiom-*`) | Published with npm trusted publishing (OIDC). `npm view @codai/axiom-mcp dist.attestations` lists the provenance and publish attestations; `npm audit signatures` checks them for an installed tree. |
+| npm packages (`@codwen/axiom-*`) | Published with npm trusted publishing (OIDC). `npm view @codwen/axiom-mcp dist.attestations` lists the provenance and publish attestations; `npm audit signatures` checks them for an installed tree. |
 | Standalone binaries (`axiom-linux-x64`, `axiom-linux-arm64`, `axiom-darwin-arm64`, `axiom-darwin-x64`, `axiom-win-x64.exe`) | `sha256sum -c SHA256SUMS` against the file from the same release, then `gh attestation verify axiom-linux-x64 --owner dragoscv` (Sigstore build provenance from `actions/attest-build-provenance`). The `install.sh` / `install.ps1` scripts on the docs site perform the checksum step for you. |
 | Legal notices (`LICENSE`, `THIRD_PARTY_NOTICES.md`, `LICENSE-node.txt`) | Attached to every release next to the binaries and listed in `SHA256SUMS`: AXIOM's license, the licenses of every bundled dependency, and the license of the Node.js runtime embedded in the standalone executables. |
 | VS Code extension (`axiom-axm-<version>.vsix`) | Attached to the same GitHub release by the same tag-triggered workflow. It is **not** in `SHA256SUMS` and carries no Sigstore attestation; GitHub shows a sha256 digest for every release asset — compare it after download, and prefer the Marketplace listing once `dragoscv.axiom-axm` is published. |
-| GitHub Action (`dragoscv/axiom/action`) | Pin by commit SHA (`uses: dragoscv/axiom/action@<sha> # v2`) rather than the moving `v2` tag when you need immutability; the action itself pins `actions/attest` by SHA and installs `@codai/axiom-mcp` from npm. |
+| GitHub Action (`dragoscv/axiom/action`) | Pin by commit SHA (`uses: dragoscv/axiom/action@<sha> # v2`) rather than the moving `v2` tag when you need immutability; the action itself pins `actions/attest` by SHA and installs `@codwen/axiom-mcp` from npm. |
 | MCP Registry (`io.github.dragoscv/axiom`) | The registry entry only points at the npm package; the package's own provenance is the trust anchor. |
 
 Provenance proves *which workflow at which commit* built the bytes; review the

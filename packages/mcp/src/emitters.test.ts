@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ManifestBundle } from "@codai/axiom-schema";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   EMITTER_HINT,
@@ -14,7 +14,7 @@ import {
 import { type Harness, harness, structured, tmpRepo } from "./test-helpers.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
-/** packages/mcp — its node_modules links the workspace `@codai/axiom-emitters-web` (devDependency). */
+/** packages/mcp — its node_modules links the workspace `@codwen/axiom-emitters-web` (devDependency). */
 const MCP_DIR = resolve(here, "..");
 const EMITTERS_WEB_DIR = resolve(here, "..", "..", "emitters-web");
 
@@ -57,20 +57,20 @@ describe("--emitter loading (D-45: emitters-web is not bundled)", () => {
     const err = structured<{ code: string; message: string; details: { hint: string } }>(r);
     expect(err.code).toBe("ERR_EMITTER_UNKNOWN");
     expect(err.details.hint).toBe(EMITTER_HINT);
-    expect(err.message).toContain("--emitter @codai/axiom-emitters-web");
+    expect(err.message).toContain("--emitter @codwen/axiom-emitters-web");
     const v = await h.call("axiom_plan_validate", { plan: templatePlan });
     expect(structured<{ code: string }>(v).code).toBe("ERR_EMITTER_UNKNOWN");
   });
 
   it("a package that is not installed under the root → ERR_EMITTER_UNKNOWN reason not-installed", async () => {
-    await expect(loadEmitters(["@codai/axiom-emitters-nope"], repo.root)).rejects.toMatchObject({
+    await expect(loadEmitters(["@codwen/axiom-emitters-nope"], repo.root)).rejects.toMatchObject({
       code: "ERR_EMITTER_UNKNOWN",
       details: { reason: "not-installed", hint: EMITTER_HINT },
     });
   });
 
   it("--emitter <pkg name> resolves from the root's node_modules and renders the template", async () => {
-    const registry = await loadEmitters(["@codai/axiom-emitters-web"], MCP_DIR);
+    const registry = await loadEmitters(["@codwen/axiom-emitters-web"], MCP_DIR);
     expect(registry.list()).toEqual(["web"]);
     const rows = emitterCatalogue(registry);
     expect(rows.map((x) => x.template)).toContain("hono.route");

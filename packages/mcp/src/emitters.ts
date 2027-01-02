@@ -6,8 +6,8 @@ import {
   createEmitterRegistry,
   type EmitterRegistry,
   type TemplateEmitter,
-} from "@codai/axiom-plan";
-import { AxiomError } from "@codai/axiom-schema";
+} from "@codwen/axiom-plan";
+import { AxiomError } from "@codwen/axiom-schema";
 
 /**
  * Template emitters (D-13: optional sugar) are NOT bundled into the CLI since 3.0 (D-45): a
@@ -18,7 +18,7 @@ export const NO_EMITTERS: EmitterRegistry = createEmitterRegistry([]);
 export const EMITTERS: EmitterRegistry = NO_EMITTERS;
 
 export const EMITTER_HINT =
-  "install @codai/axiom-emitters-web and pass --emitter @codai/axiom-emitters-web";
+  "install @codwen/axiom-emitters-web and pass --emitter @codwen/axiom-emitters-web";
 
 function isEmitterUnknown(err: unknown): err is AxiomError {
   return (

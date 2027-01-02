@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, open, readFile, rename, rm, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import { AxiomError } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { AxiomError } from "@codwen/axiom-schema";
 
 /** `<root>/.axiom/cas/sha256/<aa>/<hex>` (§2.5). */
 export function casPath(root: string, hex: string): string {

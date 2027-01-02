@@ -147,7 +147,7 @@ does it from the CLI. Blob lifecycle (`axiom gc`) is in [cas.md](../concepts/cas
 bytes at compile time. `compilePlan` ships no emitters; the caller passes
 `{ emitters: createEmitterRegistry([...]) }`. Since 3.0 the `axiom` CLI/MCP bundle **no** emitter:
 load one with `axiom plan compile --emitter <pkg>` (repeatable, e.g.
-`--emitter @codai/axiom-emitters-web`, which registers `web@2.0.0` — `WEB_EMITTER_VERSION`); the
+`--emitter @codwen/axiom-emitters-web`, which registers `web@2.0.0` — `WEB_EMITTER_VERSION`); the
 package must be installed. After rendering, the artifact is a normal blob: sha256 digest,
 checks, two-phase apply. The manifest records `origin: "template"` and
 `toolchain.emitters[emitter] = version`.

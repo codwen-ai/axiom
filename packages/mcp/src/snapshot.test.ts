@@ -1,7 +1,7 @@
 import { chmod, mkdir, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { canonicalDigestRef } from "@codai/axiom-canon";
-import { RepoSnapshotSchema } from "@codai/axiom-schema";
+import { canonicalDigestRef } from "@codwen/axiom-canon";
+import { RepoSnapshotSchema } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { diffSnapshots, snapshotRoot } from "./snapshot.js";
 import { harness, structured, textOf, tmpRepo } from "./test-helpers.js";

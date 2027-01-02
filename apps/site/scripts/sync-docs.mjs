@@ -336,7 +336,7 @@ async function main() {
     "AXIOM is the transactional write gate for coding agents: an agent submits a Plan, AXIOM " +
     "compiles it to a canonical content-addressed Manifest, runs set-level checks over the whole " +
     "change set, and applies it with a hash-gated two-phase commit that leaves a journal and, " +
-    "optionally, a signed attestation. One npm package (@codai/axiom-mcp) is an MCP server, a " +
+    "optionally, a signed attestation. One npm package (@codwen/axiom-mcp) is an MCP server, a " +
     "CLI, a PreToolUse hook and a GitHub Action.";
   const llms = [
     "# AXIOM",

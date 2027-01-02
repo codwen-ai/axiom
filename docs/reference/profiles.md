@@ -49,7 +49,7 @@ Entries are resolved in order; **later entries win, and the file itself is appli
 |---|---|
 | `./base.json`, `../shared/x.json` (or an absolute path) | a file relative to the **declaring** file. Its realpath must stay inside the repository root or `~/.axiom`, so a symlink cannot bring a file in from elsewhere |
 | `axiom:default`, `axiom:strict`, `axiom:permissive` | a built-in pack (table below) |
-| `@codai/axiom-pack-<name>` | an npm package resolved from the repository root. It must already be in `node_modules` — AXIOM never installs anything — and ship `axiom-pack.json`, exposed through `exports["./axiom-pack.json"]` or named by `package.json#axiomPack` (which must stay inside the package). Packages from any other scope need `allowNpmPacks: true` |
+| `@codwen/axiom-pack-<name>` | an npm package resolved from the repository root. It must already be in `node_modules` — AXIOM never installs anything — and ship `axiom-pack.json`, exposed through `exports["./axiom-pack.json"]` or named by `package.json#axiomPack` (which must stay inside the package). Packages from any other scope need `allowNpmPacks: true` |
 
 An extended file is itself an `axiom.json`-shaped document and may have its own `extends`.
 

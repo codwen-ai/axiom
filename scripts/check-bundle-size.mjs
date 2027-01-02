@@ -9,7 +9,7 @@
  * a STATIC `import … from "./x.js"` (tsdown/rolldown splits shared code such as
  * schema+zod into hashed `dist-*.js` chunks; those load on every invocation and
  * are budgeted). Chunks reached only through a dynamic `import("./x.js")` are
- * NOT budgeted: the `.axm` parser (`@codai/axiom-axm`, chevrotain ≈ 250 KB) is
+ * NOT budgeted: the `.axm` parser (`@codwen/axiom-axm`, chevrotain ≈ 250 KB) is
  * loaded that way by the `axiom_axm_parse` tool and the `compile <file.axm>`
  * verb only, so callers who never touch `.axm` never pay for it. Lazy chunks are
  * listed in the note so a regression to eager loading is visible in the sum.

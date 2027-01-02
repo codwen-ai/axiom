@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { registerIntent } from "@codai/axiom-apply";
-import type { ApplyResult, ManifestBundle } from "@codai/axiom-schema";
+import { registerIntent } from "@codwen/axiom-apply";
+import type { ApplyResult, ManifestBundle } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { collectStatus, renderStatus } from "./status.js";
 import { type Harness, harness, makePlan, structured, textOf, tmpRepo } from "./test-helpers.js";

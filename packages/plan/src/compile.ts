@@ -4,7 +4,7 @@ import {
   type InTotoStatementV1,
   parseDigestRef,
   sha256Hex,
-} from "@codai/axiom-canon";
+} from "@codwen/axiom-canon";
 import {
   AxiomError,
   type Blob,
@@ -21,7 +21,7 @@ import {
   PlanSchema,
   type PreImageEntry,
   type Toolchain,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { decodeBlob, encodeBlob, isBase64, utf8Bytes } from "./blob.js";
 import { casGetUnverified, casPut } from "./cas.js";
 import { type PreImageState, readContained, realRoot } from "./contained.js";

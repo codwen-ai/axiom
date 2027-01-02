@@ -1,6 +1,6 @@
 import { cpus } from "node:os";
 import { performance } from "node:perf_hooks";
-import { canonicalDigestRef } from "@codai/axiom-canon";
+import { canonicalDigestRef } from "@codwen/axiom-canon";
 import {
   API_VERSION,
   type CheckRef,
@@ -11,7 +11,7 @@ import {
   type ManifestBundle,
   type Profile,
   type ProviderStatus,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { contentReader } from "./facts/content.js";
 import { deriveManifestFacts } from "./facts/manifest.js";
 import { verifyPreImage } from "./facts/preimage.js";

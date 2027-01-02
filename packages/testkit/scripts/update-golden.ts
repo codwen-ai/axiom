@@ -1,6 +1,6 @@
 /**
  * Regenerate `golden/*.expected.json` from `golden/*.plan.json`.
- * Run: `pnpm --filter @codai/axiom-testkit update-golden`
+ * Run: `pnpm --filter @codwen/axiom-testkit update-golden`
  * Only commit the result when a manifest-format change is intentional.
  */
 import { writeFile } from "node:fs/promises";

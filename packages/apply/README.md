@@ -1,7 +1,7 @@
-# @codai/axiom-apply
+# @codwen/axiom-apply
 
 Transactional apply engine for AXIOM v2 `ManifestBundle`s (design §4). `apply()` never throws; every
-failure is an `AxiomError` code from `@codai/axiom-schema` surfaced in `ApplyResult.error`.
+failure is an `AxiomError` code from `@codwen/axiom-schema` surfaced in `ApplyResult.error`.
 
 ## Guarantees
 

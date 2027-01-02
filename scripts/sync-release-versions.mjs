@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * sync-release-versions — after `changeset version` bumped the fixed @codai/axiom-* group,
+ * sync-release-versions — after `changeset version` bumped the fixed @codwen/axiom-* group,
  * carry `packages/mcp/package.json` version into every non-npm file that names the release
  * (S-1322). `check-release-complete --strict` asserts the same set after publish.
  *

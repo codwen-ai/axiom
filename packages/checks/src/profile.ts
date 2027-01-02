@@ -8,7 +8,7 @@ import {
   type ProfileInput,
   ProfileNameSchema,
   ProfileSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 
 const MiB = 1024 * 1024;
 

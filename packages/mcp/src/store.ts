@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { appliedPath } from "@codai/axiom-apply";
+import { appliedPath } from "@codwen/axiom-apply";
 import {
   type ApplyResult,
   ApplyResultSchema,
@@ -11,7 +11,7 @@ import {
   DigestRefSchema,
   type ManifestBundle,
   ManifestBundleSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 
 /** `<root>/.axiom/manifests/<hex>.json` and `<root>/.axiom/reports/<hex>.json`. */
 export function manifestsDir(root: string): string {

@@ -1,8 +1,8 @@
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import { casHas } from "@codai/axiom-plan";
-import { type AxiomError, isAxiomError } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { casHas } from "@codwen/axiom-plan";
+import { type AxiomError, isAxiomError } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { recordSessionWrite } from "./session-guard.js";
 import { tmpRepo } from "./test-helpers.js";

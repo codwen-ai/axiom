@@ -44,7 +44,7 @@ export interface OtelExporter {
 }
 
 export const OTEL_DEFAULT_SERVICE_NAME = "axiom-gate";
-export const OTEL_SCOPE_NAME = "@codai/axiom-mcp";
+export const OTEL_SCOPE_NAME = "@codwen/axiom-mcp";
 const DEFAULT_FLUSH_MS = 2_000;
 const DEFAULT_MAX_BATCH = 256;
 /** Hard cap on buffered spans while an endpoint is down: oldest are dropped. */

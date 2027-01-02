@@ -113,7 +113,7 @@ To run the full Sigstore verification with `gh`, give it a file whose sha256 **i
 manifest digest — the JCS bytes of `bundle.manifest` (that is what the digest hashes):
 
 ```sh
-node -e 'const {canonicalize}=require("@codai/axiom-canon");const b=require(process.argv[1]);process.stdout.write(canonicalize(b.manifest))' bundle.json > manifest.jcs
+node -e 'const {canonicalize}=require("@codwen/axiom-canon");const b=require(process.argv[1]);process.stdout.write(canonicalize(b.manifest))' bundle.json > manifest.jcs
 gh attestation verify manifest.jcs --repo <owner>/<repo> --predicate-type https://dragoscv.github.io/axiom/spec/attestation/apply/v1
 ```
 

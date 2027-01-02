@@ -8,7 +8,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { chainPath, newJournal, writeJournal } from "@codai/axiom-apply";
+import { chainPath, newJournal, writeJournal } from "@codwen/axiom-apply";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { makePlan, tmpRepo } from "./test-helpers.js";
 

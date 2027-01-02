@@ -11,7 +11,7 @@
  * package) and restored afterwards — the tracked `package.json` is never left modified.
  *
  * The extension is `private` and outside the changesets `fixed` group, so its `version` is
- * stamped from `@codai/axiom-mcp` (the release version) for the same rewrite window: the
+ * stamped from `@codwen/axiom-mcp` (the release version) for the same rewrite window: the
  * Marketplace rejects a re-publish of an existing version, and `axiom-axm-<version>.vsix`
  * must match the `v<version>` tag it is attached to (S-412).
  *

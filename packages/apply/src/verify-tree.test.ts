@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import * as path from "node:path";
-import { canonicalDigestRef, sha256Hex } from "@codai/axiom-canon";
+import { canonicalDigestRef, sha256Hex } from "@codwen/axiom-canon";
 import { describe, expect, it } from "vitest";
 import { apply } from "./apply.js";
 import { makeBundle, mkRoot, writeTree } from "./test-helpers.js";

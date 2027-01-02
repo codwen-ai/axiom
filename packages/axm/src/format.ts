@@ -3,7 +3,7 @@
  * endings, JSON via `JSON.stringify` (no whitespace). Defaults are always written out
  * so that `parseAxm(formatAxm(p)).plan` deep-equals `p` for any valid `Plan`.
  */
-import type { Plan, PlanArtifact } from "@codai/axiom-schema";
+import type { Plan, PlanArtifact } from "@codwen/axiom-schema";
 
 const IDENT = /^[A-Za-z0-9_][A-Za-z0-9_-]*$/;
 

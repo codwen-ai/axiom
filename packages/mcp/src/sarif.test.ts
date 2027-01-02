@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import * as path from "node:path";
-import type { CheckReport, Finding } from "@codai/axiom-schema";
+import type { CheckReport, Finding } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { reportToSarif, SARIF_SCHEMA_URI, type SarifLog } from "./sarif.js";
 

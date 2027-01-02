@@ -13,8 +13,8 @@ import { execFile } from "node:child_process";
 import { mkdir, readFile, stat } from "node:fs/promises";
 import { request } from "node:http";
 import * as path from "node:path";
-import { resolveContained, unifiedDiff, writeAtomic } from "@codai/axiom-apply";
-import { AxiomError, ProfileNameSchema } from "@codai/axiom-schema";
+import { resolveContained, unifiedDiff, writeAtomic } from "@codwen/axiom-apply";
+import { AxiomError, ProfileNameSchema } from "@codwen/axiom-schema";
 import {
   CLAUDE_HOOK_PATH,
   DAEMON_DEFAULT_HOST,
@@ -645,6 +645,8 @@ export function defaultBinLocator(): BinLocator {
     if (win && !/\.exe$/i.test(found)) {
       const dir = path.dirname(found);
       for (const pkg of [
+        path.join(dir, "node_modules", "@codwen", "axiom-mcp", "package.json"),
+        path.join(dir, "global", "5", "node_modules", "@codwen", "axiom-mcp", "package.json"),
         path.join(dir, "node_modules", "@codai", "axiom-mcp", "package.json"),
         path.join(dir, "global", "5", "node_modules", "@codai", "axiom-mcp", "package.json"),
       ]) {

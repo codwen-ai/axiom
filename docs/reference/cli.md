@@ -2,7 +2,7 @@
 
 *Every `axiom` command and flag, the exit-code contract, and a worked example per command. Everything below the "Command map" heading is generated from the CLI command table (`packages/mcp/src/cli-commands.ts`, D-43) by `node scripts/gen-cli-doc.mjs`; `check-cli-doc` fails when this page is stale. Hand-written prose per command lives in its `notes` block and survives regeneration.*
 
-The `axiom` bin (`@codai/axiom-mcp`; also installed as `axgate` and `axiom-mcp`) is one executable.
+The `axiom` bin (`@codwen/axiom-mcp`; also installed as `axgate` and `axiom-mcp`) is one executable.
 Since 3.0 commands are grouped by noun:
 
 | Group | Commands |
@@ -165,7 +165,7 @@ Old verb (hidden alias until 4.0): `axiom compile`.
 | `--allow-net` | - | fetch https: ref sources |
 | `--net-allow <host>[,host] ...` | - | restrict --allow-net to these hosts (*.example.com wildcards) |
 | `--allow-file` | - | admit file: ref sources |
-| `--emitter <pkg> ...` | - | load a template emitter package, e.g. @codai/axiom-emitters-web (repeatable) |
+| `--emitter <pkg> ...` | - | load a template emitter package, e.g. @codwen/axiom-emitters-web (repeatable) |
 
 ```sh
 axiom plan compile plan.json --root . -o bundle.json
@@ -354,11 +354,11 @@ Old verb (hidden alias until 4.0): `axiom emitters`.
 
 | Option | Default | Description |
 |---|---|---|
-| `--emitter <pkg> ...` | - | load a template emitter package, e.g. @codai/axiom-emitters-web (repeatable) |
+| `--emitter <pkg> ...` | - | load a template emitter package, e.g. @codwen/axiom-emitters-web (repeatable) |
 | `--json` | - | print the full result object instead of the text summary |
 
 ```sh
-axiom plan emitters --emitter @codai/axiom-emitters-web --json
+axiom plan emitters --emitter @codwen/axiom-emitters-web --json
 ```
 
 <!-- notes:plan emitters -->
@@ -1116,7 +1116,7 @@ axiom mcp [--root <abs>]... [--allow-guards] [--guard-allowlist <abs>]... [--log
 | `--wire 2026\|2025\|2026-only` | `2026` | protocol era served |
 | `--require-human` | - | axiom_apply/axiom_write refuse unless a human confirms via elicitation |
 | `--tools core\|full` | `core` | core = the 6 write-path tools; full = every tool |
-| `--emitter <pkg> ...` | - | load a template emitter package, e.g. @codai/axiom-emitters-web (repeatable) |
+| `--emitter <pkg> ...` | - | load a template emitter package, e.g. @codwen/axiom-emitters-web (repeatable) |
 | `--allow-guards` | - | enable guard.external checks (the profile must also set facts.allowGuards) |
 | `--guard-allowlist <abs> ...` | - | absolute guard command allowed to run (repeatable) |
 

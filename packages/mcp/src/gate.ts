@@ -2,7 +2,7 @@
  * `axiom gate --stdin` — PreToolUse hook mode (v2-architecture §5.6, S-203).
  *
  * Reads ONE harness payload from stdin, extracts the write target(s) of the tool call and
- * runs only the fast path/content predicates from `@codai/axiom-checks` against a small
+ * runs only the fast path/content predicates from `@codwen/axiom-checks` against a small
  * gate profile. No repo index, no guards, no git — budget < 120 ms in-process.
  *
  * Contract (verified against Claude Code + Copilot CLI docs, see docs/getting-started/hooks.md) — Gate v2 (S-404, D-18):
@@ -37,8 +37,8 @@ import { lstat, mkdir, open, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import * as path from "node:path";
 import { parseArgs, promisify } from "node:util";
-import { resolveContained } from "@codai/axiom-apply";
-import { sha256Hex } from "@codai/axiom-canon";
+import { resolveContained } from "@codwen/axiom-apply";
+import { sha256Hex } from "@codwen/axiom-canon";
 import {
   contentMaxBytes,
   contentNoSecrets,
@@ -46,8 +46,8 @@ import {
   globMatcher,
   pathAllow,
   pathDeny,
-} from "@codai/axiom-checks";
-import { type ErrorCode, isAxiomError, relPathIssues } from "@codai/axiom-schema";
+} from "@codwen/axiom-checks";
+import { type ErrorCode, isAxiomError, relPathIssues } from "@codwen/axiom-schema";
 import { z } from "zod";
 import { CommandsConfigSchema, evaluateCommandRules } from "./command-rules.js";
 import { CoordinationSchema, evaluateCoordination } from "./coord.js";

@@ -1,5 +1,5 @@
 {
-  "name": "@codai/axiom-apply",
+  "name": "@codwen/axiom-apply",
   "version": "3.0.0",
   "description": "Transactional two-phase-commit apply engine for AXIOM v2 manifest bundles: containment, staging, journal, scoped rollback",
   "license": "MIT",
@@ -43,8 +43,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@codai/axiom-canon": "workspace:*",
-    "@codai/axiom-schema": "workspace:*",
+    "@codwen/axiom-canon": "workspace:*",
+    "@codwen/axiom-schema": "workspace:*",
     "diff": "catalog:"
   },
   "devDependencies": {

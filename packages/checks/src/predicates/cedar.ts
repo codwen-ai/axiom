@@ -1,4 +1,4 @@
-import type { Finding, ManifestArtifact, ManifestBody } from "@codai/axiom-schema";
+import type { Finding, ManifestArtifact, ManifestBody } from "@codwen/axiom-schema";
 import { z } from "zod";
 import { definePredicate, type FactContext } from "../types.js";
 import { buildContentMap, buildRepoMap, type ContentEntry, TEXT_MAX_BYTES } from "./cel.js";

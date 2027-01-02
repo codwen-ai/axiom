@@ -1,7 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compilePlan } from "@codai/axiom-plan";
+import { compilePlan } from "@codwen/axiom-plan";
 
 /** `packages/testkit/golden` resolved from either `src/` or `dist/`. */
 export const GOLDEN_DIR: string = join(dirname(fileURLToPath(import.meta.url)), "..", "golden");

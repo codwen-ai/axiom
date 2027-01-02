@@ -13,7 +13,7 @@
  * `--strict` (CI has network; a silent skip there would defeat the guard).
  *
  * S-1322: under `--strict` (release.yml runs it right after `changeset publish`) it also asserts
- * that every non-npm surface naming the release carries the @codai/axiom-mcp version —
+ * that every non-npm surface naming the release carries the @codwen/axiom-mcp version —
  * CITATION.cff, packages/mcp/server.json (both fields), crates/axiom-hook/Cargo.toml,
  * packages/vscode-axm/package.json — and that SECURITY.md lists the `<major>.x` line. Outside
  * `--strict` a mismatch is a note (a version bump is legitimately in progress).
@@ -31,7 +31,7 @@ if (args.has("--help") || args.has("-h")) {
     "usage: node scripts/check-release-complete.mjs [--strict] [--json]\n" +
       "  every tagged packages/* version must be on the npm registry;\n" +
       "  --strict: unreachable registry fails, and CITATION.cff / server.json / Cargo.toml /\n" +
-      "  vscode-axm / SECURITY.md must name the @codai/axiom-mcp version (fix: sync-release-versions.mjs)",
+      "  vscode-axm / SECURITY.md must name the @codwen/axiom-mcp version (fix: sync-release-versions.mjs)",
   );
   process.exit(0);
 }
@@ -54,7 +54,7 @@ async function registryVersions(name) {
       signal: ctrl.signal,
       headers: { accept: "application/vnd.npm.install-v1+json" },
     });
-    // null = the package was never published (a new package, e.g. the @codai/axiom-hook-*
+    // null = the package was never published (a new package, e.g. the @codwen/axiom-hook-*
     // platform packages of S-1318 whose first version is the next release).
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

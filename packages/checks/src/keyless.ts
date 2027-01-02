@@ -20,8 +20,8 @@
  *   root is read from the TUF cache (`tufCachePath`, default sigstore's own cache dir) and no
  *   request is made; an empty/expired cache is then `ERR_KEYLESS_UNAVAILABLE` (fail closed).
  */
-import { AXIOM_MANIFEST_PAYLOAD_TYPE, canonicalize } from "@codai/axiom-canon";
-import { AxiomError } from "@codai/axiom-schema";
+import { AXIOM_MANIFEST_PAYLOAD_TYPE, canonicalize } from "@codwen/axiom-canon";
+import { AxiomError } from "@codwen/axiom-schema";
 import { isCedarMissingError } from "./predicates/cedar.js";
 
 /**

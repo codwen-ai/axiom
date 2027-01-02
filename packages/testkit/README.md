@@ -1,4 +1,4 @@
-# @codai/axiom-testkit (private)
+# @codwen/axiom-testkit (private)
 
 Shared test helpers for AXIOM v2 packages. Never published.
 
@@ -10,7 +10,7 @@ Shared test helpers for AXIOM v2 packages. Never published.
 - `golden/` — `*.plan.json` + `*.expected.json`. `golden.test.ts` recompiles
   each plan and asserts the committed `manifestDigest`: the cross-OS
   determinism guard (§2.4). Regenerate deliberately with
-  `pnpm --filter @codai/axiom-testkit update-golden`.
+  `pnpm --filter @codwen/axiom-testkit update-golden`.
   A `<name>.preimage/` directory next to a plan supplies the files that its
   `patch` sources are applied to (absent file → `absent`).
 

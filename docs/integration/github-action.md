@@ -2,7 +2,7 @@
 
 *Fail a pull request whose tree does not match an AXIOM manifest, optionally upload an in-toto attestation and post one sticky PR summary comment. Inputs, outputs, permissions, the `@v3` moving tag.*
 
-The composite action in [`action/action.yml`](../../action/action.yml) installs `@codai/axiom-mcp`
+The composite action in [`action/action.yml`](../../action/action.yml) installs `@codwen/axiom-mcp`
 on the runner, runs `axiom verify <bundle> --tree <root>` and, with `attest: true`, hands the
 resulting predicate to `actions/attest` so `gh attestation verify` can later prove which tree a
 manifest was verified against. It runs on ubuntu, macos and windows runners (`shell: bash`).

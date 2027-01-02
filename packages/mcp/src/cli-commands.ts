@@ -145,7 +145,7 @@ const emitterOpt: OptionDef = {
   name: "emitter",
   type: "string[]",
   arg: "<pkg>",
-  description: "load a template emitter package, e.g. @codai/axiom-emitters-web (repeatable)",
+  description: "load a template emitter package, e.g. @codwen/axiom-emitters-web (repeatable)",
 };
 
 const gateOpts = (withPost: boolean): OptionDef[] => [
@@ -419,7 +419,7 @@ export const COMMANDS: readonly CommandDef[] = [
     summary: "list the template emitters available to plan compile",
     usage: "axiom plan emitters [--emitter <pkg>]... [--json]",
     options: [emitterOpt, jsonOpt],
-    examples: ["axiom plan emitters --emitter @codai/axiom-emitters-web --json"],
+    examples: ["axiom plan emitters --emitter @codwen/axiom-emitters-web --json"],
     run: (a) => cmdEmitters(a),
   },
   // ---- journal ---------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 /**
  * Emits schemas/<Name>.schema.json (JSON Schema draft 2020-12) from the Zod schemas.
- * Run: pnpm --filter @codai/axiom-schema build:jsonschema
+ * Run: pnpm --filter @codwen/axiom-schema build:jsonschema
  * The generated files are committed; CI diffs them to catch drift.
  */
 import { mkdirSync, writeFileSync } from "node:fs";

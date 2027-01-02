@@ -1,10 +1,10 @@
-import { canonicalDigestRef, sha256Hex } from "@codai/axiom-canon";
+import { canonicalDigestRef, sha256Hex } from "@codwen/axiom-canon";
 import {
   type DigestRef,
   type ErrorCode,
   isErrorCode,
   ManifestBundleSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { decodeBlob } from "./blob.js";
 
 export interface VerifyError {
@@ -22,7 +22,7 @@ export interface VerifyResult {
    * Always `false` here: structural verification has no trust store. Signature
    * verification needs a root (`.axiom/trust/keys.json`) and is layered on top by
    * `axiom verify --root` / `axiom_manifest_verify` (mcp `keys.ts`) and by the
-   * `signature.*` predicates in `@codai/axiom-checks`.
+   * `signature.*` predicates in `@codwen/axiom-checks`.
    */
   signed: false;
   /** Artifacts whose digest has no inline blob. Not an error — apply resolves via CAS/ref. */

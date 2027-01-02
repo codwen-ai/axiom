@@ -1,15 +1,15 @@
-# @codai/axiom-axm-lsp
+# @codwen/axiom-axm-lsp
 
 > [!WARNING]
 > **Deprecated since 3.0 (D-45).** The language server now ships inside
-> [`@codai/axiom-axm`](../axm/README.md): import `@codai/axiom-axm/lsp`, run the `axm-lsp` bin
+> [`@codwen/axiom-axm`](../axm/README.md): import `@codwen/axiom-axm/lsp`, run the `axm-lsp` bin
 > (`npx -p @codai/axiom-axm axm-lsp --stdio`). This package is a thin re-export kept so existing
 > installs work through 3.x; it will not be published for 4.0. The source moved to
 > `packages/axm/src/lsp/`. Everything below still describes the server.
 
 Language server for AXIOM `.axm` plans (docs/reference/axm-syntax.md). Diagnostics, completion, hover,
 document symbols, formatting and semantic tokens over LSP 3.18 — built on the **same**
-Chevrotain parser that compiles `.axm` to a `Plan` (`@codai/axiom-axm`), so the editor and the
+Chevrotain parser that compiles `.axm` to a `Plan` (`@codwen/axiom-axm`), so the editor and the
 gate can never disagree about what is valid.
 
 ```
@@ -18,7 +18,7 @@ node dist/main.js --node-ipc     # what the VS Code client (packages/vscode-axm)
 ```
 
 ```ts
-import { computeCompletions, computeDiagnostics, formatDocument } from "@codai/axiom-axm-lsp";
+import { computeCompletions, computeDiagnostics, formatDocument } from "@codwen/axiom-axm-lsp";
 ```
 
 ## Decision D-14: hand-written server over `vscode-languageserver`, not Langium (option B)
@@ -60,7 +60,7 @@ JSON blocks) to never mis-nest braces; it never claims validity.
 | `textDocument/semanticTokens/full` | legend `keyword, string, number, comment, property`; multi-line tokens (heredoc, JSON, block comment) are split per line |
 
 The predicate list lives in `vocabulary.ts` and is asserted equal to
-`builtinRegistry().list()` from `@codai/axiom-checks` in the test suite (devDependency only —
+`builtinRegistry().list()` from `@codwen/axiom-checks` in the test suite (devDependency only —
 the server does not load the checks engine at runtime).
 
 ## Build

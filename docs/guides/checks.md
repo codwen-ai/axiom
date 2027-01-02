@@ -2,7 +2,7 @@
 
 _The 18 built-in predicates, their `params`, the fail-closed verdict rules, and how profiles compose them._
 
-`@codai/axiom-checks` runs a list of `CheckRef`s over a `ManifestBundle` and
+`@codwen/axiom-checks` runs a list of `CheckRef`s over a `ManifestBundle` and
 returns a `CheckReport`. Every check is a **typed predicate** with a
 Zod-validated `params` object; `expr.cel` (S-301) is one such predicate whose
 param is a CEL expression evaluated over the same facts.
@@ -658,7 +658,7 @@ cannot silently pass in a root-less run.
 [Cedar](https://www.cedarpolicy.com/) policies over the same frozen facts
 `expr.cel` sees (PLAN.md S-411, decision D-25). Evaluated by
 `@cedar-policy/cedar-wasm` 4.x (Apache-2.0, ~4 MB WASM), an **optional**
-dependency of `@codai/axiom-checks` and `@codai/axiom-mcp`, loaded lazily on
+dependency of `@codwen/axiom-checks` and `@codwen/axiom-mcp`, loaded lazily on
 first use. On a host where it is not installed every `expr.cedar` check is an
 `error` finding (`ERR_PROVIDER_FAILED`, message names the package) — fail
 closed, never a silent pass. `requires: manifest, content` (`repo` is read when
@@ -781,7 +781,7 @@ Adds, on top of everything in `default`:
 
 A profile matches the `Profile` schema ([plan-format.md](../reference/plan-format.md#profile)).
 Since 3.0 repository profiles live in the `checks` section of `.axiom/axiom.json`, and `extends`
-also takes relative files, the built-in packs and npm `@codai/axiom-pack-*` packages; the 2.x
+also takes relative files, the built-in packs and npm `@codwen/axiom-pack-*` packages; the 2.x
 layout — one file `<root>/.axiom/profiles/<name>.json` per profile, `name` equal to the file stem —
 is still read with a deprecation warning (`axiom setup migrate --profile` converts it). File
 shapes and discovery: [profiles.md](../reference/profiles.md). Resolution (`loadProfile`):

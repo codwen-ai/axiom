@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
-import { apply, readHistory, rollback, verifyChain } from "@codai/axiom-apply";
-import { AXIOM_MANIFEST_BOUND_PAYLOAD_TYPE } from "@codai/axiom-canon";
+import { apply, readHistory, rollback, verifyChain } from "@codwen/axiom-apply";
+import { AXIOM_MANIFEST_BOUND_PAYLOAD_TYPE } from "@codwen/axiom-canon";
 import {
   type GuardOptions,
   KEYLESS_BUNDLE_FIELD,
@@ -10,14 +10,14 @@ import {
   loadProfile,
   runChecks,
   signManifestKeyless,
-} from "@codai/axiom-checks";
-import { compilePlan, diffManifests, isYamlPath, verifyBundle } from "@codai/axiom-plan";
+} from "@codwen/axiom-checks";
+import { compilePlan, diffManifests, isYamlPath, verifyBundle } from "@codwen/axiom-plan";
 import {
   AxiomError,
   isAxiomError,
   ManifestBundleSchema,
   RepoSnapshotSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import {
   checkOptions,
   commandName,

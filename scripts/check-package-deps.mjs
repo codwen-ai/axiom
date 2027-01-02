@@ -7,10 +7,10 @@
  *   plan, checks, apply → only schema + canon
  *   axm                → only schema (+ plan as a devDependency for the compile-through test,
  *                        + checks as a devDependency for the LSP predicate-id parity test);
- *                        hosts the language server since 3.0 (`@codai/axiom-axm/lsp`, D-45)
+ *                        hosts the language server since 3.0 (`@codwen/axiom-axm/lsp`, D-45)
  *   emitters-web       → only schema (+ plan as a devDependency for the compile-through test);
  *                        `plan` does NOT depend on it — the emitter registry is an injected interface
- *   axm-lsp            → axm only (deprecated 3.x re-export of `@codai/axiom-axm/lsp`)
+ *   axm-lsp            → axm only (deprecated 3.x re-export of `@codwen/axiom-axm/lsp`)
  *   vscode-axm         → axm only (private extension; spawns the bundled LSP)
  *   testkit            → schema + canon + plan
  *   mcp                → anything EXCEPT testkit; emitters-web only as a devDependency (D-45: the
@@ -18,13 +18,13 @@
  *   conformance        → mcp as a devDependency ONLY (private harness that spawns the built CLI)
  *   nobody else depends on mcp
  *
- * Every `@codai/axiom-*` dep must be `workspace:*`; every external dep must be
+ * Every `@codwen/axiom-*` dep must be `workspace:*`; every external dep must be
  * `catalog:` (pnpm-workspace.yaml is the single version source).
  */
 import { join } from "node:path";
 import { REPO_ROOT, readJson, report, workspacePackages } from "./_guard-lib.mjs";
 
-const SCOPE = "@codai/axiom-";
+const SCOPE = "@codwen/axiom-";
 
 /** allowed internal deps per package (by short name). */
 const ALLOWED = {

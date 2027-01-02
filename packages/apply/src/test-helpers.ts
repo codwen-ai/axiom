@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
-import { canonicalDigestRef, sha256Hex } from "@codai/axiom-canon";
+import { canonicalDigestRef, sha256Hex } from "@codwen/axiom-canon";
 import {
   API_VERSION,
   type ArtifactOp,
@@ -10,7 +10,7 @@ import {
   type ManifestArtifact,
   type ManifestBundle,
   toDigestRef,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { realpathNative } from "./realpath.js";
 
 export interface SpecFile {

@@ -149,7 +149,7 @@ export function blobByteLength(blob: { encoding: "utf8" | "base64"; data: string
   return Math.floor((end * 3) / 4);
 }
 
-/** in-toto Statement is loosely typed here; `@codai/axiom-canon` owns the strict builder. */
+/** in-toto Statement is loosely typed here; `@codwen/axiom-canon` owns the strict builder. */
 export const InTotoStatementLooseSchema = z
   .object({
     _type: z.literal("https://in-toto.io/Statement/v1"),

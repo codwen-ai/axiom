@@ -33,7 +33,7 @@ for (const plan of plans) {
   const expectedFile = `${name}.expected.json`;
   if (!expecteds.includes(expectedFile)) {
     problems.push(
-      `${name}: missing ${expectedFile} (run pnpm --filter @codai/axiom-testkit update-golden)`,
+      `${name}: missing ${expectedFile} (run pnpm --filter @codwen/axiom-testkit update-golden)`,
     );
     continue;
   }

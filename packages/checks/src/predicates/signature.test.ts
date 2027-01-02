@@ -7,8 +7,8 @@ import {
   sha256Hex,
   signEnvelope,
   signEnvelopeBound,
-} from "@codai/axiom-canon";
-import type { ManifestBundle, TrustStore } from "@codai/axiom-schema";
+} from "@codwen/axiom-canon";
+import type { ManifestBundle, TrustStore } from "@codwen/axiom-schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { runChecks } from "../run.js";
 import { makeBundle, profileWith } from "../test-helpers.test-helpers.js";

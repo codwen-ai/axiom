@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes every @codai/axiom-* package via Changesets with npm trusted
+# Publishes every @codwen/axiom-* package via Changesets with npm trusted
 # publishing (OIDC). No NPM_TOKEN secret: npm ≥ 11.5.1 exchanges the GitHub
 # id-token for a short-lived credential and attaches provenance automatically.
 # Prerequisite (one-time, per package on npmjs.com): Settings → Trusted
@@ -12,7 +12,7 @@ name: Release
 #                    + the native `axiom-hook` gate client (Rust, std only) on the same runner
 #   publish          build → guards → stage axiom-hook binaries into packages/axiom-hook-<os>-<cpu>
 #                    → changeset publish → registry verification. Runs AFTER binaries: the five
-#                    @codai/axiom-hook-* packages (optionalDependencies of @codai/axiom-mcp, S-1318)
+#                    @codwen/axiom-hook-* packages (optionalDependencies of @codwen/axiom-mcp, S-1318)
 #                    must never reach npm without their binary — npm refuses to re-publish a version.
 #   release-assets   SHA256SUMS + CycloneDX SBOM + Sigstore build provenance → the GitHub release,
 #                    created as a DRAFT and published + marked latest only after SHA256SUMS is attached
@@ -136,7 +136,7 @@ jobs:
             chmod 0755 "$dir/bin/axiom-hook$ext"
             npm_v=$(node -p "require('./$dir/package.json').version")
             mcp_v=$(node -p "require('./packages/mcp/package.json').version")
-            [ "$npm_v" = "$mcp_v" ] || { echo "::error::$dir is $npm_v, @codai/axiom-mcp is $mcp_v"; exit 1; }
+            [ "$npm_v" = "$mcp_v" ] || { echo "::error::$dir is $npm_v, @codwen/axiom-mcp is $mcp_v"; exit 1; }
             (cd "$dir" && npm pack --dry-run --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const f=JSON.parse(s)[0].files.map(x=>x.path);if(!f.some(p=>p.startsWith("bin/axiom-hook"))){console.error("tarball has no bin/axiom-hook: "+f.join(","));process.exit(1)}console.log(f.join(" "))})')
           done
           ls -la packages/axiom-hook-*/bin
@@ -213,7 +213,7 @@ jobs:
         run: pnpm build
 
       - name: Bundle (single inlined CommonJS file)
-        run: pnpm --filter @codai/axiom-mcp run build:sea
+        run: pnpm --filter @codwen/axiom-mcp run build:sea
 
       - name: Build single executable
         run: node packages/mcp/scripts/build-sea.mjs --out "${{ runner.temp }}/axiom-bin"
@@ -248,7 +248,7 @@ jobs:
           npm_v=$(node -p 'require("../../packages/mcp/package.json").version')
           hook_v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
           # S-1322: an error, not a warning — the npm hook packages ship this binary as $npm_v.
-          if [ "$npm_v" != "$hook_v" ]; then echo "::error::axiom-hook $hook_v != @codai/axiom-mcp $npm_v (run node scripts/sync-release-versions.mjs)"; exit 1; fi
+          if [ "$npm_v" != "$hook_v" ]; then echo "::error::axiom-hook $hook_v != @codwen/axiom-mcp $npm_v (run node scripts/sync-release-versions.mjs)"; exit 1; fi
           ext=""; [ "$RUNNER_OS" = "Windows" ] && ext=".exe"
           out="${{ runner.temp }}/axiom-bin/axiom-hook-${{ matrix.target }}${ext}"
           cp "target/release/axiom-hook${ext}" "$out"
@@ -274,7 +274,7 @@ jobs:
           retention-days: 7
 
       - name: Legal notices (AXIOM LICENSE + bundled deps + embedded Node.js runtime)
-        # The SEA binaries inline every runtime dependency of @codai/axiom-mcp and embed Node
+        # The SEA binaries inline every runtime dependency of @codwen/axiom-mcp and embed Node
         # itself, so their notices ship next to them. Node is pinned to 26 on every runner; the
         # LICENSE is taken from the exact runtime that was embedded here.
         if: matrix.target == 'linux-x64'
@@ -323,7 +323,7 @@ jobs:
           path: bin
           merge-multiple: true
 
-      - name: CycloneDX SBOM of @codai/axiom-mcp (S-1322)
+      - name: CycloneDX SBOM of @codwen/axiom-mcp (S-1322)
         # cyclonedx-npm reads an npm-shaped node_modules, so the just-published tarball (publish
         # polled the registry until it was live) is installed into a scratch npm project —
         # exactly what a consumer resolves, runtime deps only — and described from there.

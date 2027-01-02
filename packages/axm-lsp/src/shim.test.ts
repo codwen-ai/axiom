@@ -1,9 +1,9 @@
-import * as merged from "@codai/axiom-axm/lsp";
+import * as merged from "@codwen/axiom-axm/lsp";
 import { describe, expect, it } from "vitest";
 import * as shim from "./index.js";
 
-describe("@codai/axiom-axm-lsp (deprecated shim, D-45)", () => {
-  it("re-exports exactly the merged @codai/axiom-axm/lsp surface", () => {
+describe("@codwen/axiom-axm-lsp (deprecated shim, D-45)", () => {
+  it("re-exports exactly the merged @codwen/axiom-axm/lsp surface", () => {
     expect(Object.keys(shim).sort()).toEqual(Object.keys(merged).sort());
     expect(shim.computeDiagnostics).toBe(merged.computeDiagnostics);
     expect(shim.startServer).toBe(merged.startServer);

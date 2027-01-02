@@ -1,4 +1,4 @@
-# @codai/axiom-mcp
+# @codwen/axiom-mcp
 
 MCP server (stdio or Streamable HTTP) and CLI for AXIOM v2 — the transactional write gate for coding agents:
 `Plan` → canonical `ManifestBundle` → set-level checks → hash-gated two-phase `apply` → journal.
@@ -122,7 +122,7 @@ see `docs/integration/codai.md`.
 Resources: `axiom://manifest/{sha}`, `axiom://report/{sha}`, `axiom://applied/{sha}`,
 `axiom://profile/{name}`, `axiom://schema/{Plan|Manifest|ManifestBundle|CheckReport|ApplyResult|Profile|Journal|RepoSnapshot}`,
 `axiom://emitters` (template emitters loaded with `--emitter <pkg>` — empty by default since 3.0; install
-`@codai/axiom-emitters-web` next to the repo and pass `--emitter @codai/axiom-emitters-web`, see `docs/guides/emitters.md`),
+`@codwen/axiom-emitters-web` next to the repo and pass `--emitter @codwen/axiom-emitters-web`, see `docs/guides/emitters.md`),
 `axiom://lock` (`{ roots: [{ root, held, holder?, queue[], intents[] }] }` for every allowlisted root; read-only).
 
 ## Trust model

@@ -4,7 +4,7 @@
  * `RuleVerdict`; `gate.ts` turns it into a deny (or an ask) in the harness's own format.
  *
  * `id` is predicate-style (`command.deny`, `session.foreignWrite`, …) — never an `ERR_*` code:
- * those stay a closed enum in `@codai/axiom-schema`.
+ * those stay a closed enum in `@codwen/axiom-schema`.
  */
 export interface RuleVerdict {
   /** Predicate-style rule id, e.g. `command.deny`, `coord.frozen`, `git.dirtyTree`. */

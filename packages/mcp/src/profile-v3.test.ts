@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { loadProfile } from "@codai/axiom-checks";
-import { AxiomError } from "@codai/axiom-schema";
+import { loadProfile } from "@codwen/axiom-checks";
+import { AxiomError } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_GATE_PROFILE, GateProfileSchema } from "./gate.js";
 import {
@@ -157,13 +157,13 @@ describe("loadAxiomConfig", () => {
     expect([...BUILTIN_GATE_DENY]).toEqual(DEFAULT_GATE_PROFILE.deny);
   });
 
-  it("npm pack @codai/axiom-pack-x resolves from node_modules (exports or package.json#axiomPack)", async () => {
-    const dir = join(repo.root, "node_modules", "@codai", "axiom-pack-x");
+  it("npm pack @codwen/axiom-pack-x resolves from node_modules (exports or package.json#axiomPack)", async () => {
+    const dir = join(repo.root, "node_modules", "@codwen", "axiom-pack-x");
     await mkdir(dir, { recursive: true });
     await writeFile(
       join(dir, "package.json"),
       JSON.stringify({
-        name: "@codai/axiom-pack-x",
+        name: "@codwen/axiom-pack-x",
         version: "1.0.0",
         exports: { "./axiom-pack.json": "./pack/axiom-pack.json" },
       }),
@@ -173,23 +173,37 @@ describe("loadAxiomConfig", () => {
       join(dir, "pack", "axiom-pack.json"),
       JSON.stringify({ gate: { deny: ["from-pack/**"], record: true } }),
     );
-    const dir2 = join(repo.root, "node_modules", "@codai", "axiom-pack-y");
+    const dir2 = join(repo.root, "node_modules", "@codwen", "axiom-pack-y");
     await mkdir(dir2, { recursive: true });
     await writeFile(
       join(dir2, "package.json"),
-      JSON.stringify({ name: "@codai/axiom-pack-y", axiomPack: "policy.json" }),
+      JSON.stringify({ name: "@codwen/axiom-pack-y", axiomPack: "policy.json" }),
     );
     await writeFile(join(dir2, "policy.json"), JSON.stringify({ gate: { deny: ["from-y/**"] } }));
     await put(AXIOM_CONFIG_FILE, {
-      extends: ["@codai/axiom-pack-x", "@codai/axiom-pack-y"],
+      extends: ["@codwen/axiom-pack-x", "@codwen/axiom-pack-y"],
       gate: { deny: ["own/**"], record: false },
     });
     const c = await loadAxiomConfig(repo.root, { home: home.root });
     expect(c?.gate).toEqual({ deny: ["from-pack/**", "from-y/**", "own/**"], record: false });
-    expect(c?.sources).toContain("npm:@codai/axiom-pack-x");
+    expect(c?.sources).toContain("npm:@codwen/axiom-pack-x");
   });
 
-  it("npm packs outside @codai need allowNpmPacks; a missing pack is never installed", async () => {
+  it("legacy @codai/axiom-pack-* refs stay trusted (pre-rename scope)", async () => {
+    const dir = join(repo.root, "node_modules", "@codai", "axiom-pack-legacy");
+    await mkdir(dir, { recursive: true });
+    await writeFile(
+      join(dir, "package.json"),
+      JSON.stringify({ name: "@codai/axiom-pack-legacy", axiomPack: "policy.json" }),
+    );
+    await writeFile(join(dir, "policy.json"), JSON.stringify({ gate: { deny: ["legacy/**"] } }));
+    await put(AXIOM_CONFIG_FILE, { extends: ["@codai/axiom-pack-legacy"] });
+    const c = await loadAxiomConfig(repo.root, { home: home.root });
+    expect(c?.gate).toEqual({ deny: ["legacy/**"] });
+    expect(c?.sources).toContain("npm:@codai/axiom-pack-legacy");
+  });
+
+  it("npm packs outside the trusted scopes need allowNpmPacks; a missing pack is never installed", async () => {
     const dir = join(repo.root, "node_modules", "evil-pack");
     await mkdir(dir, { recursive: true });
     await writeFile(
@@ -208,7 +222,7 @@ describe("loadAxiomConfig", () => {
     expect((await loadAxiomConfig(repo.root, { home: home.root }))?.gate).toEqual({
       outside: "allow",
     });
-    await put(AXIOM_CONFIG_FILE, { extends: ["@codai/axiom-pack-missing"] });
+    await put(AXIOM_CONFIG_FILE, { extends: ["@codwen/axiom-pack-missing"] });
     expect(await codeOf(loadAxiomConfig(repo.root, { home: home.root }))).toBe(
       "ERR_INVALID_PROFILE",
     );

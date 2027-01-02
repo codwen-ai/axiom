@@ -5,8 +5,8 @@ description: Cut and publish a release of the @codai/axiom-* packages — change
 
 # Release AXIOM
 
-All `@codai/axiom-*` packages are a **fixed group** (`.changeset/config.json`):
-one version for all, `@codai/axiom-testkit` ignored (private). Publishing runs
+All `@codwen/axiom-*` packages are a **fixed group** (`.changeset/config.json`):
+one version for all, `@codwen/axiom-testkit` ignored (private). Publishing runs
 in `.github/workflows/release.yml` via **npm trusted publishing** (OIDC,
 `id-token: write`, npm ≥ 11.5) — no `NPM_TOKEN` anywhere. Provenance is automatic.
 
@@ -39,7 +39,7 @@ in `.github/workflows/release.yml` via **npm trusted publishing** (OIDC,
    `npm trust github --file .github/workflows/release.yml --allow-publish`
    inside each package dir (9 packages), or the run stages without publishing.
 7. **Verify LIVE**, never infer:
-   `npm view @codai/axiom-mcp version dist.attestations` shows the new version
+   `npm view @codwen/axiom-mcp version dist.attestations` shows the new version
    and a provenance attestation; the npmjs.com page shows the *Provenance*
    badge; `npx -y @codai/axiom-mcp@2.x.y --version` prints it.
    `node scripts/check-release-complete.mjs` compares every tagged
@@ -55,7 +55,7 @@ in `.github/workflows/release.yml` via **npm trusted publishing** (OIDC,
    order; refuses untagged versions). One browser approval covers the session.
 9. **Post-release**: update `PLAN.md` + `TRACKER.csv` (same commit) for the
    phase story (e.g. S-109 → done); first v2.0.0 only — deprecate 1.x:
-   `npm deprecate @codai/axiom-mcp@"<2.0.0" "superseded by 2.x — see MIGRATION.md"`
+   `npm deprecate @codwen/axiom-mcp@"<2.0.0" "superseded by 2.x — see MIGRATION.md"`
    (irreversible-ish: ask the owner first).
 10. **Rollback** is `npm deprecate <pkg>@2.x.y "<reason>"` + a patch release;
     `npm unpublish` only within 72 h and only with owner consent.

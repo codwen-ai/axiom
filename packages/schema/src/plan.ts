@@ -49,7 +49,7 @@ export const PlanArtifactSourceSchema = z.discriminatedUnion("type", [
     })
     .strict(),
   // Template source (D-13, S-207): resolved at compile time by an injected
-  // EmitterRegistry (e.g. @codai/axiom-emitters-web); `params` are part of the
+  // EmitterRegistry (e.g. @codwen/axiom-emitters-web); `params` are part of the
   // planDigest, the emitter version only of the manifestDigest. Without a
   // registry entry compile fails with ERR_UNSUPPORTED_OP.
   z

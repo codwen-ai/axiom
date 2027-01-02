@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { PlanInput } from "@codai/axiom-schema";
+import type { PlanInput } from "@codwen/axiom-schema";
 // Test-only module (never bundled): the client package is a devDependency. Both halves of the
 // linked pair MUST come from the same package (client and server bundle private copies).
 import { type CallToolResult, Client, InMemoryTransport } from "@modelcontextprotocol/client";

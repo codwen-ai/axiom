@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
-import { canonicalDigestRef } from "@codai/axiom-canon";
+import { canonicalDigestRef } from "@codwen/axiom-canon";
 import {
   API_VERSION,
   type AppliedFile,
@@ -18,7 +18,7 @@ import {
   type ManifestArtifact,
   type ManifestBundle,
   ManifestBundleSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { resolveContent } from "./blobs.js";
 import {
   checkOnDiskCaseCollision,

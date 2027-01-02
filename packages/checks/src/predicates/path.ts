@@ -1,4 +1,4 @@
-import { relPathIssues } from "@codai/axiom-schema";
+import { relPathIssues } from "@codwen/axiom-schema";
 import { z } from "zod";
 import { definePredicate } from "../types.js";
 import { finding, globMatcher } from "./util.js";

@@ -385,7 +385,7 @@
     "note": "house.buildUnqueued"
   },
   {
-    "command": "pnpm --filter @codai/axiom-mcp typecheck",
+    "command": "pnpm --filter @codwen/axiom-mcp typecheck",
     "guard": "deny",
     "note": "house.buildUnqueued"
   },

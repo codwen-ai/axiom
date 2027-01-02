@@ -7,7 +7,7 @@
  *
  * Rule: in source and docs (not archive/research/changelogs/tracker), a
  * forward-looking marker naming `v<major>.<minor>` FAILS when that version is
- * ≤ the current `@codai/axiom-schema` version (fixed group → same for all).
+ * ≤ the current `@codwen/axiom-schema` version (fixed group → same for all).
  * Markers for versions still ahead are fine; plain history ("added in v2.1")
  * is not matched.
  */

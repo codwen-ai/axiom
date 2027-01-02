@@ -41,7 +41,7 @@ The issue form asks for these; the fastest fixes come from reports that include 
 | 1.0.x | **Deprecated** on npm, no fixes | See [MIGRATION.md](MIGRATION.md) and `axiom migrate v1` |
 
 The same table as [SECURITY.md](SECURITY.md#supported-versions). Every published
-`@codai/axiom-*` package — including the native `@codai/axiom-hook-<os>-<cpu>` packages from 3.0 —
+`@codwen/axiom-*` package — including the native `@codwen/axiom-hook-<os>-<cpu>` packages from 3.0 —
 shares one version (a Changesets fixed group); mixing versions is unsupported.
 Compatibility rules (what counts as breaking, JSON Schema `$id`s, Node floor ≥ 22.14):
 [docs/reference/versioning.md](docs/reference/versioning.md).

@@ -1,7 +1,7 @@
-import { lockStatus } from "@codai/axiom-apply";
-import { loadProfile } from "@codai/axiom-checks";
-import type { EmitterRegistry } from "@codai/axiom-plan";
-import { AxiomError, type ErrorCode } from "@codai/axiom-schema";
+import { lockStatus } from "@codwen/axiom-apply";
+import { loadProfile } from "@codwen/axiom-checks";
+import type { EmitterRegistry } from "@codwen/axiom-plan";
+import { AxiomError, type ErrorCode } from "@codwen/axiom-schema";
 import { z } from "zod";
 import {
   CACHE_HINTS,

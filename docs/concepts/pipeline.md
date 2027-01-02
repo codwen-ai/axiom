@@ -28,10 +28,10 @@ flowchart LR
 | Stage | Input | Output | Where | What can fail |
 |---|---|---|---|---|
 | **Author** | intent | `Plan` (`apiVersion: axiom.codai.ro/v3`; `axiom.dev/v2` still accepted) — JSON, YAML, or `.axm` parsed by `axiom_axm_parse` / `axiom plan compile plan.axm` | agent, `.axm` file | `ERR_INVALID_PLAN` with JSON pointers |
-| **Compile** | `Plan`, optional `root`, emitter registry, network policy | `ManifestBundle` = `{ manifest, manifestDigest, blobs, attestation?, signatures? }` | `@codai/axiom-plan` `compilePlan`; `axiom plan compile`; `axiom_plan_compile` / `axiom_plan_seal` | template/patch/ref errors, `ERR_BLOB_TOO_LARGE`, `ERR_BUNDLE_TOO_LARGE` |
-| **Check** | bundle, profile, optional `root` | `CheckReport { verdict: pass \| fail \| error, findings[], preImage }` | `@codai/axiom-checks` `runChecks`; `axiom plan check`; `axiom_check` / `axiom_check_start` | `ERR_PREDICATE_*`, `ERR_PROVIDER_FAILED`, `ERR_PREIMAGE_CHANGED` |
+| **Compile** | `Plan`, optional `root`, emitter registry, network policy | `ManifestBundle` = `{ manifest, manifestDigest, blobs, attestation?, signatures? }` | `@codwen/axiom-plan` `compilePlan`; `axiom plan compile`; `axiom_plan_compile` / `axiom_plan_seal` | template/patch/ref errors, `ERR_BLOB_TOO_LARGE`, `ERR_BUNDLE_TOO_LARGE` |
+| **Check** | bundle, profile, optional `root` | `CheckReport { verdict: pass \| fail \| error, findings[], preImage }` | `@codwen/axiom-checks` `runChecks`; `axiom plan check`; `axiom_check` / `axiom_check_start` | `ERR_PREDICATE_*`, `ERR_PROVIDER_FAILED`, `ERR_PREIMAGE_CHANGED` |
 | **Dry-run** | bundle, `root` | `ApplyResult { mode: dry-run, diff }` | `axiom plan apply --dry-run`; `axiom_apply_dry_run` | containment, `ERR_EXISTS`, pre-checks |
-| **Apply** | bundle, `root`, `confirmDigest` | `ApplyResult { status: applied \| noop \| rolled-back \| failed }` + journal | `@codai/axiom-apply` `apply`; `axiom plan apply --confirm`; `axiom_apply` | `ERR_CONFIRM_DIGEST_MISMATCH`, `ERR_LOCKED`, `ERR_PREIMAGE_CHANGED`, `ERR_ROLLBACK` |
+| **Apply** | bundle, `root`, `confirmDigest` | `ApplyResult { status: applied \| noop \| rolled-back \| failed }` + journal | `@codwen/axiom-apply` `apply`; `axiom plan apply --confirm`; `axiom_apply` | `ERR_CONFIRM_DIGEST_MISMATCH`, `ERR_LOCKED`, `ERR_PREIMAGE_CHANGED`, `ERR_ROLLBACK` |
 | **Prove** | bundle, tree or key | `verify --tree` result, in-toto Statement, DSSE envelope | `axiom plan verify`, `axiom keys sign`, GitHub Action | mismatch list, `ERR_SIGNATURE_*` |
 
 The MCP tools and the CLI verbs are thin wrappers over the same three library functions, so a

@@ -1,7 +1,7 @@
 /**
  * Emits spec/tools.json (MCP registry of record) and spec/codai-tools.json
  * (codai agent-core `tools-v2.json` entry shape) from TOOL_DEFS.
- * Run: pnpm --filter @codai/axiom-mcp build:spec
+ * Run: pnpm --filter @codwen/axiom-mcp build:spec
  * Both files are committed; `tools-spec.test.ts` fails when either drifts.
  */
 import { mkdirSync, writeFileSync } from "node:fs";

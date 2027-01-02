@@ -1,6 +1,6 @@
 import { lstat, realpath } from "node:fs/promises";
 import { dirname, join, sep } from "node:path";
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 
 /** win32 and darwin default to case-insensitive filesystems. */
 export const CASE_INSENSITIVE_FS: boolean =

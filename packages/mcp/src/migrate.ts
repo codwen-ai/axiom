@@ -23,8 +23,8 @@
  */
 import { mkdir, readdir, realpath, writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import { casPut, encodeBlob, INLINE_BASE64_DECODED_MAX } from "@codai/axiom-plan";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { casPut, encodeBlob, INLINE_BASE64_DECODED_MAX } from "@codwen/axiom-plan";
 import {
   API_VERSION,
   AXIOM_CONFIG_PATH,
@@ -36,7 +36,7 @@ import {
   type PlanInput,
   PlanSchema,
   RelPathSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { z } from "zod";
 import { profileNameFor } from "./init.js";
 import {

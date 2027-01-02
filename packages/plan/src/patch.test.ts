@@ -1,4 +1,4 @@
-import { type AxiomError, isAxiomError } from "@codai/axiom-schema";
+import { type AxiomError, isAxiomError } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {

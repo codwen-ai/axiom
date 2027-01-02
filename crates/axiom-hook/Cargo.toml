@@ -1,6 +1,6 @@
 [package]
 name = "axiom-hook"
-# Kept equal to the @codai/axiom-mcp npm version (release ripple).
+# Kept equal to the @codwen/axiom-mcp npm version (release ripple).
 version = "3.0.0"
 edition = "2024"
 rust-version = "1.85"

@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@codai/axiom-mcp",
+      "identifier": "@codwen/axiom-mcp",
       "version": "3.0.0",
       "runtimeHint": "npx",
       "transport": {

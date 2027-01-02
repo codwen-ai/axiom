@@ -19,7 +19,7 @@ Converting 2.x policy files (`.axiom/gate-profile.json`, `.axiom/profiles/*.json
 The same logic is exported as a pure function for programmatic use:
 
 ```ts
-import { migrateV1 } from "@codai/axiom-mcp/migrate"; // via the lazy chunk in the CLI bundle
+import { migrateV1 } from "@codwen/axiom-mcp/migrate"; // via the lazy chunk in the CLI bundle
 const { plan, report } = await migrateV1(v1Json, { version: "2.1.0", resolveContent, casRoot });
 ```
 

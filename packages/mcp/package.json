@@ -1,5 +1,5 @@
 {
-  "name": "@codai/axiom-mcp",
+  "name": "@codwen/axiom-mcp",
   "mcpName": "io.github.dragoscv/axiom",
   "version": "3.0.0",
   "description": "AXIOM v2 MCP server (stdio) and CLI: validate, compile, check and transactionally apply content-addressed manifest bundles inside an allowlisted set of roots",
@@ -58,25 +58,25 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@codai/axiom-apply": "workspace:*",
-    "@codai/axiom-axm": "workspace:*",
-    "@codai/axiom-canon": "workspace:*",
-    "@codai/axiom-checks": "workspace:*",
-    "@codai/axiom-plan": "workspace:*",
-    "@codai/axiom-schema": "workspace:*",
+    "@codwen/axiom-apply": "workspace:*",
+    "@codwen/axiom-axm": "workspace:*",
+    "@codwen/axiom-canon": "workspace:*",
+    "@codwen/axiom-checks": "workspace:*",
+    "@codwen/axiom-plan": "workspace:*",
+    "@codwen/axiom-schema": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "zod": "catalog:"
   },
   "optionalDependencies": {
     "@cedar-policy/cedar-wasm": "catalog:",
-    "@codai/axiom-hook-darwin-arm64": "workspace:*",
-    "@codai/axiom-hook-darwin-x64": "workspace:*",
-    "@codai/axiom-hook-linux-arm64": "workspace:*",
-    "@codai/axiom-hook-linux-x64": "workspace:*",
-    "@codai/axiom-hook-win32-x64": "workspace:*"
+    "@codwen/axiom-hook-darwin-arm64": "workspace:*",
+    "@codwen/axiom-hook-darwin-x64": "workspace:*",
+    "@codwen/axiom-hook-linux-arm64": "workspace:*",
+    "@codwen/axiom-hook-linux-x64": "workspace:*",
+    "@codwen/axiom-hook-win32-x64": "workspace:*"
   },
   "devDependencies": {
-    "@codai/axiom-emitters-web": "workspace:*",
+    "@codwen/axiom-emitters-web": "workspace:*",
     "@modelcontextprotocol/client": "catalog:",
     "fast-check": "catalog:",
     "tsdown": "catalog:",

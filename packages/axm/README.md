@@ -1,10 +1,10 @@
-# @codai/axiom-axm
+# @codwen/axiom-axm
 
 The `.axm` v2 front-end for AXIOM: a Chevrotain 13 lexer + CST parser that compiles the DSL
 **1:1** into a `PlanSchema`-validated `Plan`, plus the deterministic inverse printer.
 
 ```ts
-import { formatAxm, parseAxm } from "@codai/axiom-axm";
+import { formatAxm, parseAxm } from "@codwen/axiom-axm";
 
 const { plan, diagnostics } = parseAxm(source); // never throws
 // diagnostics: { severity, code: ERR_*, message, range: { start: {line, column}, end } }[]
@@ -18,10 +18,10 @@ Every keyword is also a valid `Ident`, so `plan meta { … }` (or `plan using`, 
 parses: the lexer opens a JSON block after `meta` / `using X` / `template X "t"` only when that
 word is not the plan name.
 
-## Language server (`@codai/axiom-axm/lsp`, bin `axm-lsp`)
+## Language server (`@codwen/axiom-axm/lsp`, bin `axm-lsp`)
 
-Since 3.0 the `.axm` language server lives here (it was `@codai/axiom-axm-lsp`, now a deprecated
-re-export). It is a **separate entry**: the main `@codai/axiom-axm` entry never imports
+Since 3.0 the `.axm` language server lives here (it was `@codwen/axiom-axm-lsp`, now a deprecated
+re-export). It is a **separate entry**: the main `@codwen/axiom-axm` entry never imports
 `vscode-languageserver`.
 
 ```sh
@@ -29,7 +29,7 @@ npx -p @codai/axiom-axm axm-lsp --stdio     # generic editors (neovim, helix, ze
 ```
 
 ```ts
-import { computeCompletions, computeDiagnostics, startServer } from "@codai/axiom-axm/lsp";
+import { computeCompletions, computeDiagnostics, startServer } from "@codwen/axiom-axm/lsp";
 ```
 
 ## Grammar
@@ -103,4 +103,4 @@ MCP: `axiom_axm_parse { source } → { plan?, diagnostics[] }` (read-only). CLI:
 `axiom compile plan.axm` parses first and exits 2 with the diagnostics as JSON on any error. Both
 load this package lazily so the CLI cold start and bundle budget are unaffected.
 
-Depends only on `@codai/axiom-schema` and `chevrotain`.
+Depends only on `@codwen/axiom-schema` and `chevrotain`.

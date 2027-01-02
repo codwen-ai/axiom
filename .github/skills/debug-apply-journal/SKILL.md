@@ -5,7 +5,7 @@ description: Diagnose a failed, interrupted or suspicious `apply` on a target ro
 
 # Debug an apply journal
 
-`@codai/axiom-apply` is a two-phase commit. Everything it knows is on disk under
+`@codwen/axiom-apply` is a two-phase commit. Everything it knows is on disk under
 `<root>/.axiom/` — read that first, reason second, mutate last (and only via
 `rollback()`/`recoverIfNeeded()`, never by hand-deleting).
 
@@ -33,7 +33,7 @@ Phases (`JournalPhaseSchema`, `packages/schema/src/apply.ts`):
    `done`. `done: false` steps in `committing` = files phase 2 never reached.
 3. **Match it to the manifest**: the file name is `manifestDigest` minus
    `sha256:`. If the caller still has the bundle, `axiom_manifest_verify` (or
-   `verifyBundle` in `@codai/axiom-plan`) confirms it is the same digest —
+   `verifyBundle` in `@codwen/axiom-plan`) confirms it is the same digest —
    a mismatch means someone applied a *different* bundle than they think.
 4. **Check the lock**: is `pid` alive? (`Get-Process -Id <pid>`). Alive →
    another apply is genuinely running; wait. Dead + `startedAt` older than
@@ -52,7 +52,7 @@ Phases (`JournalPhaseSchema`, `packages/schema/src/apply.ts`):
    `Get-FileHash <root>/.axiom/backup/<hex>/<path>` should equal the pre-image
    hash the journal/manifest recorded (`ArtifactPre` in the bundle). A mismatch
    is a TOCTOU finding — record it, it is the bug, not the symptom.
-7. **Recover**: `rollback(root, "sha256:<hex>")` from `@codai/axiom-apply`
+7. **Recover**: `rollback(root, "sha256:<hex>")` from `@codwen/axiom-apply`
    (or MCP `axiom_rollback`). Then re-hash the touched paths against the
    backups: identical → **VERIFIED** restored. A second rollback must be a no-op.
 8. **Reproduce in a test**, not in the user's tree: `packages/apply/src/apply.test.ts`
