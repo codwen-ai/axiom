@@ -207,6 +207,17 @@ describe("gate 2.7: override", () => {
     );
     expect(r.decision).toBe("deny");
   });
+
+  it("the deny text of a hard code says nothing unlocks it; a soft deny does not", async () => {
+    await profile({ hard: ["house.forcePush"], commands: { pack: "house" } });
+    const hard = await run(shell("git push --force-with-lease origin --delete x"));
+    expect(hard.code).toBe("house.forcePush");
+    expect(hard.stderr.join("\n")).toContain("hard rule: denied in every mode");
+    expect(hard.stderr.join("\n")).toContain("--delete <branch>");
+    const soft = await run(shell("git add -A"));
+    expect(soft.decision).toBe("deny");
+    expect(soft.stderr.join("\n")).not.toContain("hard rule");
+  });
 });
 
 describe("gate 2.7: outside", () => {

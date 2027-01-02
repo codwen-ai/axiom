@@ -49,7 +49,7 @@ Now ask the agent to force-push, or to write `.env`. The harness blocks the call
 is told why (the hook also prints the reason on stderr):
 
 ```text
-AXIOM GATE DENY house.forcePush: Force-push rewrites remote history, --force-with-lease included; ask the user first.
+AXIOM GATE DENY house.forcePush: Force-push rewrites remote history, --force-with-lease included; ask the user first. — fix: push a new commit instead of rewriting; to delete a remote branch use `git push <remote> --delete <branch>` with no force or lease flag and no word starting with `+` — hard rule: denied in every mode; no override, ticket or user approval unlocks it
 AXIOM GATE DENY path.deny: path matches a denied glob (.env)
 ```
 

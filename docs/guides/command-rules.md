@@ -53,7 +53,7 @@ answered by the real guard, replayed in `command-rules.test.ts`.
 |---|---|---|
 | `house.gitAddAll` | `git add -A` / `--all` / `.` | stage explicit paths |
 | `house.gitCommitAll` | `git commit -a`, `-am`, `--all` | `agentq.ps1 commit -Paths …` |
-| `house.forcePush` | `git push --force`, `-f`, `--force-with-lease` | ask the user |
+| `house.forcePush` | `git push --force`, `-f`, `--force-with-lease`, `--mirror`, a `+<refspec>` word | push a new commit; delete a branch with plain `git push <remote> --delete <branch>` |
 | `house.resetHard` | `git reset --hard` | ask the user |
 | `house.cleanForce` | `git clean -f…` | ask the user |
 | `house.checkoutDiscard` | `git checkout -- <path>`, `git checkout .`, `git checkout <ref> -- <path>` | `git stash push -m … -- <path>` |
@@ -74,6 +74,11 @@ answered by the real guard, replayed in `command-rules.test.ts`.
 `axiom setup init` writes a policy with `mode: "enforce"`, `commands.pack: "house"` and four
 **hard** codes — `house.forcePush`, `house.resetHard`, `house.cleanForce`,
 `house.worktreeRemoveForce` — that are refused in every mode and cannot be overridden.
+
+The deny text of a hard code ends with `— hard rule: denied in every mode; no override, ticket
+or user approval unlocks it`, so an agent does not ask for an approval that cannot help. A lease
+flag on a branch delete (`git push --delete --force-with-lease=…`) is judged as `house.forcePush`;
+the same delete without it is `house.pushDelete`, which is not hard.
 
 ## Overrides
 
