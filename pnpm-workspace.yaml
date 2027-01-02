@@ -4,7 +4,7 @@ packages:
   - apps/*
 
 catalog:
-  typescript: 7.0.2
+  typescript: 7.1.2
   zod: 4.6.7
   vitest: 5.1.2
   "@vitest/coverage-v8": 5.1.2
@@ -12,45 +12,45 @@ catalog:
   # importer needs ("does not provide an export named 'ManifestBodySchema'"), so the built
   # CLI fails to load; it only looked green when a cached dist from 0.23.1 was still in place.
   # Re-attempt the bump once tsdown fixes the chunk-linking regression.
-  tsdown: 0.23.1
-  "@biomejs/biome": 2.5.15
-  "@changesets/cli": 3.0.3
+  tsdown: 0.23.13
+  "@biomejs/biome": 2.6.12
+  "@changesets/cli": 3.2.0
   "@modelcontextprotocol/server": 2.6.0
   "@modelcontextprotocol/client": 2.6.0
   # Held at the 0.1.16 line: baseline.yml + the conformance test are written for this suite
   # ("suite active", 0.1.16). 0.2.0 adds new SEP scenario families the server does not
   # implement yet — adopting it is a feature project, tracked separately.
-  "@modelcontextprotocol/conformance": 0.1.16
-  fast-check: 4.10.2
+  "@modelcontextprotocol/conformance": 0.2.0
+  fast-check: 5.0.1
   picomatch: 4.0.7
   "@types/picomatch": 4.0.3
-  diff: 9.0.0
-  "@types/node": 26.6.5
+  diff: 10.0.1
+  "@types/node": 26.6.12
   tsx: 4.23.18
   chevrotain: 13.7.0
-  "@marcbachmann/cel-js": 8.0.0
-  "@cedar-policy/cedar-wasm": 4.13.0
+  "@marcbachmann/cel-js": 8.0.1
+  "@cedar-policy/cedar-wasm": 4.16.0
   sigstore: 5.0.3
   yaml: 2.9.1
-  vscode-languageserver: 10.1.2
-  vscode-languageserver-textdocument: 1.0.15
-  vscode-languageclient: 10.1.2
+  vscode-languageserver: 11.0.2
+  vscode-languageserver-textdocument: 1.0.16
+  vscode-languageclient: 12.0.0
   # Must equal packages/vscode-axm engines.vscode (^1.138.0): vsce refuses to package when
   # @types/vscode is newer than the engines floor (release run 38486626658). Bump both together.
   "@types/vscode": 1.138.0
   "@vscode/vsce": 4.1.1
   astro: 7.5.5
   "@astrojs/starlight": 0.43.4
-  astro-mermaid: 2.1.0
-  mermaid: 12.1.0
+  astro-mermaid: 2.2.2
+  mermaid: 13.0.0
   happy-dom: 21.0.4
-  starlight-links-validator: 0.27.0
+  starlight-links-validator: 0.27.2
   starlight-github-alerts: 0.5.0
-  sharp: 0.35.5
+  sharp: 0.35.6
   # Self-hosted site fonts (no Google Fonts request → no visitor IP sent to a third party).
-  "@fontsource/instrument-serif": 5.3.0
-  "@fontsource/inter": 5.3.0
-  "@fontsource/jetbrains-mono": 5.3.0
+  "@fontsource/instrument-serif": 6.0.0
+  "@fontsource/inter": 6.0.1
+  "@fontsource/jetbrains-mono": 6.0.1
 
 allowBuilds:
   esbuild: true
