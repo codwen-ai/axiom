@@ -117,7 +117,10 @@ pub fn discover(override_path: Option<OsString>, path_var: Option<OsString>) -> 
             .into_iter()
             .flat_map(|scope| {
                 let rel = cli_rel(scope);
-                [shim_dir.join(&rel), shim_dir.join("global").join("5").join(&rel)]
+                [
+                    shim_dir.join(&rel),
+                    shim_dir.join("global").join("5").join(&rel),
+                ]
             })
             .find(|p| p.is_file())?;
         return node_launcher(path_var.as_ref(), Some(&shim_dir), script);
@@ -258,8 +261,8 @@ mod tests {
         let legacy = tmp("legacy");
         touch(&legacy.join("axiom.cmd"));
         touch(&legacy.join(cli_rel("@codai")));
-        let l =
-            discover(None, Some(std::env::join_paths([&legacy, &npm]).unwrap())).expect("legacy shim");
+        let l = discover(None, Some(std::env::join_paths([&legacy, &npm]).unwrap()))
+            .expect("legacy shim");
         assert_eq!(
             l.lead,
             vec![legacy.join(cli_rel("@codai")).into_os_string()]
