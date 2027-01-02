@@ -1,5 +1,5 @@
 {
-  "name": "@codai/axiom-testkit",
+  "name": "@codwen/axiom-testkit",
   "version": "2.0.0",
   "private": true,
   "description": "Golden fixtures, fast-check arbitraries and tmp-repo helpers shared by AXIOM v2 test suites",
@@ -22,9 +22,9 @@
     "update-golden": "node --import tsx/esm scripts/update-golden.ts"
   },
   "dependencies": {
-    "@codai/axiom-canon": "workspace:*",
-    "@codai/axiom-plan": "workspace:*",
-    "@codai/axiom-schema": "workspace:*",
+    "@codwen/axiom-canon": "workspace:*",
+    "@codwen/axiom-plan": "workspace:*",
+    "@codwen/axiom-schema": "workspace:*",
     "fast-check": "catalog:"
   },
   "devDependencies": {

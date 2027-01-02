@@ -10,7 +10,7 @@ import {
   type DsseEnvelope,
   type InTotoAgentDecisionV0_1,
   signEnvelope,
-} from "@codai/axiom-canon";
+} from "@codwen/axiom-canon";
 import { type DecisionRecord, readDecisions } from "./decisions.js";
 import { loadSigningKey, type SigningKeySource } from "./keys.js";
 

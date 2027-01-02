@@ -20,7 +20,7 @@ import { chmod, mkdir, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { homedir, userInfo } from "node:os";
 import * as path from "node:path";
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 import {
   CLAUDE_HOOK_PATH,
   DAEMON_DEFAULT_HOST,

@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { acquireLock, listJournals } from "@codai/axiom-apply";
-import { AxiomError, ManifestBundleSchema } from "@codai/axiom-schema";
+import { acquireLock, listJournals } from "@codwen/axiom-apply";
+import { AxiomError, ManifestBundleSchema } from "@codwen/axiom-schema";
 import { DECISIONS_FILE } from "./decisions.js";
 import { manifestsDir } from "./store.js";
 import { pruneUndo, UNDO_TTL_MS_DEFAULT, undoLiveDigests } from "./undo.js";

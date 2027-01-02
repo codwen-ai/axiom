@@ -4,7 +4,7 @@ import type {
   ManifestBundle,
   ProfileFacts,
   RelPath,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import type { z } from "zod";
 
 export type { ProfileFacts };

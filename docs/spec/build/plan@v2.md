@@ -43,12 +43,12 @@ One entry: `{ name: <bundle name>, digest: { sha256: <hex of manifestDigest> } }
     "buildDefinition": {
       "buildType": "https://dragoscv.github.io/axiom/spec/build/plan@v2",
       "externalParameters": { "plan": { "sha256": "c03d…7a" }, "profile": "default" },
-      "internalParameters": { "toolchain": { "@codai/axiom-plan": "3.0.0" } },
+      "internalParameters": { "toolchain": { "@codwen/axiom-plan": "3.0.0" } },
       "resolvedDependencies": []
     },
     "runDetails": {
       "builder": { "id": "https://dragoscv.github.io/axiom/spec/builder/mcp@v2",
-                   "version": { "@codai/axiom-plan": "3.0.0" } },
+                   "version": { "@codwen/axiom-plan": "3.0.0" } },
       "byproducts": []
     }
   }

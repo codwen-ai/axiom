@@ -156,13 +156,17 @@ export interface ResolveEnv {
   exists: (file: string) => boolean;
 }
 
-const MCP_CLI = ["node_modules", "@codai", "axiom-mcp", "dist", "cli.js"];
+/** npm-layout scopes for the installed mcp CLI, preferred first (post-rename, then legacy). */
+const MCP_SCOPES = ["@codwen", "@codai"] as const;
 
 /** An npm `.cmd` shim cannot be execFile'd without a shell (CVE-2024-27980) → run its cli.js via node. */
 function throughNode(shim: string, env: ResolveEnv): Invocation | undefined {
-  const cli = join(dirname(shim), ...MCP_CLI);
-  if (!env.exists(cli)) return undefined;
-  const localNode = join(dirname(shim), "node.exe");
+  const dir = dirname(shim);
+  const cli = MCP_SCOPES.map((s) =>
+    join(dir, "node_modules", s, "axiom-mcp", "dist", "cli.js"),
+  ).find((p) => env.exists(p));
+  if (cli === undefined) return undefined;
+  const localNode = join(dir, "node.exe");
   return { file: env.exists(localNode) ? localNode : "node", prefix: [cli] };
 }
 

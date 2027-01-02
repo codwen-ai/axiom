@@ -370,7 +370,7 @@ Ed25519 ones.
   customer-supplied X.509 PKI.
 - Keyless signing needs the network and an OIDC token; keyless verification needs a current
   Sigstore trusted root (network, or a warm TUF cache with `offline: true`). `sigstore` is an
-  optional dependency of `@codai/axiom-checks`, loaded lazily; where it cannot be loaded, keyless
+  optional dependency of `@codwen/axiom-checks`, loaded lazily; where it cannot be loaded, keyless
   signing and verification fail closed with `ERR_KEYLESS_UNAVAILABLE`.
 - Root binding is opt-in (`rootId` on the store); an unbound store accepts any root.
 - `state.json` is authenticated by a per-root `state.key`, not signed by the trust keys: an

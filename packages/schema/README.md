@@ -1,4 +1,4 @@
-# @codai/axiom-schema
+# @codwen/axiom-schema
 
 Zod v4 schemas, closed error codes and generated JSON Schema for the AXIOM v2 data model
 (`docs/design/v2-architecture.md` §2.2, §3.1, §4.2). Zero runtime deps besides `zod`.

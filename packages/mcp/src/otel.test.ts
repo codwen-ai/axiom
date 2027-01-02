@@ -97,7 +97,7 @@ describe("createOtelExporter (S-1217)", () => {
       key: "service.name",
       value: { stringValue: "svc-test" },
     });
-    expect(rs?.scopeSpans[0]?.scope.name).toBe("@codai/axiom-mcp");
+    expect(rs?.scopeSpans[0]?.scope.name).toBe("@codwen/axiom-mcp");
     const s = spansOf(c.got)[0] as OtlpSpan;
     expect(s.name).toBe("execute_tool Write");
     expect(s.kind).toBe(1);

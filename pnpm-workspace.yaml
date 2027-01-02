@@ -60,7 +60,7 @@ allowBuilds:
 # Transitive dependencies with published advisories (pnpm audit / OSV; refreshed 2026-12-31 from
 # the open Dependabot alerts), lifted to the first patched release of their current major. Most
 # come from dev tooling (changesets, conformance, vsce) and the docs site; the sigstore chain
-# (minimatch/glob/semver) is an optionalDependency of the published @codai/axiom-checks. A
+# (minimatch/glob/semver) is an optionalDependency of the published @codwen/axiom-checks. A
 # `name@range` key scopes a row to one major, so a package resolved at two majors (undici 7/8) is
 # not dragged across a breaking boundary. Drop an entry once the parent depends on the patched
 # range itself.

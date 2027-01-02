@@ -1,6 +1,6 @@
 import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { ApplyResult, CheckReport, ManifestBundle } from "@codai/axiom-schema";
+import type { ApplyResult, CheckReport, ManifestBundle } from "@codwen/axiom-schema";
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createRootsPolicy } from "./roots.js";

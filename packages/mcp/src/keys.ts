@@ -15,7 +15,7 @@ import {
   publicKeyFrom,
   signEnvelope,
   signEnvelopeBound,
-} from "@codai/axiom-canon";
+} from "@codwen/axiom-canon";
 import {
   TRUST_FILE_DEFAULT,
   TRUST_STATE_FILE,
@@ -23,7 +23,7 @@ import {
   trustStateMac,
   trustStateMacOk,
   verifyBundleSignatures,
-} from "@codai/axiom-checks";
+} from "@codwen/axiom-checks";
 import {
   AxiomError,
   type ManifestBundle,
@@ -35,7 +35,7 @@ import {
   TrustStateSchema,
   type TrustStore,
   TrustStoreSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 
 export const SIGNING_KEY_ENV = "AXIOM_SIGNING_KEY";
 

@@ -1,6 +1,6 @@
 ---
 name: add-predicate
-description: Add a new built-in check predicate to @codai/axiom-checks — Zod params, fail-closed run(), registry entry, profile wiring, unit + fail-closed tests, changeset. Use when a user asks for a new rule the gate should enforce ("block files over N bytes", "deny imports of X", "require a LICENSE next to package.json").
+description: Add a new built-in check predicate to @codwen/axiom-checks — Zod params, fail-closed run(), registry entry, profile wiring, unit + fail-closed tests, changeset. Use when a user asks for a new rule the gate should enforce ("block files over N bytes", "deny imports of X", "require a LICENSE next to package.json").
 ---
 
 # Add a check predicate
@@ -46,9 +46,9 @@ fact provider cannot deliver — fail closed, never a constant pass (PLAN.md §2
 8. **Docs**: add a row to the predicate table in `packages/checks/README.md`
    (id, params, what it flags). If the MCP exposes profiles via `axiom_check`,
    `docs/reference/mcp-tools.md` needs no change unless the tool input changed.
-9. **Changeset**: `pnpm changeset` → `@codai/axiom-checks` `minor`
+9. **Changeset**: `pnpm changeset` → `@codwen/axiom-checks` `minor`
    ("feat(checks): add `<group>.<name>` predicate").
-10. **Verify** and paste output: `pnpm --filter @codai/axiom-checks test`,
+10. **Verify** and paste output: `pnpm --filter @codwen/axiom-checks test`,
     `pnpm exec biome check packages/checks`, `node scripts/run-guards.mjs --fast`.
     Predicates are in the Stryker scope (`stryker.config.mjs`) — a test that
     survives mutating your comparison operator is not done.

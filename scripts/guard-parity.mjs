@@ -134,7 +134,7 @@ const SEEDS = [
   ],
   // house.buildUnqueued
   ["pnpm build", "house.buildUnqueued"],
-  ["pnpm --filter @codai/axiom-mcp typecheck", "house.buildUnqueued"],
+  ["pnpm --filter @codwen/axiom-mcp typecheck", "house.buildUnqueued"],
   ["npx tsc --noEmit", "house.buildUnqueued"],
   ["turbo run build", "house.buildUnqueued"],
   ["next build", "house.buildUnqueued"],

@@ -136,7 +136,7 @@
     "package": "tsdown && node scripts/package.mjs"
   },
   "dependencies": {
-    "@codai/axiom-axm": "workspace:*",
+    "@codwen/axiom-axm": "workspace:*",
     "vscode-languageclient": "catalog:"
   },
   "devDependencies": {

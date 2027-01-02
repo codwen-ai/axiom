@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import * as path from "node:path";
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import {
   checkReservedDir,

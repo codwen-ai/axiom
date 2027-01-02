@@ -11,7 +11,7 @@ import {
   type JournalPhase,
   JournalSchema,
   type JournalStep,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { errnoCode, fsyncDir, nsPath } from "./fsx.js";
 
 export function journalDir(root: string): string {

@@ -4,4 +4,4 @@
  * `import("./axm-lazy.js")` from `axiom_axm_parse` and `compile <plan.axm>`, so the
  * eager `cli.js + cli-main.js` budget and cold start are unaffected.
  */
-export { parseAxm } from "@codai/axiom-axm";
+export { parseAxm } from "@codwen/axiom-axm";

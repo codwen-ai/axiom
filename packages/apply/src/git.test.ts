@@ -2,7 +2,7 @@ import cp, { execFileSync } from "node:child_process";
 import { EventEmitter } from "node:events";
 import fs from "node:fs/promises";
 import * as path from "node:path";
-import type { ManifestBundle } from "@codai/axiom-schema";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { apply } from "./apply.js";
 import {

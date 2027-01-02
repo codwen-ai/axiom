@@ -1,7 +1,7 @@
 import type { Dirent } from "node:fs";
 import { open, readdir, readFile, stat } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import { isValidRelPath } from "@codai/axiom-schema";
+import { isValidRelPath } from "@codwen/axiom-schema";
 import picomatch from "picomatch";
 import type { RepoFacts } from "../types.js";
 import { CASE_INSENSITIVE_FS, realRoot, resolveForRead } from "./contained.js";

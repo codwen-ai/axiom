@@ -2,7 +2,7 @@
  * Pure LSP feature functions over `.axm` text. No connection, no documents manager — the
  * server (`server.ts`) is a thin adapter, so every feature is unit-testable in-process.
  *
- * Diagnostics and formatting come straight from `@codai/axiom-axm` (`parseAxm` / `formatAxm`);
+ * Diagnostics and formatting come straight from `@codwen/axiom-axm` (`parseAxm` / `formatAxm`);
  * the remaining features run on the tolerant scanner in `scan.ts` so they keep working while
  * the user is mid-edit and the real parser reports errors.
  */

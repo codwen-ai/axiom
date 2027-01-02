@@ -1,8 +1,8 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { canonicalize, sha256Hex } from "@codai/axiom-canon";
-import { type AxiomError, isAxiomError, type PlanInput } from "@codai/axiom-schema";
+import { canonicalize, sha256Hex } from "@codwen/axiom-canon";
+import { type AxiomError, isAxiomError, type PlanInput } from "@codwen/axiom-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { casPath } from "./cas.js";
 import { compilePlan } from "./compile.js";

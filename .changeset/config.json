@@ -4,20 +4,20 @@
   "commit": false,
   "fixed": [
     [
-      "@codai/axiom-apply",
-      "@codai/axiom-axm",
-      "@codai/axiom-axm-lsp",
-      "@codai/axiom-canon",
-      "@codai/axiom-checks",
-      "@codai/axiom-emitters-web",
-      "@codai/axiom-hook-darwin-arm64",
-      "@codai/axiom-hook-darwin-x64",
-      "@codai/axiom-hook-linux-arm64",
-      "@codai/axiom-hook-linux-x64",
-      "@codai/axiom-hook-win32-x64",
-      "@codai/axiom-mcp",
-      "@codai/axiom-plan",
-      "@codai/axiom-schema"
+      "@codwen/axiom-apply",
+      "@codwen/axiom-axm",
+      "@codwen/axiom-axm-lsp",
+      "@codwen/axiom-canon",
+      "@codwen/axiom-checks",
+      "@codwen/axiom-emitters-web",
+      "@codwen/axiom-hook-darwin-arm64",
+      "@codwen/axiom-hook-darwin-x64",
+      "@codwen/axiom-hook-linux-arm64",
+      "@codwen/axiom-hook-linux-x64",
+      "@codwen/axiom-hook-win32-x64",
+      "@codwen/axiom-mcp",
+      "@codwen/axiom-plan",
+      "@codwen/axiom-schema"
     ]
   ],
   "linked": [],
@@ -25,7 +25,7 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@codai/axiom-testkit",
-    "@codai/axiom-conformance"
+    "@codwen/axiom-testkit",
+    "@codwen/axiom-conformance"
   ]
 }

@@ -19,8 +19,8 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import * as path from "node:path";
 import { parseArgs } from "node:util";
-import { canonicalize, sha256Hex } from "@codai/axiom-canon";
-import { isAxiomError } from "@codai/axiom-schema";
+import { canonicalize, sha256Hex } from "@codwen/axiom-canon";
+import { isAxiomError } from "@codwen/axiom-schema";
 import { stripJsonc } from "./doctor.js";
 import { createRootsPolicy, resolveRoot } from "./roots.js";
 

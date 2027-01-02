@@ -5,7 +5,7 @@
  * `core` — the six tools an agent needs to write through the gate — is served by default;
  * `full` adds the plan / manifest / task plumbing.
  */
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 
 export const TOOLSETS = ["core", "full"] as const;
 export type Toolset = (typeof TOOLSETS)[number];

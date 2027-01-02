@@ -19,7 +19,7 @@ commit — never "just update it to make CI green".
    file, 256 KiB blob boundary, CAS source). Use only inline sources unless the
    fixture is *about* CAS/ref. No timestamps or machine-specific values.
 2. **Generate the expected file**:
-   `pnpm --filter @codai/axiom-testkit update-golden`
+   `pnpm --filter @codwen/axiom-testkit update-golden`
    (`packages/testkit/scripts/update-golden.ts` → `compileGolden()` in
    `packages/testkit/src/golden.ts`). It writes `<name>.expected.json` with
    `manifestDigest`, `planDigest`, `artifacts[{path, sha256}]` and prints the
@@ -29,7 +29,7 @@ commit — never "just update it to make CI green".
    that is intended (PLAN.md §2 invariant 1), and say so in the changeset.
 4. **Sanity-check the digest by hand** once:
    `node -e "…"` is not enough — run the golden test
-   `pnpm --filter @codai/axiom-testkit test` (`packages/testkit/src/golden.test.ts`
+   `pnpm --filter @codwen/axiom-testkit test` (`packages/testkit/src/golden.test.ts`
    recompiles every fixture and compares digests).
 5. **Guard**: `node scripts/check-golden-digests.mjs` — every plan has an
    expected file with a well-formed `sha256:` digest, no orphans.

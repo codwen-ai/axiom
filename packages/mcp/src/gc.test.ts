@@ -1,9 +1,9 @@
 import { mkdir, readdir, readFile, utimes, writeFile } from "node:fs/promises";
 import * as path from "node:path";
-import { acquireLock } from "@codai/axiom-apply";
-import { sha256Hex } from "@codai/axiom-canon";
-import { casHas, casPut, compilePlan } from "@codai/axiom-plan";
-import { type AxiomError, isAxiomError } from "@codai/axiom-schema";
+import { acquireLock } from "@codwen/axiom-apply";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { casHas, casPut, compilePlan } from "@codwen/axiom-plan";
+import { type AxiomError, isAxiomError } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DECISIONS_FILE } from "./decisions.js";
 import { casRootDir, collectGarbage, parseDuration, pruneDecisions } from "./gc.js";

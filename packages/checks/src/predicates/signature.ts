@@ -12,7 +12,7 @@ import {
   canonicalize,
   sha256Hex,
   verifyEnvelope,
-} from "@codai/axiom-canon";
+} from "@codwen/axiom-canon";
 import {
   type Finding,
   type ManifestSignature,
@@ -20,7 +20,7 @@ import {
   TrustStateSchema,
   type TrustStore,
   TrustStoreSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { z } from "zod";
 import {
   compileSubjectRegex,

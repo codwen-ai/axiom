@@ -131,7 +131,7 @@ jobs:
         run: pnpm exec biome check .
 
       # Build first: package exports point at dist/, so cross-package types
-      # (@codai/axiom-schema → plan/checks/apply) only resolve after tsdown ran.
+      # (@codwen/axiom-schema → plan/checks/apply) only resolve after tsdown ran.
       - name: Build
         if: env.CODE == 'true'
         run: pnpm build
@@ -254,7 +254,7 @@ jobs:
 
       - name: Build schema, canon, plan
         if: env.CODE == 'true'
-        run: pnpm --filter @codai/axiom-schema --filter @codai/axiom-canon --filter @codai/axiom-plan build
+        run: pnpm --filter @codwen/axiom-schema --filter @codwen/axiom-canon --filter @codwen/axiom-plan build
 
       # update-golden.ts has no --check flag: it rewrites the expected files.
       # Run it, then `git diff --exit-code` proves this OS computed identical digests.
@@ -268,7 +268,7 @@ jobs:
 
       - name: Golden test suite
         if: env.CODE == 'true'
-        run: pnpm --filter @codai/axiom-testkit test
+        run: pnpm --filter @codwen/axiom-testkit test
 
       - name: Upload digests
         if: env.CODE == 'true'
@@ -309,7 +309,7 @@ jobs:
         run: pnpm build
 
       - name: Conformance (expected-failures baseline)
-        run: pnpm --filter @codai/axiom-conformance conformance --out packages/conformance/results
+        run: pnpm --filter @codwen/axiom-conformance conformance --out packages/conformance/results
 
       - name: Package the .vsix (catches engines.vscode vs @types/vscode drift before a tag)
         # release run 38486626658 failed only here: Dependabot bumped @types/vscode past engines.vscode.

@@ -1,6 +1,6 @@
 /**
  * Regenerate src/__golden__/<template>.txt from GOLDEN_PARAMS.
- * Run: pnpm --filter @codai/axiom-emitters-web exec tsx scripts/update-golden.ts
+ * Run: pnpm --filter @codwen/axiom-emitters-web exec tsx scripts/update-golden.ts
  * Review the diff by eye — the goldens ARE the spec of what each template emits.
  */
 import { mkdirSync, writeFileSync } from "node:fs";

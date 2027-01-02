@@ -1,5 +1,5 @@
 {
-  "name": "@codai/axiom-checks",
+  "name": "@codwen/axiom-checks",
   "version": "3.0.0",
   "description": "Predicate registry, fact providers and profiles for the AXIOM checks engine",
   "license": "MIT",
@@ -44,8 +44,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@codai/axiom-canon": "workspace:*",
-    "@codai/axiom-schema": "workspace:*",
+    "@codwen/axiom-canon": "workspace:*",
+    "@codwen/axiom-schema": "workspace:*",
     "@marcbachmann/cel-js": "catalog:",
     "picomatch": "catalog:",
     "zod": "catalog:"

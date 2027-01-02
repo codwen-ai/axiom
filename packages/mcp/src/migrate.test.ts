@@ -5,9 +5,9 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { loadProfile } from "@codai/axiom-checks";
-import { compilePlan } from "@codai/axiom-plan";
-import { API_VERSION, AxiomError, type Plan, PlanSchema } from "@codai/axiom-schema";
+import { loadProfile } from "@codwen/axiom-checks";
+import { compilePlan } from "@codwen/axiom-plan";
+import { API_VERSION, AxiomError, type Plan, PlanSchema } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { GateProfileSchema } from "./gate.js";
 import {

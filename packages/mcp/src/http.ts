@@ -26,7 +26,7 @@ import {
 } from "node:http";
 import { isIP } from "node:net";
 import { Readable } from "node:stream";
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 import {
   createHttpHandler,
   isLegacyRequest,

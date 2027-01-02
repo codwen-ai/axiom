@@ -6,8 +6,8 @@ import {
   AXIOM_MANIFEST_PAYLOAD_TYPE,
   generateKeyPair,
   signEnvelope,
-} from "@codai/axiom-canon";
-import type { ManifestBundle } from "@codai/axiom-schema";
+} from "@codwen/axiom-canon";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   __resetSigstoreForTests,

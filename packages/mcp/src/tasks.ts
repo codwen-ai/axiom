@@ -18,7 +18,7 @@
  * same `compilePlan`, so the digest is identical to a one-shot compile (property test).
  */
 import { randomUUID } from "node:crypto";
-import { AxiomError, type PlanArtifact, type PlanInput } from "@codai/axiom-schema";
+import { AxiomError, type PlanArtifact, type PlanInput } from "@codwen/axiom-schema";
 import { z } from "zod";
 
 export const TASK_STATUSES = ["working", "completed", "failed", "cancelled"] as const;

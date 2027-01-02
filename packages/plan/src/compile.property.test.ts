@@ -1,5 +1,5 @@
-import { canonicalize } from "@codai/axiom-canon";
-import type { PlanInput } from "@codai/axiom-schema";
+import { canonicalize } from "@codwen/axiom-canon";
+import type { PlanInput } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { compilePlan } from "./compile.js";

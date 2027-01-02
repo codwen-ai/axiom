@@ -45,7 +45,7 @@ supported; use the collector's HTTP receiver on 4318).
 | status | **UNSET** for allow *and* deny — a deny is a successful gate decision. **ERROR** only when the gate itself failed (`ERR_INTERNAL`). |
 
 Resource: `service.name`, `telemetry.sdk.name = axiom-otlp-json`, `telemetry.sdk.language = nodejs`.
-Scope: `@codai/axiom-mcp`. Each span is its own trace (random 16-byte trace id, 8-byte span id);
+Scope: `@codwen/axiom-mcp`. Each span is its own trace (random 16-byte trace id, 8-byte span id);
 the hook protocol carries no trace context to join.
 
 > [!NOTE]

@@ -24,10 +24,10 @@ import {
 } from "node:fs/promises";
 import * as path from "node:path";
 import { promisify } from "node:util";
-import { acquireLock, resolveContained, writeAtomic } from "@codai/axiom-apply";
-import { sha256Hex } from "@codai/axiom-canon";
-import { casGet, casPut } from "@codai/axiom-plan";
-import { AxiomError } from "@codai/axiom-schema";
+import { acquireLock, resolveContained, writeAtomic } from "@codwen/axiom-apply";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { casGet, casPut } from "@codwen/axiom-plan";
+import { AxiomError } from "@codwen/axiom-schema";
 
 const realpathNative: (p: string) => Promise<string> = promisify(realpathCb.native);
 

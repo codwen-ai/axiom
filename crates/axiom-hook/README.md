@@ -73,7 +73,7 @@ cargo build --release          # target/release/axiom-hook(.exe)
 node bench/bench.mjs 30        # p50 of --version and a mock-daemon round-trip (not shipped)
 ```
 
-std only, no crates. The version in `Cargo.toml` is kept equal to `@codai/axiom-mcp`.
+std only, no crates. The version in `Cargo.toml` is kept equal to `@codwen/axiom-mcp`.
 
 ## Distribution
 

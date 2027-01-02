@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import { isAxiomError } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import { isAxiomError } from "@codwen/axiom-schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { runChecks } from "../run.js";
 import { makeBundle, profileWith } from "../test-helpers.test-helpers.js";

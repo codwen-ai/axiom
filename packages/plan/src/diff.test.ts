@@ -1,5 +1,5 @@
-import { sha256Hex } from "@codai/axiom-canon";
-import type { ManifestBody } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import type { ManifestBody } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { diffManifests } from "./diff.js";
 

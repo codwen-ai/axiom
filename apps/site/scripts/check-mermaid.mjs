@@ -14,7 +14,7 @@
  * rendered SVG carries a title and description for screen readers. A diagram missing either
  * fails, the same as a parse error. `docs/research/**` is not published and only has to parse.
  *
- * Runs in `pnpm --filter @codai/axiom-site build` (before `astro build`). Exit 1 on any error.
+ * Runs in `pnpm --filter @codwen/axiom-site build` (before `astro build`). Exit 1 on any error.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";

@@ -1,6 +1,6 @@
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { ManifestBundle } from "@codai/axiom-schema";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 import {
   type CallToolResult,
   Client,

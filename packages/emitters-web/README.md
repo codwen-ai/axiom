@@ -1,4 +1,4 @@
-# @codai/axiom-emitters-web
+# @codwen/axiom-emitters-web
 
 The `web@2.0.0` template emitter for AXIOM `template` plan sources: seven small, pure,
 deterministic file templates on the golden stack — **not** an app scaffolder.
@@ -14,8 +14,8 @@ deterministic file templates on the golden stack — **not** an app scaffolder.
 | `readme.section` | one `## title` markdown section |
 
 ```ts
-import { compilePlan, createEmitterRegistry } from "@codai/axiom-plan";
-import { webEmitter } from "@codai/axiom-emitters-web";
+import { compilePlan, createEmitterRegistry } from "@codwen/axiom-plan";
+import { webEmitter } from "@codwen/axiom-emitters-web";
 
 const { bundle } = await compilePlan(plan, { emitters: createEmitterRegistry([webEmitter]) });
 // bundle.manifest.toolchain.emitters → { web: "2.0.0" }
@@ -26,8 +26,8 @@ load it explicitly:
 
 ```sh
 pnpm add -D @codai/axiom-emitters-web
-axiom compile plan.json --emitter @codai/axiom-emitters-web
-axiom mcp --root . --emitter @codai/axiom-emitters-web
+axiom compile plan.json --emitter @codwen/axiom-emitters-web
+axiom mcp --root . --emitter @codwen/axiom-emitters-web
 ```
 
 `--emitter` takes a package name (resolved from the root's `node_modules`) or a path; the module

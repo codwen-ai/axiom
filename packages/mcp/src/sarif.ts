@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import * as path from "node:path";
 import { pathToFileURL } from "node:url";
-import type { CheckReport, Finding, Severity } from "@codai/axiom-schema";
+import type { CheckReport, Finding, Severity } from "@codwen/axiom-schema";
 
 export const SARIF_SCHEMA_URI = "https://json.schemastore.org/sarif-2.1.0.json";
 export const SARIF_DEFAULT_INFORMATION_URI = "https://github.com/dragoscv/axiom";

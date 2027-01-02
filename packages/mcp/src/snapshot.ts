@@ -14,7 +14,7 @@ import type { Dirent } from "node:fs";
 import { createReadStream } from "node:fs";
 import { lstat, opendir, readFile, realpath } from "node:fs/promises";
 import * as path from "node:path";
-import { canonicalDigestRef } from "@codai/axiom-canon";
+import { canonicalDigestRef } from "@codwen/axiom-canon";
 import {
   AxiomError,
   compareUtf8,
@@ -22,7 +22,7 @@ import {
   type RepoSnapshot,
   type RepoSnapshotBody,
   type RepoSnapshotEntry,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { isSameOrInside } from "./roots.js";
 
 export const SNAPSHOT_MAX_FILES_DEFAULT = 20_000;

@@ -1,10 +1,10 @@
 /**
- * `@codai/axiom-axm` — the `.axm` v2 front-end.
+ * `@codwen/axiom-axm` — the `.axm` v2 front-end.
  *
  *   parseAxm(source)  → { plan?, diagnostics[] }   (lexer → CST → Plan, PlanSchema-validated)
  *   formatAxm(plan)   → string                      (deterministic inverse; roundtrips any Plan)
  */
-import type { Plan } from "@codai/axiom-schema";
+import type { Plan } from "@codwen/axiom-schema";
 import type { ILexingError, IRecognitionException, IToken } from "chevrotain";
 import { compileCst } from "./compile.js";
 import { type Diagnostic, offsetRange, tokenRange } from "./diagnostics.js";

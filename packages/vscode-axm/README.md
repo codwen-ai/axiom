@@ -53,8 +53,8 @@ MD
 }
 ```
 
-The language server (`@codai/axiom-axm/lsp`) is bundled — nothing else to install. In a **trusted**
-workspace that has `@codai/axiom-axm` ≥ the bundled version in `node_modules`, that copy is used.
+The language server (`@codwen/axiom-axm/lsp`) is bundled — nothing else to install. In a **trusted**
+workspace that has `@codwen/axiom-axm` ≥ the bundled version in `node_modules`, that copy is used.
 
 ## Settings and trust
 
@@ -92,7 +92,7 @@ MIT licensed.
 ## Development
 
 ```sh
-pnpm build                              # builds @codai/axiom-axm (parser + LSP)
+pnpm build                              # builds @codwen/axiom-axm (parser + LSP)
 pnpm --filter axiom-axm run build       # this package
 pnpm --filter axiom-axm run test        # status-bar mapping, CLI resolution, grammar coverage
 pnpm --filter axiom-axm run package     # → <repo>/.copilot-tmp/axiom-axm-<version>.vsix
@@ -101,7 +101,7 @@ pnpm --filter axiom-axm run package     # → <repo>/.copilot-tmp/axiom-axm-<ver
 The .vsix carries no `node_modules`: `dist/extension.cjs` (client) and `dist/server.cjs` (the LSP,
 bundled with `vscode-languageserver`) are self-contained. vsce rejects pnpm's `catalog:` spec, so
 the package script writes the resolved `@types/vscode` version (and the release version from
-`@codai/axiom-mcp`) into `package.json` for the duration of the call and restores it.
+`@codwen/axiom-mcp`) into `package.json` for the duration of the call and restores it.
 
 **Release (S-412, S-601).** `release.yml` job `vscode-extension` runs on every `v*` tag: it
 packages the .vsix, attaches it to the GitHub release and publishes `dragoscv.axiom-axm` to the

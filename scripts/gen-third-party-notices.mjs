@@ -7,7 +7,7 @@
  * Walks the resolved runtime closure (`dependencies` + resolvable non-optional
  * `peerDependencies`) with Node's directory-walk resolution on real paths, so pnpm's
  * `.pnpm/<name>@<ver>/node_modules/<dep>` sibling layout resolves exactly as at runtime.
- * First-party `@codai/axiom-*` packages are traversed but not listed. For every third-party
+ * First-party `@codwen/axiom-*` packages are traversed but not listed. For every third-party
  * package it records name, version, license, repository and the full text of every
  * LICENSE / LICENCE / COPYING / NOTICE file. Exits 1 when a dependency cannot be resolved
  * or declares no license. Output is deterministic (sorted, no timestamps).

@@ -16,22 +16,22 @@ flowchart TB
   accTitle: Package graph
   accDescr: The AXIOM packages from dependency-free leaves up to the MCP server, CLI and editor tooling that consume them.
   subgraph leaves [Leaves — no @codai deps]
-    schema["@codai/axiom-schema<br/>Zod v4 · ERROR_CODES · JSON Schema"]
-    canon["@codai/axiom-canon<br/>JCS · sha256 · in-toto · DSSE"]
+    schema["@codwen/axiom-schema<br/>Zod v4 · ERROR_CODES · JSON Schema"]
+    canon["@codwen/axiom-canon<br/>JCS · sha256 · in-toto · DSSE"]
   end
   subgraph engines [Engines — schema + canon only]
-    plan["@codai/axiom-plan<br/>compile · CAS · ref · patch · emitter registry"]
-    checks["@codai/axiom-checks<br/>18 predicates · profiles · guard runner"]
-    apply["@codai/axiom-apply<br/>containment · 2PC · journal · git PR · verifyTree"]
+    plan["@codwen/axiom-plan<br/>compile · CAS · ref · patch · emitter registry"]
+    checks["@codwen/axiom-checks<br/>18 predicates · profiles · guard runner"]
+    apply["@codwen/axiom-apply<br/>containment · 2PC · journal · git PR · verifyTree"]
   end
   subgraph dsl [DSL]
-    axm["@codai/axiom-axm<br/>Chevrotain parser · formatAxm · /lsp server"]
-    lsp["@codai/axiom-axm-lsp<br/>deprecated re-export"]
+    axm["@codwen/axiom-axm<br/>Chevrotain parser · formatAxm · /lsp server"]
+    lsp["@codwen/axiom-axm-lsp<br/>deprecated re-export"]
     vsx["vscode-axm (private)<br/>dragoscv.axiom-axm"]
   end
-  web["@codai/axiom-emitters-web<br/>opt-in via --emitter"]
+  web["@codwen/axiom-emitters-web<br/>opt-in via --emitter"]
   subgraph bin [The published bin]
-    mcp["@codai/axiom-mcp<br/>cli.js → cli-main.js + lazy chunks<br/>mcp-lazy · http-lazy · gate-lazy · axm-lazy · migrate-lazy"]
+    mcp["@codwen/axiom-mcp<br/>cli.js → cli-main.js + lazy chunks<br/>mcp-lazy · http-lazy · gate-lazy · axm-lazy · migrate-lazy"]
     adapter["adapter.ts — the only SDK import"]
     sdk["@modelcontextprotocol/server v2"]
   end
@@ -58,7 +58,7 @@ v2 is a **rewrite with a narrow spec**: a content-addressed `Manifest` as the si
 
 ## 1. Package layout
 
-pnpm workspace, `pnpm-workspace.yaml` with `catalog:`. Scope `@codai/axiom-*` (keeps npm scope continuity with 1.x).
+pnpm workspace, `pnpm-workspace.yaml` with `catalog:`. Scope `@codwen/axiom-*` (renamed from `@codai/axiom-*` in 2027-01; the pre-rename scope keeps 1.x continuity).
 
 ```
 axiom/
@@ -66,16 +66,16 @@ axiom/
   package.json                 # private root: scripts dev/build/test/lint/typecheck/guards/release
   biome.json  tsconfig.base.json  .changeset/  .github/  scripts/check-*.mjs  scripts/run-guards.mjs
   packages/
-    schema/        @codai/axiom-schema      Zod v4 schemas + inferred types + JSON Schema export. deps: zod
-    canon/         @codai/axiom-canon       JCS (RFC 8785), sha256, DSSE PAE/sign/verify, in-toto Statement builder. deps: none (node:crypto)
-    plan/          @codai/axiom-plan        Plan → Manifest compiler: emitter registry, template rendering, CAS store. deps: schema, canon
-    checks/        @codai/axiom-checks      Predicate registry, fact providers, profiles, external guard runner. deps: schema, canon, picomatch
-    apply/         @codai/axiom-apply       Containment, staging, 2PC, journal, dry-run/diff, git PR (spawn args). deps: schema, canon, diff
-    mcp/           @codai/axiom-mcp         MCP server (stdio + streamable HTTP) + CLI + `gate` hook mode. THE ONLY PUBLISHED BIN. deps: all above + @modelcontextprotocol/sdk
-    axm/           @codai/axiom-axm         Chevrotain lexer/parser .axm → Plan. deps: chevrotain 13.2
-    axm-lsp/       @codai/axiom-axm-lsp     As built 3.0: deprecated thin re-export; the hand-written LSP (D-14, not Langium) lives in axm as `@codai/axiom-axm/lsp` + bin `axm-lsp`
+    schema/        @codwen/axiom-schema      Zod v4 schemas + inferred types + JSON Schema export. deps: zod
+    canon/         @codwen/axiom-canon       JCS (RFC 8785), sha256, DSSE PAE/sign/verify, in-toto Statement builder. deps: none (node:crypto)
+    plan/          @codwen/axiom-plan        Plan → Manifest compiler: emitter registry, template rendering, CAS store. deps: schema, canon
+    checks/        @codwen/axiom-checks      Predicate registry, fact providers, profiles, external guard runner. deps: schema, canon, picomatch
+    apply/         @codwen/axiom-apply       Containment, staging, 2PC, journal, dry-run/diff, git PR (spawn args). deps: schema, canon, diff
+    mcp/           @codwen/axiom-mcp         MCP server (stdio + streamable HTTP) + CLI + `gate` hook mode. THE ONLY PUBLISHED BIN. deps: all above + @modelcontextprotocol/sdk
+    axm/           @codwen/axiom-axm         Chevrotain lexer/parser .axm → Plan. deps: chevrotain 13.2
+    axm-lsp/       @codwen/axiom-axm-lsp     As built 3.0: deprecated thin re-export; the hand-written LSP (D-14, not Langium) lives in axm as `@codwen/axiom-axm/lsp` + bin `axm-lsp`
     vscode-axm/    private                  VS Code extension `dragoscv.axiom-axm` (gate status bar + .axm, bundles the axm LSP)
-    emitters-web/  @codai/axiom-emitters-web Optional Next.js/Hono templates as a separate plugin; as built 3.0 not bundled in the CLI, loaded with `--emitter`
+    emitters-web/  @codwen/axiom-emitters-web Optional Next.js/Hono templates as a separate plugin; as built 3.0 not bundled in the CLI, loaded with `--emitter`
     conformance/   private                  MCP conformance harness (spawns HTTP server, runs @modelcontextprotocol/conformance)
     testkit/       private                  golden fixtures, fast-check arbitraries, tmp-repo helpers
 ```
@@ -83,7 +83,7 @@ axiom/
 **Boundaries** (enforced by `scripts/check-package-deps.mjs`): `schema` and `canon` are leaves; `plan/checks/apply` never import each other; only `mcp` imports the SDK. No emitter is a dependency of the engine (fixes v1's engine↔emitters cycle **[src]**).
 
 **Build (as built):** `tsdown` per package, ESM only, `platform: node`, `target: node22`.
-`@codai/axiom-mcp` ships a thin `dist/cli.js` entry (reads `package.json`, answers `--version`,
+`@codwen/axiom-mcp` ships a thin `dist/cli.js` entry (reads `package.json`, answers `--version`,
 dispatches `gate` straight to `dist/gate-lazy.js` without loading anything else) that lazy-imports
 `dist/cli-main.js` (every engine + zod, eager, budgeted by `check-bundle-size` at 950 KB) and a set of
 lazy chunks that are loaded only by the verb that needs them: `mcp-lazy.js` / `http-lazy.js` (the
@@ -224,7 +224,7 @@ All error `code`s are a closed enum exported from `schema/src/errors.ts` (`ERR_P
 
 ### 2.3 Canonicalization and the root hash
 
-- `canonicalize(value)` = JCS RFC 8785 **[V]**. **Decision:** lift `codai/packages/rules-core/src/canon.ts` (zero-dep, UTF-16 key sort, lone-surrogate rejection, test-vectors) into `@codai/axiom-canon` rather than depend on `canonicalize@5` **[V maintained]** — reason: 60 lines, already has vectors, and we need the `NOT_CANONICAL` byte-compare in verify. Alt: `canonicalize@5` (fine, one more dep).
+- `canonicalize(value)` = JCS RFC 8785 **[V]**. **Decision:** lift `codai/packages/rules-core/src/canon.ts` (zero-dep, UTF-16 key sort, lone-surrogate rejection, test-vectors) into `@codwen/axiom-canon` rather than depend on `canonicalize@5` **[V maintained]** — reason: 60 lines, already has vectors, and we need the `NOT_CANONICAL` byte-compare in verify. Alt: `canonicalize@5` (fine, one more dep).
 - `manifestDigest = "sha256:" + hex(sha256(utf8(JCS(ManifestBody))))`.
 - `planDigest` hashes the Plan after replacing every `source` by `{type, digest}` — so a Plan with inline content and the same Plan with CAS refs have the same `planDigest`.
 - Artifact `digest.sha256 = sha256(bytes)` of the exact bytes written (no newline/BOM normalisation; emitters must produce final bytes).
@@ -407,7 +407,7 @@ HereDoc     = "<<", Ident, NEWLINE, { ANY }, NEWLINE, Ident ;
 QualIdent   = Ident, { ".", Ident } ;          Digest = '"sha256:' 64*HEXDIG '"' ;
 Json        = ? RFC 8259 value ? ;             Comment = "//" … EOL | "/*" … "*/" ;
 ```
-`@codai/axiom-axm`: Chevrotain 13.2 **[V]** lexer + CST parser + visitor → `Plan`, diagnostics with `{line,col}`. `@codai/axiom-axm-lsp`: **as built (D-14, 2026-09-18)** a hand-written `vscode-languageserver` 10 server that reuses `parseAxm` for diagnostics, completions and hover — *not* Langium: every Langium service is derived from a `.langium` grammar AST, so adopting it would have meant a second grammar that drifts from `packages/axm` (see `packages/axm-lsp/README.md`). The VS Code extension (`packages/vscode-axm`) bundles the server and replaces the 5-line `vscode-bridge` **[src]**. *(As built 3.0, D-43: the server moved into `@codai/axiom-axm` as `@codai/axiom-axm/lsp` with the `axm-lsp` bin; `@codai/axiom-axm-lsp` is a deprecated re-export through 3.x.)* `expr.cel` uses `@marcbachmann/cel-js` 8 (zero deps), so the chevrotain-major concern below is moot.
+`@codwen/axiom-axm`: Chevrotain 13.2 **[V]** lexer + CST parser + visitor → `Plan`, diagnostics with `{line,col}`. `@codwen/axiom-axm-lsp`: **as built (D-14, 2026-09-18)** a hand-written `vscode-languageserver` 10 server that reuses `parseAxm` for diagnostics, completions and hover — *not* Langium: every Langium service is derived from a `.langium` grammar AST, so adopting it would have meant a second grammar that drifts from `packages/axm` (see `packages/axm-lsp/README.md`). The VS Code extension (`packages/vscode-axm`) bundles the server and replaces the 5-line `vscode-bridge` **[src]**. *(As built 3.0, D-43: the server moved into `@codwen/axiom-axm` as `@codwen/axiom-axm/lsp` with the `axm-lsp` bin; `@codwen/axiom-axm-lsp` is a deprecated re-export through 3.x.)* `expr.cel` uses `@marcbachmann/cel-js` 8 (zero deps), so the chevrotain-major concern below is moot.
 
 ---
 
@@ -418,7 +418,7 @@ Json        = ? RFC 8259 value ? ;             Comment = "//" … EOL | "/*" …
 - **Mutation testing: yes, scoped.** Originally `@stryker-mutator/core` 10 + `@stryker-mutator/vitest-runner` 10 on `canon`, `apply/contain.ts`, `checks/predicates/*`. The runner never became Vitest-5 aware (stryker-js#6210), so **D-38 (2026-10-14)** replaced it with `scripts/mutation-smoke.mjs`: a fixed catalog of mutants on the gate's security decisions, each of which must be killed (blocking job `mutation.yml`).
 - **Conformance:** `@modelcontextprotocol/conformance` 0.1.16 tests servers over an HTTP URL only **[V]**, so `packages/conformance` starts `axiom mcp --http 127.0.0.1:0 --root <tmp>` and runs `npx @modelcontextprotocol/conformance server --url … --expected-failures baseline.yml`; the stdio path is covered by an in-process `Client` + `StdioClientTransport` smoke test (`initialize`, `tools/list`, every tool with a bad input → structured error).
 - **CI matrix** (GitHub Actions): `os: [ubuntu-24.04, windows-2025, macos-15] × node: [22, 24]`; jobs: `lint → typecheck (tsgo) → test → build → guards → conformance (ubuntu only) → cold-start+size`. Actions pinned to SHAs (brivio `check-action-pins` guard reused **[src]**).
-- **Release:** `@changesets/cli` 3.0.3 **[V]**, `changeset-bot`, fixed group for all `@codai/axiom-*`. Publish via **npm trusted publishing** (OIDC, `permissions: id-token: write`, npm ≥ 11.5.1; provenance automatic — no `--provenance` flag needed **[V]**); `npm stage publish` is the default for configs created after 2026-09-03 **[V]** → workflow runs `npm stage publish` then `npm publish --tag latest` after a manual approval environment.
+- **Release:** `@changesets/cli` 3.0.3 **[V]**, `changeset-bot`, fixed group for all `@codwen/axiom-*`. Publish via **npm trusted publishing** (OIDC, `permissions: id-token: write`, npm ≥ 11.5.1; provenance automatic — no `--provenance` flag needed **[V]**); `npm stage publish` is the default for configs created after 2026-09-03 **[V]** → workflow runs `npm stage publish` then `npm publish --tag latest` after a manual approval environment.
 - **Repo guards** `scripts/check-*.mjs` + `scripts/run-guards.mjs` (brivio contract **[src]**: exit code, `OK    `/`FAIL  ` prefix, worker pool) plus `--json` and 60 s per-guard timeout — **21 as built**: `check-package-deps` (boundary graph §1), `check-bundle-size`, `check-cold-start`, `check-gate-latency`, `check-error-codes` (every thrown code is in `errors.ts` and asserted by a test), `check-tool-parity` (tools.json ↔ registry ↔ `packages/mcp/README.md` + `docs/mcp_api.md`), `check-schema-json-fresh` (`z.toJSONSchema` output committed and current), `check-no-stdout` (grep `console.log` outside `cli.ts`), `check-no-shell-spawn` (`shell:\s*true` banned), `check-vacuous-assertions` (ported), `check-golden-digests`, `check-action-pins`, `check-required-checks` (the `main: required checks` ruleset names the check runs the jobs report — GitHub matches the job's `name:`, expanded per matrix leg, and never the job id; `.github/required-checks.json` is the manifest, and the guard checks it against the workflows and, when a ruleset-reading credential exists, against the live ruleset), `check-changeset-present`, `check-sdk-adapter` (only `mcp/src/adapter.ts` imports `@modelcontextprotocol/*`; `dist/cli-main.js` carries no SDK code), `check-no-v1-imports` (nothing imports `packages/_v1`), `check-tracker-sync` (`PLAN.md` ↔ `TRACKER.csv` ids), `check-ledger` (a generated CSV/MD view was hand-edited, or a ledger record is malformed), `check-stale-markers` (no "planned for vX.Y" once X.Y shipped), `check-cli-doc` (3.0: `docs/reference/cli.md` matches the command table), `check-release-complete` (every package of a tagged version is on the registry — runs after publish).
 - **`.github/instructions/`**: `schema.instructions.md` (applyTo `packages/schema/**` — additive-only, strict objects, error codes closed enum), `apply.instructions.md` (`packages/apply/**` — no fs call without containment, no `shell`, journal before mutate), `mcp.instructions.md` (`packages/mcp/**` — annotations mandatory, stderr only, roots), `tests.instructions.md`. **Skills** (`.github/skills/*/SKILL.md`, metu `name`/`description` + numbered steps **[src]**): `add-predicate`, `add-mcp-tool`, `add-golden-fixture`, `release-axiom`, `debug-apply-journal`. Root `.copilot-ripple.json`: `publicApi: "packages/mcp/src/tools/"` → expect `docs/reference/mcp-tools.md`, `spec/tools.json`, `packages/conformance/baseline.yml`.
 
@@ -432,7 +432,7 @@ Json        = ? RFC 8259 value ? ;             Comment = "//" … EOL | "/*" …
 
 **27 tests →** keep-as-spec (rewrite against the v2 contract, same intent): `determinism-edge`, `concurrency-uniqueness`, `long-paths-windows`, `error-paths`, `parser-roundtrip` (v2.1), `check-aggregate-and`, `check-evaluator-and-logic`, `path-normalization*`, `golden` (new fixtures), `policies/evaluator` (PII part). Rewrite from scratch (contract changed; assert on codes): all 13 `apply-*`, `generate-then-apply-stateless`, `check-evaluator`. Delete: `debug-posix`, `path-validation-fastcheck` (broken import, not property-based — replaced by real fast-check suite), `apply-phantom-smoke`/`apply-physical-smoke` (subsumed by journal/rollback properties).
 
-**v1 manifest compat: no.** v1 `irHash` is meaningless (hashes `{}`), `createdAt` is fake, content-in-manifest breaks canonicalisation. Offer `axiom migrate v1 manifest.json` that lifts `artifacts[].{path,contentUtf8|contentBase64}` into a v2 `Plan` with inline sources — a convenience, not compatibility. **npm:** `npm deprecate @codai/axiom-mcp@"<2.0.0" "v1 is superseded by 2.x: manifest hash was not content-bound, apply had no rollback; see MIGRATION.md"`; `@codai/axiom-core`, `-engine`, `-policies`, `emitter-*` deprecated with pointer to `@codai/axiom-mcp`.
+**v1 manifest compat: no.** v1 `irHash` is meaningless (hashes `{}`), `createdAt` is fake, content-in-manifest breaks canonicalisation. Offer `axiom migrate v1 manifest.json` that lifts `artifacts[].{path,contentUtf8|contentBase64}` into a v2 `Plan` with inline sources — a convenience, not compatibility. **npm:** `npm deprecate @codwen/axiom-mcp@"<2.0.0" "v1 is superseded by 2.x: manifest hash was not content-bound, apply had no rollback; see MIGRATION.md"`; `@codwen/axiom-core`, `-engine`, `-policies`, `emitter-*` deprecated with pointer to `@codwen/axiom-mcp`.
 
 ---
 

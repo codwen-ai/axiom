@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import { hostname } from "node:os";
 import * as path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import type { CheckReport, ManifestBundle } from "@codai/axiom-schema";
-import { AxiomError } from "@codai/axiom-schema";
+import type { CheckReport, ManifestBundle } from "@codwen/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 import { describe, expect, it } from "vitest";
 import { apply } from "./apply.js";
 import {

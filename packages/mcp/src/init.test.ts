@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, stat, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadProfile } from "@codai/axiom-checks";
+import { loadProfile } from "@codwen/axiom-checks";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GateProfileSchema } from "./gate.js";
 import {

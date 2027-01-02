@@ -18,7 +18,7 @@ through AXIOM (plain `writeFile` is the opt-out path):
 
 ```
 buildPlanFromEdits(root, edits, {taskId, intent})   // pure: Plan with final content per file
-   → compilePlan(plan)                                // @codai/axiom-plan
+   → compilePlan(plan)                                // @codwen/axiom-plan
    → loadProfile("default", {searchDirs:[root/.axiom/profiles]}) → runChecks({bundle, profile, root})
    → verdict === "pass"                               // else AxiomGateError{stage:"checks"}
    → apply({bundle, root, mode:"fs", confirmDigest: bundle.manifestDigest})
@@ -33,11 +33,11 @@ absent on disk / `overwrite` for existing, `source: {type: inline, encoding: utf
 Contract points that matter to AXIOM:
 
 - The three packages are loaded with dynamic `import()`; a resolution failure surfaces as
-   `AxiomUnavailableError` ("install @codai/axiom-{plan,checks,apply}"). Nothing in codai
+   `AxiomUnavailableError` ("install @codwen/axiom-{plan,checks,apply}"). Nothing in codai
    imports them statically, so codai typechecks without them installed.
 - codai types the results with local minimal interfaces (`bundle.manifestDigest`, `report.verdict`,
    `result.{manifestDigest,status,files,error}`). Renaming any of those fields in
-   `@codai/axiom-schema` is a breaking change for codai — bump major.
+   `@codwen/axiom-schema` is a breaking change for codai — bump major.
 - With `AXIOM_APPLY=0` not a single AXIOM symbol is touched.
 - A `checks` rejection the model caused (`repo.noOverwriteOf` on a lockfile,
    `content.noSecrets.credentialAssignment`) is turned into an `edit_error` turn by
@@ -68,7 +68,7 @@ codai's agent-core keeps its tool catalogue in `packages/agent-core/spec/` and g
 through `APPROVAL_MATRIX[autonomy][risk]` with `RiskClass = READ | ACT | SENSITIVE`
 (`packages/agent-core/src/index.ts`). AXIOM ships the same information for all 19 of its MCP tools as
 **`packages/mcp/spec/codai-tools.json`**, generated from the MCP registry by
-`pnpm --filter @codai/axiom-mcp build:spec` and pinned by `tools-spec.test.ts`.
+`pnpm --filter @codwen/axiom-mcp build:spec` and pinned by `tools-spec.test.ts`.
 
 ### Why the file lives here and not in codai
 
@@ -113,7 +113,7 @@ drops straight into an OpenAI/Anthropic `function.parameters` field.
 1. Start the server with an explicit root allowlist (there is no `cwd` fallback):
    `npx @codai/axiom-mcp mcp --root <workspace> --tools full` (the rows cover all 19 tools; without
    `--tools full` only the 6 `core` ones are served).
-2. At tool-registration time, read `node_modules/@codai/axiom-mcp/spec/codai-tools.json` (it is in
+2. At tool-registration time, read `node_modules/@codwen/axiom-mcp/spec/codai-tools.json` (it is in
    the package `files`) and push each entry into the model-facing tool list; look up `risk` from the
    same entry when deciding `needsApproval(risk, autonomy)`.
 3. Forward a model call `axiom_*` to the MCP client's `callTool`. Results come back as
@@ -141,7 +141,7 @@ gate, into fresh worktrees, and byte-compares (rows: codai `docs/status/axiom-ar
 
 What the arm changed in AXIOM: the first run rejected 2 of the first 8 edit sets on
 `token = var.set("testvalue")` and a maintainer e-mail in `pyproject.toml` — false positives that
-became `@codai/axiom-checks` c36c818 (PII opt-in `pii: true`; credential-literal precision; CNP
+became `@codwen/axiom-checks` c36c818 (PII opt-in `pii: true`; credential-literal precision; CNP
 checksum; e-mail domain filters — see [checks.md](../guides/checks.md#contentnosecrets)). The vendored copy in
 codai (`vendor/axiom/*`, `scripts/ops/sync-axiom-vendor.ps1`) was re-synced before the run above.
 

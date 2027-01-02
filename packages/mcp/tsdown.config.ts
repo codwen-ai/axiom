@@ -140,7 +140,7 @@ export default defineConfig([
     ...shared,
     // Standalone .axm parser chunk for the CLI (chevrotain + its own schema/zod copy); loaded on
     // demand only. (The library build above emits its own tiny hashed chunk that re-exports
-    // from the `@codai/axiom-axm` dependency instead.)
+    // from the `@codwen/axiom-axm` dependency instead.)
     entry: { "axm-lazy": "src/axm-lazy.ts" },
     dts: false,
     clean: false,

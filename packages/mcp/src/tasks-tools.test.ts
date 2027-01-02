@@ -4,7 +4,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { CheckReport, ManifestBundle, PlanInput } from "@codai/axiom-schema";
+import type { CheckReport, ManifestBundle, PlanInput } from "@codwen/axiom-schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { TASK_POLL_INTERVAL_MS, TASK_TTL_MS, TaskStore } from "./tasks.js";
 import { type Harness, harness, makePlan, structured, textOf, tmpRepo } from "./test-helpers.js";

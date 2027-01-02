@@ -41,7 +41,7 @@ For every write target extracted from the tool call:
 1. **Containment** — the target, after resolving against the root, must stay inside the root
    (`..\..\x`, absolute paths elsewhere → `ERR_CONTAINMENT`). Backslashes are treated as separators
    on every OS. Symlinks/junctions in the path are refused (`ERR_SYMLINK_IN_PATH`, via
-  `@codai/axiom-apply`'s `resolveContained`). **Exception (2.4.1, D-35):** a target inside another
+  `@codwen/axiom-apply`'s `resolveContained`). **Exception (2.4.1, D-35):** a target inside another
   *worktree of the same repository* — its nearest `.git` file points at
   `<common>/worktrees/<name>`, that directory's `gitdir` back-link points at this very file, and
   its `commondir` equals the root's git dir — is judged against **that worktree's** root and
@@ -49,7 +49,7 @@ For every write target extracted from the tool call:
   harness cwd stays the main clone; 127 of 134 production denies in one week were exactly this.
   A worktree of a *different* repository, a plain directory, or a hand-made `.git` file without
   the back-link stays `ERR_CONTAINMENT`. No `git` process is spawned.
-2. **`RelPath` rules** from `@codai/axiom-schema` — `CON`/`NUL`/`COM1…`
+2. **`RelPath` rules** from `@codwen/axiom-schema` — `CON`/`NUL`/`COM1…`
    (`ERR_PATH_RESERVED_NAME`), NTFS alternate data streams `file.txt:stream` and `<>:"|?*`
    (`ERR_PATH_INVALID_CHAR`), empty / `.` / trailing-dot segments (`ERR_PATH_SEGMENT`), non-NFC.
 3. **`path.deny`** — picomatch globs from the profile (`dot: true`).
@@ -61,7 +61,7 @@ For every write target extracted from the tool call:
    (AWS keys, GitHub tokens, private keys, JWTs, credential assignments, CNP, cards…).
 6. **`content.maxBytes`** — when `maxBytes` is set in the profile.
 
-The predicates are the real `@codai/axiom-checks` implementations, run against a hand-built
+The predicates are the real `@codwen/axiom-checks` implementations, run against a hand-built
 single-bundle `FactContext` (no digests, no JCS — the four predicates never read them). Tool calls
 that are neither writes nor shell commands (`Read`, `grep_search`, `list_dir`, `create_directory`, …)
 are allowed immediately without touching the filesystem.

@@ -198,15 +198,15 @@ function readVersion(pkgJson: string): string | undefined {
   }
 }
 
-/** Workspace `@codai/axiom-axm` (its `lsp/main` export) when installed next to the workspace. */
+/** Workspace `@codwen/axiom-axm` (its `lsp/main` export) when installed next to the workspace. */
 function workspaceServer(
   root: string | undefined,
 ): { module: string; version: string } | undefined {
   if (root === undefined) return undefined;
   try {
     const req = createRequire(join(root, "package.json"));
-    const module = req.resolve("@codai/axiom-axm/lsp/main");
-    const version = readVersion(req.resolve("@codai/axiom-axm/package.json"));
+    const module = req.resolve("@codwen/axiom-axm/lsp/main");
+    const version = readVersion(req.resolve("@codwen/axiom-axm/package.json"));
     return version === undefined ? undefined : { module, version };
   } catch {
     return undefined;

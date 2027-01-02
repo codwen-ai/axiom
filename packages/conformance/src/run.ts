@@ -6,7 +6,7 @@
  * files, and report. Exit 0 only when every failure is baselined and every baselined check
  * still fails (the CLI enforces stale entries itself).
  *
- * Usage: `pnpm --filter @codai/axiom-conformance conformance [--out <dir>] [--suite active|all|pending]`
+ * Usage: `pnpm --filter @codwen/axiom-conformance conformance [--out <dir>] [--suite active|all|pending]`
  */
 import { type ChildProcess, spawn } from "node:child_process";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";

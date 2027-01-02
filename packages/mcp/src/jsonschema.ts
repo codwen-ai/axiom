@@ -7,7 +7,7 @@ import {
   PlanSchema,
   ProfileSchema,
   RepoSnapshotSchema,
-} from "@codai/axiom-schema";
+} from "@codwen/axiom-schema";
 import { z } from "zod";
 
 export const SCHEMA_KINDS = [

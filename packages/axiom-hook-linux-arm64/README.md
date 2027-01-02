@@ -1,7 +1,7 @@
-# @codai/axiom-hook-linux-arm64
+# @codwen/axiom-hook-linux-arm64
 
 The native `axiom-hook` gate client (crates/axiom-hook, Rust, std only) prebuilt for
-**linux-arm64**. You do not install this package directly: `@codai/axiom-mcp` lists it in
+**linux-arm64**. You do not install this package directly: `@codwen/axiom-mcp` lists it in
 `optionalDependencies`, and npm/pnpm install only the one whose `os`/`cpu` match the machine.
 
 The binary is `bin/axiom-hook`. It is produced by `.github/workflows/release.yml` on a
@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 
 const require = createRequire(import.meta.url);
 function axiomHookPath() {
-  const name = `@codai/axiom-hook-${process.platform}-${process.arch}`;
+  const name = `@codwen/axiom-hook-${process.platform}-${process.arch}`;
   try {
     const dir = dirname(require.resolve(`${name}/package.json`));
     return join(dir, "bin", process.platform === "win32" ? "axiom-hook.exe" : "axiom-hook");

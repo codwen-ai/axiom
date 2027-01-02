@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { canonicalize } from "./jcs.js";
 
 /**
- * Codes canon can raise. Each is a member of `ERROR_CODES` in `@codai/axiom-schema` (canon
+ * Codes canon can raise. Each is a member of `ERROR_CODES` in `@codwen/axiom-schema` (canon
  * cannot depend on schema, so the subset is restated here; callers map `code` 1:1 onto
  * `AxiomError`).
  */

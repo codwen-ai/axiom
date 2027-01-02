@@ -1,4 +1,4 @@
-import { RelPathSchema } from "@codai/axiom-schema";
+import { RelPathSchema } from "@codwen/axiom-schema";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { deriveManifestFacts } from "./facts/manifest.js";

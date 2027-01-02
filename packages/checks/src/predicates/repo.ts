@@ -1,4 +1,4 @@
-import type { Finding } from "@codai/axiom-schema";
+import type { Finding } from "@codwen/axiom-schema";
 import { z } from "zod";
 import { definePredicate, type FactContext } from "../types.js";
 import { finding, globMatcher } from "./util.js";

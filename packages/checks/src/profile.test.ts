@@ -1,7 +1,7 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { API_VERSION } from "@codai/axiom-schema";
+import { API_VERSION } from "@codwen/axiom-schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AXIOM_CONFIG_PROFILE_NAME, builtinProfiles, loadProfile } from "./profile.js";
 

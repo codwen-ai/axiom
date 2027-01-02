@@ -10,7 +10,7 @@ node scripts/visual-cloud/run.mjs
 node scripts/visual-cloud/run.mjs --base https://dragoscv.github.io/axiom/
 
 # a local Astro build, before it is deployed (served on the VM with serve@14.2.6 under /axiom/)
-pnpm --filter @codai/axiom-site build
+pnpm --filter @codwen/axiom-site build
 node scripts/visual-cloud/run.mjs --site-dist apps/site/dist
 ```
 

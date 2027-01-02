@@ -15,7 +15,7 @@
  *
  * Everything here is pure: bytes in, bytes out, no I/O, no clock.
  */
-import { AxiomError } from "@codai/axiom-schema";
+import { AxiomError } from "@codwen/axiom-schema";
 
 export type PatchFormat = "unified" | "v4a" | "search-replace";
 

@@ -1,7 +1,7 @@
 import { lstat, open, realpath } from "node:fs/promises";
 import { dirname } from "node:path";
-import { sha256Hex } from "@codai/axiom-canon";
-import type { PreImageEntry } from "@codai/axiom-schema";
+import { sha256Hex } from "@codwen/axiom-canon";
+import type { PreImageEntry } from "@codwen/axiom-schema";
 import { isUnder, lstatWalk, realRoot } from "./contained.js";
 
 export interface PreImageDrift {

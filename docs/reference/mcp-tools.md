@@ -1,12 +1,12 @@
 # MCP tools, resources and transports
 
-*The tools of `@codai/axiom-mcp` (6 served by default, every one with `--tools full`), their inputs and outputs, the `axiom://` resources, stdio and Streamable HTTP transports, and the `--wire` protocol eras.*
+*The tools of `@codwen/axiom-mcp` (6 served by default, every one with `--tools full`), their inputs and outputs, the `axiom://` resources, stdio and Streamable HTTP transports, and the `--wire` protocol eras.*
 
 > [!NOTE]
 > The v1 HTTP demo API this file used to describe is archived at
 > [`docs/archive/v1/mcp_api-v1-http.md`](../archive/v1/mcp_api-v1-http.md). v1 is superseded (see [`PLAN.md`](../../PLAN.md) §0).
 
-`@codai/axiom-mcp` exposes the transactional write gate as an MCP **stdio** server by
+`@codwen/axiom-mcp` exposes the transactional write gate as an MCP **stdio** server by
 default, or as a **Streamable HTTP** server with `--http` (see Transports). Every tool carries `annotations` and an
 `outputSchema`; stdout is JSON-RPC only, logs go to stderr at `warn`. Roots are an
 explicit allowlist (`--root <dir>`, repeatable) — there is no `cwd` fallback.
@@ -215,7 +215,7 @@ needs `store: "cas"` and therefore a root.
 (built-in check profiles: `default`, `strict`, `permissive`), `axiom://emitters` (`{emitter, version,
 template, description}` rows for the template emitters loaded with `--emitter <pkg>` — **empty by
 default since 3.0** (D-45): a `template` source without a loaded emitter fails `ERR_EMITTER_UNKNOWN`
-with `details.hint` "install @codai/axiom-emitters-web and pass --emitter @codai/axiom-emitters-web"; see
+with `details.hint` "install @codwen/axiom-emitters-web and pass --emitter @codwen/axiom-emitters-web"; see
 [emitters.md](../guides/emitters.md)), `axiom://lock`
 (`{ roots: [{ root, held, holder?, queue[], intents[] }] }` — the lock status of every
 allowlisted root, sorted by root; read-only, never takes a lock). Also `axiom://manifest/<sha>`,

@@ -5,7 +5,7 @@
 `.axm` is the human-writable front-end of AXIOM v2. A file compiles **1:1** into a
 [`Plan`](plan-format.md) (`apiVersion: axiom.dev/v2, kind: Plan`); nothing expressible in `.axm` is
 outside `PlanSchema`, and every `Plan` with `inline`/`cas`/`ref` sources has a canonical `.axm`
-form (`formatAxm`). The parser is `@codai/axiom-axm` (Chevrotain 13); the MCP tool is
+form (`formatAxm`). The parser is `@codwen/axiom-axm` (Chevrotain 13); the MCP tool is
 `axiom_axm_parse`; the CLI accepts `axiom compile plan.axm`. The v1 grammar
 (`agent "…" { … }`) is archived at [`archive/v1/syntax_spec-v1.md`](../archive/v1/syntax_spec-v1.md) and is not accepted.
 
@@ -119,7 +119,7 @@ The full fixture and its compiled `Plan` live in `packages/axm/examples/notes.ax
 
 ## Editor support
 
-`@codai/axiom-axm-lsp` is a Language Server Protocol 3.18 implementation for `.axm` that reuses
+`@codwen/axiom-axm-lsp` is a Language Server Protocol 3.18 implementation for `.axm` that reuses
 `parseAxm` / `formatAxm` — the editor and the gate share one grammar (PLAN.md D-14; rationale in
 [`packages/axm-lsp/README.md`](../../packages/axm-lsp/README.md)).
 

@@ -4,7 +4,7 @@
 
 **Status:** since 3.0 the `axiom` CLI and MCP server bundle **no** emitter. Load one explicitly with
 `--emitter <pkg>` (repeatable) on `axiom plan compile`, `axiom plan emitters` or `axiom mcp` — for
-example `--emitter @codai/axiom-emitters-web`, which registers `web@2.0.0`
+example `--emitter @codwen/axiom-emitters-web`, which registers `web@2.0.0`
 (`WEB_EMITTER_VERSION` in `packages/emitters-web/src/version.ts`). The package must be installed
 where the root can resolve it (`pnpm add -D @codai/axiom-emitters-web`).
 
@@ -34,8 +34,8 @@ through `checks` and the two-phase `apply` like everything else. The manifest re
 |-----|---------|
 | One file each, a few dozen lines, on the golden stack (Next 16 App Router, Hono 4, Drizzle, Tailwind v4, Biome). | An app scaffolder. Nothing here generates a whole project, a page tree, or a "notes app" — that was v1's mistake (see `docs/research/2026-09-18-red-team-critique.md` §(a)). |
 | Pure functions of their Zod-validated `params`: same params → identical bytes, forever, on every OS. | Anything that calls an LLM, the network, the clock or `Math.random`. |
-| Versioned. The emitter `version` is hashed into `manifestDigest`, so changing a template's output without bumping the version is caught by the golden-digest guard in CI. | Implicit. `compilePlan` ships **no** emitters; the caller injects a registry (`@codai/axiom-mcp` builds one from `--emitter`). |
-| Optional sugar. A Plan that never uses `template` needs no emitter at all. | A dependency of `@codai/axiom-plan` or `@codai/axiom-mcp`. The registry is an interface; neither depends on `emitters-web`. |
+| Versioned. The emitter `version` is hashed into `manifestDigest`, so changing a template's output without bumping the version is caught by the golden-digest guard in CI. | Implicit. `compilePlan` ships **no** emitters; the caller injects a registry (`@codwen/axiom-mcp` builds one from `--emitter`). |
+| Optional sugar. A Plan that never uses `template` needs no emitter at all. | A dependency of `@codwen/axiom-plan` or `@codwen/axiom-mcp`. The registry is an interface; neither depends on `emitters-web`. |
 
 ## Determinism contract
 
@@ -56,9 +56,9 @@ through `checks` and the two-phase `apply` like everything else. The manifest re
 | `ERR_TEMPLATE_PARAMS` | `params` fail the template's Zod schema (`details.issues`) |
 | `ERR_BLOB_TOO_LARGE` | rendered output exceeds `INLINE_CONTENT_MAX` (256 KiB) |
 
-## Catalogue — `@codai/axiom-emitters-web` (opt-in, emitter `web@2.0.0`)
+## Catalogue — `@codwen/axiom-emitters-web` (opt-in, emitter `web@2.0.0`)
 
-`axiom plan emitters --emitter @codai/axiom-emitters-web` prints the same list; with `--json`,
+`axiom plan emitters --emitter @codwen/axiom-emitters-web` prints the same list; with `--json`,
 and the MCP resource `axiom://emitters` of a server started with that `--emitter`, it is
 `{emitter, version, template, description}[]`.
 
@@ -75,17 +75,17 @@ and the MCP resource `axiom://emitters` of a server started with that `--emitter
 Every param object is `.strict()` — unknown keys are rejected.
 
 Golden outputs live in `packages/emitters-web/src/__golden__/*.txt` and *are* the spec.
-Change a template → run `pnpm --filter @codai/axiom-emitters-web run update-golden`, review
+Change a template → run `pnpm --filter @codwen/axiom-emitters-web run update-golden`, review
 the diff, bump `WEB_EMITTER_VERSION`, update the pinned digest in `src/compile.test.ts`, and
 say so in the changeset.
 
 ## Authoring an emitter package
 
-An emitter is a plain object; the interfaces live in `@codai/axiom-plan`:
+An emitter is a plain object; the interfaces live in `@codwen/axiom-plan`:
 
 ```ts
 import { z } from "zod";
-import type { TemplateEmitter } from "@codai/axiom-plan";
+import type { TemplateEmitter } from "@codwen/axiom-plan";
 
 export const myEmitter: TemplateEmitter = {
   id: "acme",           // matches source.emitter
@@ -105,7 +105,7 @@ Rules:
 1. `params` is anything with Zod's `safeParse` signature — `plan` has no zod dependency, so
    the type is structural (`ParamsSchema<T>`).
 2. `render` returns `string` (UTF-8) or `Uint8Array`. No I/O, no clock, no randomness.
-3. Depend on `@codai/axiom-schema` at most (for shared types); never on `plan`, `checks`,
+3. Depend on `@codwen/axiom-schema` at most (for shared types); never on `plan`, `checks`,
    `apply` or `mcp`. `scripts/check-package-deps.mjs` enforces this for in-repo emitters.
 4. Ship golden files and a pure-render test; pin a `manifestDigest` for a sample Plan so a
    silent output change fails CI.
@@ -113,8 +113,8 @@ Rules:
 Wire it in:
 
 ```ts
-import { compilePlan, createEmitterRegistry } from "@codai/axiom-plan";
-import { webEmitter } from "@codai/axiom-emitters-web";
+import { compilePlan, createEmitterRegistry } from "@codwen/axiom-plan";
+import { webEmitter } from "@codwen/axiom-emitters-web";
 
 const emitters = createEmitterRegistry([webEmitter, myEmitter]); // duplicate ids throw
 const { bundle } = await compilePlan(plan, { emitters });

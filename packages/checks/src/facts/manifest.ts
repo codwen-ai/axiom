@@ -1,4 +1,4 @@
-import type { ManifestBundle } from "@codai/axiom-schema";
+import type { ManifestBundle } from "@codwen/axiom-schema";
 import type { ManifestFacts } from "../types.js";
 
 /** File extension including the dot, lowercase; `""` when none. */
